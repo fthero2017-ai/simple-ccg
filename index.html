@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미드가르드 카드 탐험</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #fff;
+      font-family: Arial, "Malgun Gothic", sans-serif;
+      background: linear-gradient(rgba(15,23,42,.72), rgba(15,23,42,.82)),
+        url("images/midgard-map.jpg") center / cover fixed no-repeat, #1e293b;
+    }
+    button {
+      padding: 9px 14px; border: 0; border-radius: 8px; color: #fff;
+      background: #2563eb; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #64748b; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    .game { width: min(1120px, 96%); margin: 0 auto; padding: 14px 0 24px; }
+    h1 { margin: 0 0 12px; text-align: center; }
+    h2 { margin: 0 0 10px; font-size: 19px; }
+    .panel, .status, .message {
+      border: 1px solid #64748b; border-radius: 10px; background: rgba(15,23,42,.94);
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .status { padding: 9px 12px; }
+    .panel { padding: 14px; margin-bottom: 12px; }
+    .map-panel {
+      background: linear-gradient(rgba(15,23,42,.52), rgba(15,23,42,.72)),
+        url("images/midgard-map.jpg") center / cover;
+    }
+    .map-intro { margin: 0 0 12px; color: #cbd5e1; }
+    .map-legend {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px;
+      color: #cbd5e1; font-size: 13px;
+    }
+    .map-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(45px, 1fr));
+      gap: 7px; padding: 10px; border: 1px solid rgba(255,255,255,.2);
+      border-radius: 12px; background: rgba(15,23,42,.45);
+    }
+    .map-cell {
+      min-height: 82px; padding: 5px; border: 2px solid #475569;
+      border-radius: 9px; background: rgba(15,23,42,.9);
+      font-size: 12px; line-height: 1.25; white-space: pre-line;
+    }
+    .map-cell.shadow {
+      color: #94a3b8;
+      background: repeating-linear-gradient(45deg,#111827,#111827 7px,#1e293b 7px,#1e293b 14px);
+    }
+    .map-cell.available { border-color: #facc15; }
+    .map-cell.current { border-color: #facc15; box-shadow: 0 0 14px #facc15; }
+    .map-cell.cleared { border-color: #4ade80; background: rgba(22,101,52,.9); }
+    .map-cell.boss-cell { border-color: #f87171; }
+    .map-cell.failed-boss {
+      border-color: #ef4444; background: rgba(127,29,29,.96); color: #fff;
+      box-shadow: 0 0 12px rgba(239,68,68,.6);
+    }
+    .map-cell.camp-cell { border-color: #c084fc; }
+    .map-help { margin: 10px 0 0; color: #cbd5e1; font-size: 13px; line-height: 1.5; }
+    .battle-top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .enemy-hand-panel { padding: 10px 12px; }
+    .enemy-hand {
+      display: flex; justify-content: center; align-items: center;
+      gap: 8px; flex-wrap: wrap; min-height: 112px;
+    }
+    .battle-field {
+      display: grid; grid-template-columns: minmax(0,1fr) 130px minmax(0,1fr);
+      gap: 12px; margin-bottom: 12px;
+    }
+    .side {
+      min-height: 300px; padding: 12px; border: 1px solid #64748b;
+      border-radius: 10px; background: rgba(15,23,42,.94);
+    }
+    .side-title {
+      display: flex; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; font-weight: bold;
+    }
+    .side-title span { color: #cbd5e1; font-size: 13px; font-weight: normal; }
+    .current-card-area {
+      position: relative; display: flex; justify-content: center;
+      align-items: center; min-height: 240px;
+    }
+    .center-action {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 10px; text-align: center;
+    }
+    .center-action p { color: #facc15; font-weight: bold; }
+    .hand-row { display: flex; justify-content: center; align-items: center; gap: 14px; }
+    .hand {
+      display: flex; justify-content: center; align-items: center;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .deck-box { min-width: 70px; color: #cbd5e1; font-size: 13px; text-align: center; }
+    .deck-button { margin-bottom: 5px; background: #1e3a8a; }
+    .card {
+      position: relative; width: 150px; overflow: hidden; border: 3px solid #64748b;
+      border-radius: 10px; color: #111827; background: #f8fafc;
+      box-shadow: 0 4px 12px rgba(0,0,0,.4);
+    }
+    .card.has-ability { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,.6); }
+    .card.selectable { cursor: pointer; }
+    .card.selectable:hover { transform: translateY(-4px); border-color: #38bdf8; }
+    .card.selected { border-color: #facc15; box-shadow: 0 0 14px #facc15; transform: translateY(-4px); }
+    .card-art { position: relative; width: 100%; height: 165px; overflow: hidden; background: #cbd5e1; }
+    .card-image { display: block; width: 100%; height: 100%; object-fit: cover; background: #cbd5e1; }
+    .ability-overlay {
+      position: absolute; right: 4px; bottom: 4px; left: 4px; z-index: 2;
+      max-height: 72%; overflow: auto; padding: 6px;
+      border: 1px solid rgba(255,255,255,.75); border-radius: 6px;
+      color: #fff; background: rgba(15,23,42,.9); font-size: 10px;
+      line-height: 1.35; text-align: center; cursor: pointer;
+    }
+    .ability-overlay strong { display: block; margin-bottom: 2px; color: #facc15; }
+    .ability-overlay.is-hidden { opacity: 0; }
+    .card-name { padding: 5px 3px 2px; text-align: center; font-size: 14px; font-weight: bold; }
+    .card-meta { padding: 1px 3px 3px; color: #475569; text-align: center; font-size: 10px; }
+    .stats {
+      display: flex; justify-content: space-around; gap: 2px;
+      padding: 5px 3px 7px; font-size: 10px; font-weight: bold; white-space: nowrap;
+    }
+    .stat-atk { color: #dc2626; }
+    .stat-hp { color: #16a34a; }
+    .stat-spd { color: #2563eb; }
+    .enemy-hand .card { width: 82px; border-width: 2px; }
+    .enemy-hand .card-art { height: 70px; }
+    .enemy-hand .card-name { font-size: 9px; }
+    .enemy-hand .card-meta { font-size: 8px; }
+    .enemy-hand .stats { display: block; padding: 2px; font-size: 7px; text-align: center; }
+    .enemy-hand .stats span { display: block; }
+    .enemy-hand .ability-overlay { font-size: 7px; padding: 3px; }
+    .enemy-card-back {
+      width: 82px; height: 108px; padding: 5px; border: 2px solid #cbd5e1;
+      border-radius: 9px;
+      background: repeating-linear-gradient(45deg,#1d4ed8,#1d4ed8 7px,#1e3a8a 7px,#1e3a8a 14px);
+    }
+    .enemy-card-back-inner {
+      display: flex; width: 100%; height: 100%; justify-content: center;
+      align-items: center; border: 1px solid rgba(255,255,255,.5);
+      border-radius: 5px; color: white; font-size: 24px; font-weight: bold;
+    }
+    .enemy-card-back.mvp-back {
+      border: 3px solid #facc15;
+      background: radial-gradient(circle,#7f1d1d,#450a0a 55%,#1f0a0a);
+      box-shadow: 0 0 12px rgba(250,204,21,.7);
+    }
+    .mvp-back .enemy-card-back-inner { color: #fef3c7; }
+    .empty { padding: 10px; color: #94a3b8; text-align: center; }
+    .message {
+      min-height: 76px; padding: 10px; line-height: 1.5; white-space: pre-line;
+    }
+    .winner { margin: 8px 0; color: #facc15; text-align: center; font-size: 22px; font-weight: bold; }
+    .damage-event {
+      position: absolute; top: 17%; z-index: 20; pointer-events: none;
+      animation: damageUp 2s ease-out forwards;
+    }
+    .attack-order {
+      display: block; color: #facc15; font-size: 15px; font-weight: bold;
+      text-align: center; text-shadow: 2px 2px #111827; white-space: nowrap;
+    }
+    .damage-number {
+      display: block; color: #ef4444; font-size: 32px; font-weight: bold;
+      text-align: center; text-shadow: 2px 2px #111827, 0 0 8px #facc15;
+      white-space: nowrap;
+    }
+    @keyframes damageUp {
+      to { opacity: 0; transform: translate(-50%,-70px) scale(1.3); }
+    }
+    .modal {
+      position: fixed; inset: 0; z-index: 1000; display: none;
+      justify-content: center; align-items: center; padding: 16px;
+      background: rgba(0,0,0,.75);
+    }
+    .modal.open { display: flex; }
+    .dialog {
+      width: min(850px,100%); max-height: 85vh; overflow: auto; padding: 16px;
+      border: 1px solid #64748b; border-radius: 12px; background: #111827;
+    }
+    .dialog-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .dialog-head h2 { margin: 0; }
+    .card-grid {
+      display: grid; grid-template-columns: repeat(auto-fill,minmax(135px,1fr));
+      justify-items: center; gap: 10px;
+    }
+    .modal-help { margin: 0 0 12px; color: #cbd5e1; line-height: 1.5; white-space: pre-line; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+    .stat-choice-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      width: 170px; min-height: 190px; padding: 14px;
+      border: 3px solid #64748b; border-radius: 12px;
+      color: #fff; background: linear-gradient(160deg,#334155,#0f172a); text-align: center;
+    }
+    .stat-choice-card:hover { border-color: #facc15; }
+    .stat-choice-icon { font-size: 38px; }
+    .stat-choice-name { font-size: 18px; font-weight: bold; }
+    .stat-choice-description { color: #cbd5e1; font-size: 13px; }
+    .stat-choice-increase { color: #facc15; font-weight: bold; }
+    @media (max-width: 650px) {
+      h1 { font-size: 22px; }
+      .map-grid { gap: 4px; padding: 5px; }
+      .map-cell { min-height: 68px; padding: 3px; font-size: 10px; }
+      .battle-field { grid-template-columns: minmax(0,1fr) 70px minmax(0,1fr); gap: 5px; }
+      .side { min-height: 230px; padding: 7px; }
+      .side-title { font-size: 13px; }
+      .side-title span { font-size: 10px; }
+      .current-card-area { min-height: 180px; }
+      .card { width: 120px; }
+      .card-art { height: 130px; }
+      .card-name { font-size: 11px; }
+      .card-meta,.stats { font-size: 8px; }
+      .center-action button { padding: 8px 3px; font-size: 11px; }
+      .enemy-hand { gap: 5px; }
+      .enemy-hand .card,.enemy-card-back { width: 62px; }
+      .enemy-card-back { height: 88px; }
+      .enemy-hand .card-art { height: 55px; }
+      .enemy-hand .card-name { font-size: 8px; }
+      .enemy-hand .stats { font-size: 6px; }
+      .damage-number { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+<main class="game">
+  <h1>미드가르드 카드 탐험</h1>
+  <div class="topbar">
+    <div class="status">현재 위치: <strong id="locationText">중앙 시작 지점</strong></div>
+    <div class="status">맵: <strong id="stageText">1</strong></div>
+    <div class="status">보유 카드: <strong id="ownedCount">10</strong>장</div>
+    <button id="editDeckButton" class="hidden">덱 편집</button>
+    <button id="restartButton">처음부터</button>
+  </div>
+
+  <section class="panel map-panel" id="mapScreen">
+    <h2>탐험 지도</h2>
+    <p class="map-intro">중앙에서 출발해 인접한 칸으로 이동하세요. 방문하지 않은 칸은 그림자로 가려져 있습니다.</p>
+    <div class="map-legend">
+      <span>🕶 미탐험</span><span>⚔ 몬스터 무리</span><span>🐾 야생 몬스터</span>
+      <span>· 아무 일 없음</span><span>🏕 진지</span><span>👑 보스</span>
+    </div>
+    <div class="map-grid" id="map"></div>
+    <p class="map-help" id="mapHelp"></p>
+    <div class="modal-actions"><button id="retryButton" class="hidden">현재 칸 재도전</button></div>
+  </section>
+
+  <section id="battleScreen" class="hidden">
+    <div class="panel battle-top">
+      <strong id="stageTitle">전투</strong>
+      <div><button id="deckButton">보유 카드 확인</button><button id="mapButton" disabled>맵으로</button></div>
+    </div>
+    <section class="panel enemy-hand-panel">
+      <h2>적 손패 <span id="enemyHandCount"></span></h2>
+      <div class="enemy-hand" id="enemyHand"></div>
+    </section>
+    <section class="battle-field">
+      <div class="side">
+        <div class="side-title">적 <span id="enemyStatus">카드 공개 대기</span></div>
+        <div class="current-card-area" id="enemyCurrent"></div>
+      </div>
+      <div class="center-action">
+        <p id="actionLabel">적이 카드를 세트합니다.</p>
+        <button id="battleButton" disabled>전투 시작</button>
+      </div>
+      <div class="side">
+        <div class="side-title">나 <span id="playerStatus">카드 선택 대기</span></div>
+        <div class="current-card-area" id="playerCurrent"><div class="empty">적 카드가 공개되면 대응 카드를 선택하세요.</div></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>내 손패</h2>
+      <div class="hand-row">
+        <div class="hand" id="playerHand"></div>
+        <div class="deck-box">
+          <button class="deck-button" id="deckCountButton">DECK</button>
+          <div>덱 <strong id="deckCount">0</strong>장</div>
+        </div>
+      </div>
+    </section>
+    <div class="winner" id="winnerText"></div>
+    <section class="message" id="battleLog"></section>
+  </section>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <section class="dialog" role="dialog" aria-modal="true">
+    <div class="dialog-head">
+      <h2 id="modalTitle">카드 선택</h2>
+      <button id="closeModal">닫기</button>
+    </div>
+    <p class="modal-help hidden" id="modalHelp"></p>
+    <div class="card-grid" id="modalCards"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </section>
+</div>
+
+<script>
+  const CARD_DATA = [
+    { name:"HONET", image:"images/honet.jpg", atk:5, hp:6, spd:4, element:"풍속성" },
+    { name:"GOLEM", image:"images/golem.jpg", atk:6, hp:10, spd:1, element:"지속성" },
+    { name:"THIEF BUG", image:"images/thief_bug.jpg", atk:5, hp:5, spd:5, element:"암속성" },
+    { name:"DETALE", image:"images/detale.jpg", atk:7, hp:8, spd:3, element:"암속성" },
+    { name:"MUKA", image:"images/muka.jpg", atk:4, hp:7, spd:3, element:"지속성" },
+    { name:"WOLF", image:"images/wolf.jpg", atk:6, hp:5, spd:5, element:"지속성" },
+    { name:"FABRE", image:"images/fabre.jpg", atk:3, hp:9, spd:2, element:"지속성" },
+    { name:"PORING", image:"images/poring.jpg", atk:2, hp:6, spd:4, element:"수속성" },
+    { name:"EGGYRA", image:"images/eggyra.jpg", atk:4, hp:7, spd:3, element:"암속성" },
+    { name:"ORK WARRIOR", image:"images/ork_warrior.jpg", atk:6, hp:8, spd:2, element:"화속성" },
+    { name:"JOKER", image:"images/joker.jpg", atk:8, hp:5, spd:5, element:"암속성" },
+    { name:"CREAMY", image:"images/creamy.jpg", atk:3, hp:5, spd:6, element:"풍속성" },
+    { name:"PARASITE", image:"images/parasite.jpg", atk:4, hp:8, spd:2, element:"지속성" },
+    { name:"PERMETER", image:"images/permeter.jpg", atk:5, hp:9, spd:2, element:"성속성" },
+    { name:"POPORING", image:"images/poporing.jpg", atk:2, hp:5, spd:5, element:"수속성" },
+    { name:"PUPA", image:"images/pupa.jpg", atk:2, hp:10, spd:1, element:"지속성" },
+    { name:"GARM", image:"images/garm.jpg", atk:8, hp:10, spd:4, element:"수속성" }
+  ];
+
+  const ABILITIES = {
+    JOKER: { title:"조커 (JOKER)", text:"전투 시작 시 상대의 공격력과 남은 체력을 바꿉니다." },
+    MUKA: { title:"무카 (MUKA)", text:"전투에서 일반 공격 피해를 받으면 받은 피해만큼 상대에게 되돌려줍니다." },
+    PORING: { title:"포링 (PORING)", text:"전투 후 살아 있다면 입힌 피해만큼 체력을 회복합니다." },
+    PERMETER: { title:"퍼머터 (PERMETER)", text:"전투 시작 시 자기 손패의 카드들을 각각 3 회복합니다." }
+  };
+
+  const GRID_W = 5, GRID_H = 4, CELL_COUNT = GRID_W * GRID_H;
+  const START_CELL = 7, CAMP_SAVE_KEY = "midgard-camp-defense-v1";
+
+  const state = {
+    collection: [], deckIds: new Set(), mapNumber: 1, cells: [],
+    currentCell: START_CELL, mapSnapshot: [], encounterSnapshot: [],
+    levelUpResults: [], encounterNames: [], finalBossData: null,
+    playerDeck: [], playerHand: [], enemyCards: [], mvpCard: null,
+    stagedPlayer: null, stagedEnemy: null, phase: "map", eventType: null,
+    bossPhase: 0, gameId: 0, selectedCampIds: new Set(), campBossId: null,
+    deckEditorUnlocked: false, modalOnClose: null
+  };
+
+  const $ = id => document.getElementById(id);
+  const mapElement = $("map"), playerHandElement = $("playerHand");
+  const enemyHandElement = $("enemyHand"), playerCurrent = $("playerCurrent");
+  const enemyCurrent = $("enemyCurrent"), logElement = $("battleLog");
+
+  function shuffle(items) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function makeCard(data, level = 1, enemy = false, extra = {}) {
+    const card = {
+      ...data, id: extra.id || data.name, level,
+      maxHp: data.maxHp || data.hp,
+      currentHp: data.currentHp || data.maxHp || data.hp,
+      revealed: false, abilityTextVisible: true, abilityNotice: "", ...extra
+    };
+
+    if (enemy && !extra.keepStats && level > 1) {
+      for (let i = 1; i < level; i++) {
+        const stat = ["atk", "maxHp", "spd"][Math.floor(Math.random() * 3)];
+        card[stat]++;
+      }
+      card.hp = card.maxHp;
+      card.currentHp = card.maxHp;
+    }
+    return card;
+  }
+
+  function baseStatsFor(card) {
+    const base = CARD_DATA.find(item => item.name === card.name);
+    return {
+      atk: base.atk, maxHp: base.hp, hp: base.hp,
+      spd: base.spd, level: 1, currentHp: base.hp
+    };
+  }
+
+  function startNewGame() {
+    state.gameId++;
+    state.collection = shuffle(CARD_DATA).slice(0, 10)
+      .map(data => ({ ...makeCard(data), id: data.name }));
+    state.deckIds = new Set(state.collection.map(card => card.id));
+    state.mapNumber = 1;
+    state.currentCell = START_CELL;
+    state.deckEditorUnlocked = false;
+    state.modalOnClose = null;
+    $("editDeckButton").classList.add("hidden");
+    $("ownedCount").textContent = state.collection.length;
+    closeModal();
+    createMap();
+    showMap();
+  }
+
+  function createMap() {
+    const cells = Array.from({ length:CELL_COUNT }, (_, id) => ({
+      id, revealed:id === START_CELL, cleared:id === START_CELL,
+      event:null, failed:false, resultText:""
+    }));
+    const candidates = cells.map(cell => cell.id).filter(id => id !== START_CELL);
+    const perimeter = candidates.filter(id => {
+      const row = Math.floor(id / GRID_W), col = id % GRID_W;
+      return row === 0 || row === GRID_H - 1 || col === 0 || col === GRID_W - 1;
+    });
+    const bossId = perimeter[Math.floor(Math.random() * perimeter.length)];
+    cells[bossId].event = "boss";
+
+    // 보스 칸을 제외한 18칸에 나머지 이벤트를 정확히 배정합니다.
+    const events = [
+      ...Array(6).fill("mob"), ...Array(4).fill("wild"),
+      ...Array(7).fill("nothing"), "camp"
+    ];
+    const remaining = candidates.filter(id => id !== bossId);
+    shuffle(events).forEach((event, index) => { cells[remaining[index]].event = event; });
+
+    state.cells = cells;
+    state.currentCell = START_CELL;
+    state.mapSnapshot = state.collection.map(card => ({
+      id:card.id, level:card.level, atk:card.atk, maxHp:card.maxHp,
+      hp:card.hp, spd:card.spd, currentHp:card.currentHp
+    }));
+    $("retryButton").classList.add("hidden");
+    drawMap();
+  }
+
+  function neighbors(id) {
+    const row = Math.floor(id / GRID_W), col = id % GRID_W, result = [];
+    if (row > 0) result.push(id - GRID_W);
+    if (row < GRID_H - 1) result.push(id + GRID_W);
+    if (col > 0) result.push(id - 1);
+    if (col < GRID_W - 1) result.push(id + 1);
+    return result;
+  }
+
+  function eventLabel(cell) {
+    if (!cell.revealed) return "그림자";
+    if (cell.id === START_CELL) return "시작 지점";
+    if (cell.resultText) return cell.resultText;
+    if (cell.cleared) return "클리어";
+    return {
+      mob:"⚔ 몬스터 무리", wild:"🐾 야생 몬스터",
+      nothing:"· 아무 것도 없음", camp:"🏕 진지", boss:"👑 보스"
+    }[cell.event] || "탐험";
+  }
+
+  function drawMap() {
+    mapElement.innerHTML = "";
+    const adjacent = new Set(neighbors(state.currentCell));
+
+    state.cells.forEach(cell => {
+      const button = document.createElement("button");
+      button.className = "map-cell";
+      if (!cell.revealed) {
+        button.classList.add("shadow");
+        button.textContent = "🕶\n미탐험";
+      } else {
+        button.textContent = `${eventLabel(cell)}\n${cell.id === START_CELL ? "중앙" : `칸 ${cell.id + 1}`}`;
+      }
+      if (cell.cleared) button.classList.add("cleared");
+      if (cell.id === state.currentCell) button.classList.add("current");
+      if (cell.event === "boss" && cell.revealed) button.classList.add("boss-cell");
+      if (cell.event === "boss" && cell.failed && !cell.cleared) button.classList.add("failed-boss");
+      if (cell.event === "camp" && cell.revealed) button.classList.add("camp-cell");
+
+      const canMove = adjacent.has(cell.id);
+      button.disabled = !canMove || state.phase !== "map";
+      if (canMove) button.classList.add("available");
+      button.addEventListener("click", () => moveToCell(cell.id));
+      mapElement.appendChild(button);
+    });
+
+    $("stageText").textContent = String(state.mapNumber);
+    $("locationText").textContent = state.currentCell === START_CELL
+      ? "중앙 시작 지점"
+      : `맵 ${state.mapNumber} · 칸 ${state.currentCell + 1}`;
+    $("retryButton").classList.toggle("hidden", !state.cells[state.currentCell].failed);
+    $("mapHelp").textContent =
+      "이동 가능한 칸은 노란색 테두리로 표시됩니다. 미클리어 칸은 통과할 수 없습니다. 인접한 다른 길로 우회할 수 있습니다.";
+    updateDeckButton();
+  }
+
+  function updateDeckButton() {
+    $("editDeckButton").classList.toggle(
+      "hidden", !(state.collection.length > 10 || state.deckEditorUnlocked)
+    );
+  }
+
+  function showMap() {
+    state.phase = "map";
+    $("mapScreen").classList.remove("hidden");
+    $("battleScreen").classList.add("hidden");
+    drawMap();
+  }
+
+  function moveToCell(id) {
+    if (state.phase !== "map" || !neighbors(state.currentCell).includes(id)) return;
+    const cell = state.cells[id];
+    if (!cell.cleared) {
+      state.currentCell = id;
+      cell.revealed = true;
+      drawMap();
+      triggerCell(cell);
+    } else {
+      state.currentCell = id;
+      cell.revealed = true;
+      drawMap();
+    }
+  }
+
+  function showNotice(title, text, onClose, buttonText = "확인") {
+    state.modalOnClose = onClose || null;
+    $("modalTitle").textContent = title;
+    $("modalHelp").textContent = text;
+    $("modalHelp").classList.remove("hidden");
+    $("modalCards").innerHTML = "";
+    $("modalActions").innerHTML = "";
+    $("closeModal").classList.remove("hidden");
+    $("closeModal").textContent = buttonText;
+    $("modal").classList.add("open");
+    $("modal").setAttribute("aria-hidden", "false");
+  }
+
+  function triggerCell(cell) {
+    cell.failed = false;
+    if (cell.event === "nothing") {
+      cell.cleared = true;
+      cell.resultText = "아무 것도 없음";
+      drawMap();
+      showNotice("탐험 결과", "아무 것도 발견되지 않았습니다.", showMap);
+      return;
+    }
+    if (cell.event === "wild") { encounterWildMonster(cell); return; }
+    if (cell.event === "camp") { visitCamp(cell); return; }
+    if (cell.event === "mob") {
+      showNotice("몬스터 무리 발견", "몬스터 무리가 발견되었습니다.", startMobEncounter);
+      return;
+    }
+    if (cell.event === "boss") {
+      showNotice("보스 발견", "보스 몬스터가 나타났습니다.", startBossEncounter);
+    }
+  }
+
+  function encounterWildMonster(cell) {
+    const owned = new Set(state.collection.map(card => card.name));
+    const available = CARD_DATA.filter(card => !owned.has(card.name));
+    if (!available.length) {
+      cell.cleared = true;
+      cell.resultText = "아무 것도 없음";
+      drawMap();
+      showNotice("탐험 결과", "새로 얻을 수 있는 몬스터 카드가 없습니다. 아무 것도 발견되지 않았습니다.", showMap);
+      return;
+    }
+
+    const data = available[Math.floor(Math.random() * available.length)];
+    state.collection.push({ ...makeCard(data), id:data.name });
+    cell.cleared = true;
+    cell.resultText = `${data.name} 합류`;
+    $("ownedCount").textContent = state.collection.length;
+
+    let extraMessage = "";
+    if (state.collection.length > 10 && !state.deckEditorUnlocked) {
+      state.deckEditorUnlocked = true;
+      updateDeckButton();
+      extraMessage = "\n보유 카드가 10장을 넘어 덱 편집 기능이 열렸습니다. 덱에는 정확히 10장을 선택할 수 있습니다.";
+    }
+    drawMap();
+    showNotice(
+      "야생 몬스터 합류",
+      `야생 몬스터 '${data.name}'를 발견했습니다. 아군으로 합류합니다.${extraMessage}`,
+      showMap
+    );
+  }
+
+  function buildEnemy(data, level, isBoss = false) {
+    const card = makeCard(data, level, true);
+    card.isMvp = isBoss;
+    return card;
+  }
+
+  function randomEnemyLevel() {
+    return Math.min(2 + Math.floor((state.mapNumber - 1) * 1.5) +
+      Math.floor(Math.random() * 3), 10);
+  }
+
+  function createRandomEnemySet(count, levelBoost = 0) {
+    const result = [];
+    for (let i = 0; i < count; i++) {
+      const data = CARD_DATA[Math.floor(Math.random() * CARD_DATA.length)];
+      const level = Math.min(randomEnemyLevel() + levelBoost, 10);
+      result.push(buildEnemy(data, level, false));
+    }
+    return result;
+  }
+
+  function beginEncounter(title, eventType) {
+    state.gameId++;
+    state.encounterSnapshot = state.collection.map(card => ({
+      id:card.id, level:card.level, atk:card.atk, maxHp:card.maxHp,
+      hp:card.hp, spd:card.spd, currentHp:card.currentHp
+    }));
+    state.levelUpResults = [];
+    state.encounterNames = [];
+    state.eventType = eventType;
+    state.phase = "select";
+    state.stagedPlayer = null;
+    state.stagedEnemy = null;
+
+    const selectedCards = state.collection.filter(card => state.deckIds.has(card.id));
+    state.playerDeck = shuffle(selectedCards.map(card => ({
+      ...card, currentHp:card.maxHp, hp:card.maxHp, revealed:true,
+      abilityNotice:"", abilityTextVisible:true
+    })));
+    state.playerHand = state.playerDeck.splice(0, 3);
+
+    $("stageTitle").textContent = title;
+    $("winnerText").textContent = "";
+    $("mapScreen").classList.add("hidden");
+    $("battleScreen").classList.remove("hidden");
+    $("mapButton").disabled = true;
+    render();
+  }
+
+  function startMobEncounter() {
+    beginEncounter("몬스터 무리와의 조우", "mob");
+    const count = 3 + Math.floor(Math.random() * 3);
+    state.enemyCards = createRandomEnemySet(count - 1);
+    const bossData = CARD_DATA[Math.floor(Math.random() * CARD_DATA.length)];
+    state.mvpCard = buildEnemy(bossData, 10, true);
+    state.bossPhase = 0;
+    state.encounterNames = [...state.enemyCards.map(card => card.name), state.mvpCard.name];
+    logElement.textContent =
+      `몬스터 무리 ${count}마리가 나타났습니다. 마지막에는 레벨 10 무리 보스가 출전합니다.`;
+    setEnemyCard();
+  }
+
+  function startBossEncounter() {
+    beginEncounter(`맵 ${state.mapNumber} 보스 스테이지`, "boss");
+    state.enemyCards = createRandomEnemySet(3);
+    const firstBossData = CARD_DATA[Math.floor(Math.random() * CARD_DATA.length)];
+    state.mvpCard = buildEnemy(firstBossData, Math.min(randomEnemyLevel() + 2, 10), true);
+    state.finalBossData = CARD_DATA[Math.floor(Math.random() * CARD_DATA.length)];
+    state.bossPhase = 1;
+    state.encounterNames = [firstBossData.name, state.finalBossData.name];
+    logElement.textContent =
+      "보스 스테이지 1페이즈입니다. 몬스터 무리를 물리치면 강화된 적 2명과 최종 보스가 등장합니다.";
+    setEnemyCard();
+  }
+
+  function getSavedCamp() {
+    try {
+      const value = localStorage.getItem(CAMP_SAVE_KEY);
+      return value ? JSON.parse(value) : null;
+    } catch { return null; }
+  }
+
+  function visitCamp() {
+    const saved = getSavedCamp();
+    if (!saved || !Array.isArray(saved.cards) || saved.cards.length !== 5) {
+      openCampSetup();
+      return;
+    }
+
+    beginEncounter("진지 방어전", "camp");
+    const enemies = saved.cards.map(savedCard => {
+      const data = CARD_DATA.find(item => item.name === savedCard.name);
+      if (!data) return null;
+      return makeCard(data, savedCard.level || 1, false, {
+        keepStats:true, atk:savedCard.atk, maxHp:savedCard.maxHp,
+        hp:savedCard.maxHp, currentHp:savedCard.maxHp,
+        spd:savedCard.spd, id:savedCard.name, isMvp:savedCard.isBoss
+      });
+    }).filter(Boolean);
+
+    const bossIndex = Math.max(0, enemies.findIndex(card => card.isMvp));
+    state.mvpCard = enemies[bossIndex] || enemies.pop();
+    state.mvpCard.isMvp = true;
+    state.enemyCards = enemies.filter(card => card !== state.mvpCard);
+    state.bossPhase = 0;
+    state.encounterNames = enemies.map(card => card.name);
+    logElement.textContent =
+      "저장된 진지 방어대와 대결합니다. 보스로 지정된 몬스터는 출전 순서만 다르며 능력치 보너스는 없습니다.";
+    setEnemyCard();
+  }
+
+  function openCampSetup() {
+    state.modalOnClose = null;
+    state.selectedCampIds.clear();
+    state.campBossId = null;
+    $("modalTitle").textContent = "진지 몬스터 배치";
+    $("modalHelp").textContent =
+      "카드 5장을 선택한 뒤, 선택한 카드 중 하나를 다시 눌러 보스로 지정하세요. 보스 지정에는 능력치 보너스가 없습니다.";
+    $("modalHelp").classList.remove("hidden");
+    $("modalCards").innerHTML = "";
+    $("modalActions").innerHTML = "";
+    $("closeModal").classList.remove("hidden");
+
+    state.collection.forEach(card => {
+      const element = createCardElement(card, true);
+      element.addEventListener("click", () => {
+        if (!state.selectedCampIds.has(card.id)) {
+          if (state.selectedCampIds.size >= 5) {
+            alert("진지에는 카드 5장만 배치할 수 있습니다.");
+            return;
+          }
+          state.selectedCampIds.add(card.id);
+          element.classList.add("selected");
+        } else {
+          state.campBossId = card.id;
+          document.querySelectorAll("#modalCards .card").forEach(item => {
+            item.dataset.boss = "false";
+            item.style.outline = "";
+          });
+          element.dataset.boss = "true";
+          element.style.outline = "3px solid #facc15";
+        }
+        updateCampSaveButton();
+      });
+      element.dataset.boss = "false";
+      $("modalCards").appendChild(element);
+    });
+
+    const saveButton = document.createElement("button");
+    saveButton.id = "saveCampButton";
+    saveButton.textContent = "저장하고 칸 클리어";
+    saveButton.disabled = true;
+    saveButton.addEventListener("click", saveCampSetup);
+    $("modalActions").appendChild(saveButton);
+    $("modal").classList.add("open");
+    $("modal").setAttribute("aria-hidden", "false");
+  }
+
+  function updateCampSaveButton() {
+    const button = $("saveCampButton");
+    if (button) button.disabled = state.selectedCampIds.size !== 5 || !state.campBossId;
+  }
+
+  function saveCampSetup() {
+    if (state.selectedCampIds.size !== 5 || !state.campBossId) return;
+    const cards = [...state.selectedCampIds].map(id => {
+      const card = state.collection.find(item => item.id === id);
+      return {
+        name:card.name, level:card.level, atk:card.atk,
+        maxHp:card.maxHp, spd:card.spd, isBoss:id === state.campBossId
+      };
+    });
+
+    try {
+      localStorage.setItem(CAMP_SAVE_KEY, JSON.stringify({ cards, savedAt:Date.now() }));
+    } catch {
+      alert("브라우저 저장소에 진지 구성을 저장하지 못했습니다.");
+      return;
+    }
+
+    closeModal();
+    const cell = state.cells[state.currentCell];
+    cell.cleared = true;
+    cell.resultText = "진지 클리어";
+    drawMap();
+    showNotice(
+      "진지 구성 저장",
+      "진지 구성을 저장했습니다. 다음 맵에서 진지를 방문하면 이 몬스터들과 대결합니다.",
+      showMap
+    );
+  }
+
+  function setEnemyCard() {
+    if (!state.enemyCards.length && !state.mvpCard) {
+      continueAfterBattle(state.gameId);
+      return;
+    }
+    state.stagedEnemy = !state.enemyCards.length
+      ? state.mvpCard
+      : state.enemyCards[Math.floor(Math.random() * state.enemyCards.length)];
+    state.stagedEnemy.revealed = true;
+    state.stagedPlayer = null;
+    state.phase = "select";
+    showCardInArea(enemyCurrent, state.stagedEnemy);
+    playerCurrent.innerHTML = '<div class="empty">적 카드를 확인하고 대응 카드를 선택하세요.</div>';
+    $("enemyStatus").textContent = state.stagedEnemy.isMvp
+      ? `보스 출전 · Lv.${state.stagedEnemy.level}`
+      : `적 카드 공개 · ${state.enemyCards.length}장 남음`;
+    $("playerStatus").textContent = "카드 선택 대기";
+    $("actionLabel").textContent = "적의 카드를 보고 대응하세요.";
+    $("battleButton").disabled = true;
+    logElement.textContent =
+      `${state.stagedEnemy.isMvp ? "보스" : "적"} ${state.stagedEnemy.name} (레벨 ${state.stagedEnemy.level})이(가) 출전했습니다.\n내 손패에서 대응 카드를 선택해 주세요.`;
+    render();
+  }
+
+  function render() {
+    playerHandElement.innerHTML = "";
+    if (!state.playerHand.length) playerHandElement.innerHTML = '<div class="empty">손패가 없습니다.</div>';
+
+    state.playerHand.forEach((card, index) => {
+      const element = createCardElement(card, true);
+      element.addEventListener("click", () => {
+        if (state.phase !== "select") return;
+        state.stagedPlayer = state.playerHand.splice(index, 1)[0];
+        showCardInArea(playerCurrent, state.stagedPlayer);
+        $("playerStatus").textContent = "대응 카드 선택 완료";
+        $("actionLabel").textContent = "전투를 시작하세요.";
+        $("battleButton").disabled = false;
+        state.phase = "ready";
+        render();
+      });
+      playerHandElement.appendChild(element);
+    });
+    $("deckCount").textContent = state.playerDeck.length;
+    renderEnemyHand();
+  }
+
+  function renderEnemyHand() {
+    enemyHandElement.innerHTML = "";
+    const cards = [...state.enemyCards, ...(state.mvpCard ? [state.mvpCard] : [])];
+    $("enemyHandCount").textContent = `(${cards.length}장)`;
+    if (!cards.length) {
+      enemyHandElement.innerHTML = '<div class="empty">적 손패가 비었습니다.</div>';
+      return;
+    }
+    cards.forEach(card => {
+      enemyHandElement.appendChild(card.revealed
+        ? createCardElement(card)
+        : createEnemyCardBack(Boolean(card.isMvp)));
+    });
+  }
+
+  function createEnemyCardBack(isBoss = false) {
+    const back = document.createElement("div");
+    back.className = "enemy-card-back" + (isBoss ? " mvp-back" : "");
+    const inner = document.createElement("div");
+    inner.className = "enemy-card-back-inner";
+    inner.textContent = isBoss ? "★ BOSS" : "?";
+    back.appendChild(inner);
+    return back;
+  }
+
+  function createCardElement(card, selectable = false) {
+    const element = document.createElement("div");
+    element.className = "card";
+    if (selectable) element.classList.add("selectable");
+    const ability = ABILITIES[card.name];
+    if (ability) element.classList.add("has-ability");
+
+    const art = document.createElement("div");
+    art.className = "card-art";
+    const image = document.createElement("img");
+    image.className = "card-image";
+    image.src = card.image;
+    image.alt = card.name;
+    image.onerror = () => { image.style.display = "none"; };
+    art.appendChild(image);
+
+    if (ability) {
+      const overlay = document.createElement("div");
+      overlay.className = "ability-overlay";
+      overlay.setAttribute("role", "button");
+      overlay.setAttribute("tabindex", "0");
+      const notice = card.abilityNotice || "";
+      const title = document.createElement("strong");
+      title.textContent = notice ? "능력 발동" : ability.title;
+      const text = document.createElement("span");
+      text.textContent = notice || ability.text;
+      overlay.append(title, text);
+      if (card.abilityTextVisible === false) overlay.classList.add("is-hidden");
+
+      const toggle = event => {
+        event.preventDefault();
+        event.stopPropagation();
+        card.abilityTextVisible = card.abilityTextVisible === false;
+        overlay.classList.toggle("is-hidden", card.abilityTextVisible === false);
+      };
+      overlay.addEventListener("click", toggle);
+      overlay.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") toggle(event);
+      });
+      art.appendChild(overlay);
+    }
+
+    const name = document.createElement("div");
+    name.className = "card-name";
+    name.textContent = card.name;
+    const meta = document.createElement("div");
+    meta.className = "card-meta";
+    meta.textContent = `${card.isMvp ? "보스 · " : ""}Lv.${card.level} · ${card.element}`;
+    const stats = document.createElement("div");
+    stats.className = "stats";
+    stats.innerHTML =
+      `<span class="stat-atk">공 ${card.atk}</span>` +
+      `<span class="stat-hp">체 ${card.currentHp}/${card.maxHp}</span>` +
+      `<span class="stat-spd">속 ${card.spd}</span>`;
+    element.append(art, name, meta, stats);
+    return element;
+  }
+
+  function showCardInArea(area, card) {
+    area.innerHTML = "";
+    area.appendChild(createCardElement(card));
+  }
+
+  function refreshCardArea(area, card) {
+    const events = [...area.querySelectorAll(".damage-event")];
+    events.forEach(item => item.remove());
+    showCardInArea(area, card);
+    events.forEach(item => area.appendChild(item));
+  }
+
+  function showDamageNumber(area, damage, label) {
+    if (damage <= 0) return;
+    const event = document.createElement("div");
+    event.className = "damage-event";
+    event.style.left = "50%";
+    const order = document.createElement("span");
+    order.className = "attack-order";
+    order.textContent = label;
+    const number = document.createElement("span");
+    number.className = "damage-number";
+    number.textContent = `-${damage}`;
+    event.append(order, number);
+    area.appendChild(event);
+    setTimeout(() => event.remove(), 2050);
+  }
+
+  function drawCard() {
+    if (!state.playerDeck.length) return null;
+    const card = state.playerDeck.pop();
+    state.playerHand.push(card);
+    return card;
+  }
+
+  function activatePermeter(card, side, messages) {
+    if (card.name !== "PERMETER") return;
+    const hand = side === "player"
+      ? state.playerHand
+      : [...state.enemyCards, ...(state.mvpCard ? [state.mvpCard] : [])];
+    let healed = 0;
+    hand.forEach(other => {
+      const before = other.currentHp;
+      other.currentHp = Math.min(other.maxHp, other.currentHp + 3);
+      if (other.currentHp > before) healed++;
+    });
+    card.abilityNotice = `전투 시작 능력: 손패 카드 ${healed}장을 3 회복했습니다.`;
+    card.abilityTextVisible = true;
+    messages.push(`${card.name} 능력: 손패 카드 ${healed}장을 회복했습니다.`);
+  }
+
+  function activateJoker(card, opponent, messages) {
+    if (card.name !== "JOKER") return;
+    const oldAttack = opponent.atk;
+    opponent.atk = opponent.currentHp;
+    opponent.maxHp = oldAttack;
+    opponent.hp = oldAttack;
+    opponent.currentHp = oldAttack;
+    card.abilityNotice = "전투 시작 능력: 상대의 공격력과 남은 체력을 교환했습니다.";
+    card.abilityTextVisible = true;
+    messages.push("JOKER 능력: 상대의 공격력과 남은 체력을 교환했습니다.");
+  }
+
+  async function battle() {
+    if (state.phase !== "ready" || !state.stagedPlayer || !state.stagedEnemy) return;
+    const gameId = state.gameId;
+    const player = state.stagedPlayer, enemy = state.stagedEnemy;
+    const messages = [`${player.name} VS ${enemy.name}`];
+    state.phase = "battle";
+    $("battleButton").disabled = true;
+    player.abilityNotice = "";
+    enemy.abilityNotice = "";
+    activatePermeter(player, "player", messages);
+    activatePermeter(enemy, "enemy", messages);
+    activateJoker(player, enemy, messages);
+    activateJoker(enemy, player, messages);
+
+    const dealt = new Map([[player, 0], [enemy, 0]]);
+    const received = new Map([[player, 0], [enemy, 0]]);
+    showCardInArea(playerCurrent, player);
+    showCardInArea(enemyCurrent, enemy);
+    logElement.textContent = messages.join("\n");
+    await delay(350);
+    if (gameId !== state.gameId) return;
+
+    function attack(attacker, target, label) {
+      const damage = Math.min(target.currentHp, attacker.atk);
+      target.currentHp -= damage;
+      dealt.set(attacker, dealt.get(attacker) + damage);
+      received.set(target, received.get(target) + damage);
+      const targetArea = target === player ? playerCurrent : enemyCurrent;
+      showCardInArea(targetArea, target);
+      showDamageNumber(targetArea, damage, label);
+      messages.push(`${attacker.name}이(가) ${target.name}에게 ${damage} 피해를 줍니다.`);
+      logElement.textContent = messages.join("\n");
+    }
+
+    if (player.spd > enemy.spd) {
+      attack(player, enemy, "선공");
+      if (enemy.currentHp > 0) {
+        await delay(2000);
+        if (gameId !== state.gameId) return;
+        attack(enemy, player, "반격");
+      }
+    } else if (enemy.spd > player.spd) {
+      attack(enemy, player, "선공");
+      if (player.currentHp > 0) {
+        await delay(2000);
+        if (gameId !== state.gameId) return;
+        attack(player, enemy, "반격");
+      }
+    } else {
+      const damageToEnemy = Math.min(enemy.currentHp, player.atk);
+      const damageToPlayer = Math.min(player.currentHp, enemy.atk);
+      enemy.currentHp -= damageToEnemy;
+      player.currentHp -= damageToPlayer;
+      dealt.set(player, damageToEnemy);
+      dealt.set(enemy, damageToPlayer);
+      received.set(player, damageToPlayer);
+      received.set(enemy, damageToEnemy);
+      showCardInArea(enemyCurrent, enemy);
+      showCardInArea(playerCurrent, player);
+      showDamageNumber(enemyCurrent, damageToEnemy, "동시");
+      showDamageNumber(playerCurrent, damageToPlayer, "동시");
+      messages.push(`${player.name}이(가) ${enemy.name}에게 ${damageToEnemy} 피해를 줍니다.`);
+      messages.push(`${enemy.name}이(가) ${player.name}에게 ${damageToPlayer} 피해를 줍니다.`);
+      logElement.textContent = messages.join("\n");
+      await delay(900);
+      if (gameId !== state.gameId) return;
+    }
+
+    const mukaPairs = [];
+    if (player.name === "MUKA" && received.get(player) > 0) {
+      mukaPairs.push([player, enemy, playerCurrent, enemyCurrent]);
+    }
+    if (enemy.name === "MUKA" && received.get(enemy) > 0) {
+      mukaPairs.push([enemy, player, enemyCurrent, playerCurrent]);
+    }
+
+    for (const [muka, target, mukaArea, targetArea] of mukaPairs) {
+      const returned = received.get(muka);
+      muka.abilityNotice = `능력 발동: 받은 피해 ${returned}만큼 상대에게 되돌립니다.`;
+      muka.abilityTextVisible = true;
+      refreshCardArea(mukaArea, muka);
+      if (target.currentHp > 0) {
+        const damage = Math.min(target.currentHp, returned);
+        target.currentHp -= damage;
+        dealt.set(muka, dealt.get(muka) + damage);
+        showCardInArea(targetArea, target);
+        showDamageNumber(targetArea, damage, "MUKA 반격");
+        messages.push(`MUKA가 피해를 되돌려 ${target.name}에게 ${damage} 피해를 줍니다.`);
+        logElement.textContent = messages.join("\n");
+        await delay(700);
+        if (gameId !== state.gameId) return;
+      }
+    }
+
+    if (player.name === "PORING" && player.currentHp > 0) {
+      const heal = Math.min(player.maxHp - player.currentHp, dealt.get(player));
+      player.currentHp += heal;
+      player.abilityNotice = `능력 발동: 체력을 ${heal} 회복합니다.`;
+      player.abilityTextVisible = true;
+      messages.push(`PORING이 체력을 ${heal} 회복합니다.`);
+    }
+    if (enemy.name === "PORING" && enemy.currentHp > 0) {
+      const heal = Math.min(enemy.maxHp - enemy.currentHp, dealt.get(enemy));
+      enemy.currentHp += heal;
+      enemy.abilityNotice = `능력 발동: 체력을 ${heal} 회복합니다.`;
+      enemy.abilityTextVisible = true;
+      messages.push(`적 PORING이 체력을 ${heal} 회복합니다.`);
+    }
+
+    refreshCardArea(playerCurrent, player);
+    refreshCardArea(enemyCurrent, enemy);
+    logElement.textContent = messages.join("\n");
+    await delay(700);
+    if (gameId !== state.gameId) return;
+
+    const playerDead = player.currentHp <= 0;
+    const enemyDead = enemy.currentHp <= 0;
+    if (!playerDead) {
+      player.abilityNotice = "";
+      player.abilityTextVisible = true;
+      state.playerHand.push(player);
+    }
+    if (enemyDead) {
+      if (enemy.isMvp) state.mvpCard = null;
+      else state.enemyCards = state.enemyCards.filter(card => card !== enemy);
+      drawCard();
+    }
+
+    state.stagedPlayer = null;
+    state.stagedEnemy = null;
+    state.phase = "select";
+    render();
+
+    if (state.playerHand.length === 0) {
+      loseEncounter();
+      return;
+    }
+
+    if (enemyDead && player.level < 10) {
+      openStatChoiceModal(player, () => continueAfterBattle(gameId));
+      return;
+    }
+    continueAfterBattle(gameId);
+  }
+
+  async function continueAfterBattle(gameId) {
+    if (gameId !== state.gameId) return;
+    if (state.playerHand.length === 0) {
+      loseEncounter();
+      return;
+    }
+
+    if (!state.enemyCards.length && !state.mvpCard) {
+      if (state.eventType === "boss" && state.bossPhase === 1) {
+        state.bossPhase = 2;
+        state.enemyCards = createRandomEnemySet(2, 3);
+        state.mvpCard = buildEnemy(state.finalBossData, 15, true);
+        $("stageTitle").textContent = `맵 ${state.mapNumber} 보스 스테이지 · 2페이즈`;
+        $("winnerText").textContent = "1페이즈 클리어!";
+        logElement.textContent =
+          "강화된 적 2명이 등장했습니다. 이들을 물리치면 레벨 15 최종 보스가 출전합니다.";
+        await delay(500);
+        if (gameId === state.gameId) setEnemyCard();
+        return;
+      }
+      clearEncounter();
+      return;
+    }
+    await delay(400);
+    if (gameId === state.gameId) setEnemyCard();
+  }
+
+  function formatLevelUpResults() {
+    if (!state.levelUpResults.length) return "이번 전투에서 레벨이 오른 몬스터가 없습니다.";
+    return state.levelUpResults
+      .map(item => `${item.name}: 레벨 ${item.from}에서 레벨 ${item.to}로 상승`)
+      .join("\n");
+  }
+
+  // includeLevelUps가 true인 승리 결과에서만 레벨업 내용을 붙입니다.
+  function showBattleResult(title, message, includeLevelUps = true) {
+    const levelText = includeLevelUps ? `\n\n${formatLevelUpResults()}` : "";
+    showNotice(title, `${message}${levelText}`, showMap, "맵으로");
+  }
+
+  function clearEncounter() {
+    const cell = state.cells[state.currentCell];
+    cell.cleared = true;
+    cell.failed = false;
+    state.phase = "result";
+    $("winnerText").textContent = "칸 클리어!";
+    $("battleButton").disabled = true;
+    $("mapButton").disabled = true;
+
+    if (state.eventType === "mob") {
+      cell.resultText = `${state.encounterNames[0] || "몬스터"} 전투`;
+    } else if (state.eventType === "camp") {
+      cell.resultText = "진지 전투";
+    } else if (state.eventType === "boss") {
+      cell.resultText = `${state.finalBossData?.name || "보스"} 전투`;
+    } else {
+      cell.resultText = "전투 클리어";
+    }
+
+    if (state.eventType === "boss") {
+      resetAllLevels();
+      state.mapNumber++;
+      createMap();
+      $("winnerText").textContent = "맵 보스 격파!";
+      showBattleResult(
+        "전투 승리",
+        "맵 보스를 물리쳤습니다. 다음 맵으로 이동합니다. 보유한 몬스터 카드는 유지되며, 레벨과 능력치는 새 맵 시작에 맞춰 1레벨 기본값으로 초기화되었습니다."
+      );
+    } else {
+      showBattleResult("전투 승리", "적을 모두 물리쳤습니다. 확인을 누르면 맵으로 돌아갑니다.");
+    }
+    drawMap();
+  }
+
+  function loseEncounter() {
+    state.phase = "result";
+    $("winnerText").textContent = "패배했습니다.";
+    $("battleButton").disabled = true;
+    $("mapButton").disabled = true;
+    const cell = state.cells[state.currentCell];
+    cell.failed = true;
+    restoreEncounterLevels();
+
+    if (state.eventType === "boss") {
+      const bossName = state.finalBossData?.name || state.mvpCard?.name ||
+        state.stagedEnemy?.name || "보스";
+      cell.resultText = `보스 몬스터 ${bossName}`;
+      drawMap();
+      showBattleResult(
+        "보스 스테이지 패배",
+        "이번 전투에서 올린 레벨과 능력치는 전투 시작 당시로 복구되었습니다. 맵 시작 시점으로는 되돌아가지 않으며, 별도 페널티 없이 재도전할 수 있습니다.",
+        false
+      );
+    } else {
+      drawMap();
+      showBattleResult(
+        "전투 패배",
+        "이번 전투에서 올린 레벨과 능력치는 전투 시작 당시로 복구되었습니다. 이 칸은 클리어되지 않았으며, 맵으로 돌아가 다시 도전할 수 있습니다.",
+        false
+      );
+    }
+  }
+
+  function restoreEncounterLevels() {
+    state.encounterSnapshot.forEach(saved => {
+      const card = state.collection.find(item => item.id === saved.id);
+      if (!card) return;
+      Object.assign(card, saved);
+      card.currentHp = card.maxHp;
+    });
+  }
+
+  function restoreMapLevels() {
+    state.mapSnapshot.forEach(saved => {
+      const card = state.collection.find(item => item.id === saved.id);
+      if (!card) return;
+      Object.assign(card, saved);
+      card.currentHp = card.maxHp;
+    });
+  }
+
+  function resetAllLevels() {
+    state.collection.forEach(card => {
+      Object.assign(card, baseStatsFor(card));
+      card.currentHp = card.maxHp;
+    });
+  }
+
+  function retryCurrentCell() {
+    const cell = state.cells[state.currentCell];
+    if (!cell || !cell.failed) return;
+    cell.failed = false;
+    if (cell.event === "mob") startMobEncounter();
+    else if (cell.event === "boss") startBossEncounter();
+    else if (cell.event === "camp") visitCamp(cell);
+    drawMap();
+  }
+
+  function openStatChoiceModal(card, onComplete) {
+    const choices = [
+      { key:"atk", name:"공격력", icon:"⚔️", description:"공격력이 1 증가합니다." },
+      { key:"maxHp", name:"체력", icon:"❤️", description:"최대 체력이 1 증가합니다." },
+      { key:"spd", name:"속도", icon:"💨", description:"속도가 1 증가합니다." }
+    ];
+    const omitted = Math.floor(Math.random() * choices.length);
+    const shown = choices.filter((_, index) => index !== omitted);
+    state.modalOnClose = null;
+    $("modalTitle").textContent = `${card.name} 레벨업 — 능력 선택`;
+    $("modalHelp").classList.add("hidden");
+    $("modalCards").innerHTML = "";
+    $("modalActions").innerHTML = "";
+    $("closeModal").classList.add("hidden");
+
+    shown.forEach(choice => {
+      const button = document.createElement("button");
+      button.className = "stat-choice-card";
+      button.innerHTML =
+        `<span class="stat-choice-icon">${choice.icon}</span>` +
+        `<span class="stat-choice-name">${choice.name}</span>` +
+        `<span class="stat-choice-description">${choice.description}</span>` +
+        `<span class="stat-choice-increase">+1 · 레벨 업</span>`;
+      button.addEventListener("click", () => applyLevelUp(card, choice.key, onComplete));
+      $("modalCards").appendChild(button);
+    });
+    $("modal").classList.add("open");
+    $("modal").setAttribute("aria-hidden", "false");
+  }
+
+  function applyLevelUp(card, statKey, onComplete) {
+    if (card.level >= 10) {
+      closeModal();
+      onComplete?.();
+      return;
+    }
+
+    const oldLevel = card.level;
+    card.level++;
+    card[statKey]++;
+    if (statKey === "maxHp") {
+      card.hp = card.maxHp;
+      if (card.currentHp > 0) card.currentHp = Math.min(card.maxHp, card.currentHp + 1);
+    }
+
+    const owned = state.collection.find(item => item.id === card.id);
+    if (owned) {
+      owned.level = card.level;
+      owned.atk = card.atk;
+      owned.maxHp = card.maxHp;
+      owned.hp = card.maxHp;
+      owned.spd = card.spd;
+      owned.currentHp = owned.maxHp;
+    }
+
+    const existing = state.levelUpResults.find(item => item.id === card.id);
+    if (existing) existing.to = card.level;
+    else state.levelUpResults.push({ id:card.id, name:card.name, from:oldLevel, to:card.level });
+
+    closeModal();
+    $("winnerText").textContent = `${card.name} 레벨 ${card.level}!`;
+    render();
+    onComplete?.();
+  }
+
+  function openCardModal(title, cards) {
+    state.modalOnClose = null;
+    $("modalTitle").textContent = title;
+    $("modalHelp").classList.add("hidden");
+    $("modalCards").innerHTML = "";
+    $("modalActions").innerHTML = "";
+    $("closeModal").classList.remove("hidden");
+    cards.forEach(card => $("modalCards").appendChild(createCardElement(card)));
+    $("modal").classList.add("open");
+    $("modal").setAttribute("aria-hidden", "false");
+  }
+
+  function openDeckEditor() {
+    if (state.collection.length <= 10 && !state.deckEditorUnlocked) return;
+    const selected = new Set(state.deckIds);
+    state.modalOnClose = null;
+    $("modalTitle").textContent = "덱 편집";
+    $("modalHelp").textContent =
+      `보유 카드 ${state.collection.length}장 중 덱에 넣을 카드 10장을 선택하세요. 현재 선택: ${selected.size}/10`;
+    $("modalHelp").classList.remove("hidden");
+    $("modalCards").innerHTML = "";
+    $("modalActions").innerHTML = "";
+    $("closeModal").classList.remove("hidden");
+
+    state.collection.forEach(card => {
+      const element = createCardElement(card, true);
+      if (selected.has(card.id)) element.classList.add("selected");
+      element.addEventListener("click", () => {
+        if (selected.has(card.id)) selected.delete(card.id);
+        else if (selected.size < 10) selected.add(card.id);
+        else {
+          alert("덱에는 최대 10장만 넣을 수 있습니다.");
+          return;
+        }
+        element.classList.toggle("selected", selected.has(card.id));
+        $("modalHelp").textContent =
+          `보유 카드 ${state.collection.length}장 중 덱에 넣을 카드 10장을 선택하세요. 현재 선택: ${selected.size}/10`;
+        saveButton.disabled = selected.size !== 10;
+      });
+      $("modalCards").appendChild(element);
+    });
+
+    const saveButton = document.createElement("button");
+    saveButton.textContent = "덱 저장";
+    saveButton.disabled = selected.size !== 10;
+    saveButton.addEventListener("click", () => {
+      if (selected.size !== 10) return;
+      state.deckIds = new Set(selected);
+      closeModal();
+    });
+    $("modalActions").appendChild(saveButton);
+    $("modal").classList.add("open");
+    $("modal").setAttribute("aria-hidden", "false");
+  }
+
+  function closeModal() {
+    $("modal").classList.remove("open");
+    $("modal").setAttribute("aria-hidden", "true");
+    $("closeModal").classList.remove("hidden");
+    $("closeModal").textContent = "닫기";
+    $("modalHelp").classList.add("hidden");
+    const callback = state.modalOnClose;
+    state.modalOnClose = null;
+    if (typeof callback === "function") callback();
+  }
+
+  function delay(milliseconds) {
+    return new Promise(resolve => setTimeout(resolve, milliseconds));
+  }
+
+  $("battleButton").addEventListener("click", battle);
+  $("restartButton").addEventListener("click", startNewGame);
+  $("retryButton").addEventListener("click", retryCurrentCell);
+  $("editDeckButton").addEventListener("click", openDeckEditor);
+  $("mapButton").addEventListener("click", showMap);
+  $("closeModal").addEventListener("click", closeModal);
+  $("deckButton").addEventListener("click", () => openCardModal("내가 보유한 카드", state.collection));
+  $("deckCountButton").addEventListener("click", () => {
+    openCardModal("내 덱에 남은 카드", [...state.playerDeck].reverse());
+  });
+  $("modal").addEventListener("click", event => {
+    const cannotClose = $("closeModal").classList.contains("hidden");
+    if (event.target === $("modal") && !cannotClose) closeModal();
+  });
+  document.addEventListener("keydown", event => {
+    const cannotClose = $("closeModal").classList.contains("hidden");
+    if (event.key === "Escape" && !cannotClose) closeModal();
+  });
+
+  startNewGame();
+</script>
+</body>
+</html>
