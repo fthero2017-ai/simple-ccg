@@ -228,6 +228,44 @@
       .enemy-hand .card-name { font-size: 8px; }
       .enemy-hand .stats { font-size: 6px; }
       .damage-number { font-size: 27px; }
+      .hand-row {
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .hand {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        flex: 1;
+        min-width: 0;
+        gap: 5px;
+      }
+
+      .hand .card {
+        width: 100%;
+        min-width: 0;
+        border-width: 2px;
+      }
+
+      .hand .card-art {
+        height: 90px;
+      }
+
+      .hand .card-name {
+        font-size: 8px;
+        overflow-wrap: anywhere;
+      }
+
+      .hand .card-meta {
+        font-size: 7px;
+      }
+
+      .hand .stats {
+        gap: 1px;
+        padding: 3px 1px 4px;
+        font-size: 7px;
+        white-space: normal;
+      }
     }
   </style>
 </head>
