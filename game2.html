@@ -93,6 +93,34 @@
  .app.mobile-dungeon .bar-bottom button{padding:5px 7px;font-size:10px}
 }
 
+
+/* Compact enemy strip: only creature art, matching weapon art and gold reward. */
+.monster-arena{padding:7px 9px}
+.monster-arena .roster-head{margin-bottom:4px}
+.monster-arena .roster-head .sub,.monster-arena .reward-line{display:none}
+.monster-roster{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:3px;padding:0;overflow:hidden}
+.monster-roster .enemy-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:48px;padding:3px 2px;text-align:center}
+.monster-roster .enemy-icon{display:grid;place-items:center;width:25px;height:25px;font-size:23px;line-height:1}
+.monster-roster .monster-art{width:25px;height:25px}
+.monster-roster .enemy-info{display:flex;align-items:center;justify-content:center;gap:2px;line-height:1}
+.monster-roster .enemy-need{display:flex;align-items:center;padding:0;color:inherit}
+.monster-roster .weapon-art{width:18px;height:18px;margin:0;vertical-align:middle}
+.monster-roster .enemy-reward{font-size:9px;font-weight:800;color:var(--gold);white-space:nowrap}
+.monster-roster .enemy-row.done{opacity:.65}
+@media(max-width:759px){
+ .app.mobile-dungeon .monster-arena{padding:5px 7px}
+ .app.mobile-dungeon .monster-arena .roster-head{margin-bottom:2px}
+ .app.mobile-dungeon .monster-arena .roster-head h2{font-size:12px}
+ .app.mobile-dungeon .monster-arena .roster-count{font-size:9px}
+ .app.mobile-dungeon .monster-roster{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:2px;padding:0}
+ .app.mobile-dungeon .monster-roster .enemy-row{flex:1 1 0;min-width:0;min-height:43px;padding:2px 1px}
+ .app.mobile-dungeon .monster-roster .enemy-icon,.app.mobile-dungeon .monster-roster .monster-art{width:22px;height:22px;font-size:21px}
+ .app.mobile-dungeon .monster-roster .weapon-art{width:16px;height:16px}
+ .app.mobile-dungeon .monster-roster .enemy-reward{font-size:8px}
+ .app.mobile-dungeon .dungeon-layout{gap:4px}
+ .app.mobile-dungeon .board-card{padding:4px}
+}
+
 </style>
 </head>
 <body>
@@ -103,9 +131,9 @@
 <section id="dungeon" class="screen active">
 <div class="layout dungeon-layout">
   <div class="card monster-card monster-arena">
-    <div class="roster-head"><div><h2>👾 던전의 적</h2><div class="sub">각 몬스터가 요구하는 등급의 무기를 드래그해 처치하세요.</div></div><span class="roster-count" id="rosterCount">0 / 5 처치</span></div>
+    <div class="roster-head"><h2>👾 던전의 적</h2><span class="roster-count" id="rosterCount">0 / 5 처치</span></div>
     <div class="monster-roster" id="monsterRoster"></div>
-    <div class="reward-line">무기 하나는 몬스터 한 마리와 매칭됩니다. 처치한 몬스터는 웨이브가 끝날 때까지 이곳에 표시됩니다.</div>
+    
   </div>
   <div class="card board-card">
     <div class="section-head"><div><h2>🌿 이끼 동굴 <span id="floorLabel">1층</span></h2><div class="sub">보드의 광석을 터치해 무기를 캐고, 같은 아이템과 광석을 합쳐 더 강한 장비를 만드세요.</div></div><span class="level-tag" id="stageLabel">탐험 1</span></div>
@@ -149,10 +177,10 @@ function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function regen(){const now=Date.now(),elapsed=Math.floor((now-s.lastEnergy)/REGEN_MS);if(elapsed>0){s.energy=Math.min(MAX_ENERGY,s.energy+elapsed);s.lastEnergy=s.energy>=MAX_ENERGY?now:s.lastEnergy+elapsed*REGEN_MS;save()}}
 function renderHUD(){regen();syncHapticButton();$('coins').textContent=s.coins;$('energy').textContent=s.energy;$('energyText').textContent=`${s.energy} / ${MAX_ENERGY}`;$('heroLv').textContent=s.heroLv;$('energyMax').textContent=MAX_ENERGY;$('stageLabel').textContent=`웨이브 ${s.stage+1}`;$('floorLabel').textContent=`${s.stage+1}차`;$('houseLv').textContent=s.houseLv;$('wins').textContent=s.wins;renderRoster();$('upgradeBtn').textContent=`업그레이드 · 🪙 ${200*s.houseLv}`;$('progressText').textContent=`웨이브 ${s.stage+1} · ${s.wins}마리 처치. 서로 다른 등급 무기로 남은 몬스터를 상대하세요.`}
 function monsterMarkup(index){const m=monsters[index],src=spriteFiles.monster?.[index];return src?`<img class=\"monster-art\" src=\"${src}\" alt=\"${escapeHtml(m.name)}\" loading=\"lazy\" decoding=\"async\" onerror=\"this.replaceWith(document.createTextNode('${m.emoji}'))\">`:m.emoji}
-function renderRoster(){const done=s.defeated.filter(Boolean).length;$('rosterCount').textContent=`${done} / ${monsters.length} 처치`;$('monsterRoster').innerHTML=monsters.map((m,i)=>{const killed=s.defeated[i],grade=m.weaponLevel,weapon=chains.weapon[grade-1];return `<div class="enemy-row ${killed?'done':''}"><span class="enemy-icon">${killed?'✅':monsterMarkup(i)}</span><div><div class="enemy-name">${m.name}</div><div class="enemy-need">${iconMarkup({type:'weapon',level:grade},'weapon-art')} ${weapon[1]} · 등급 ${grade} · 🪙 ${rewardFor(m)}</div></div><span class="enemy-state">${killed?'처치 완료':'무기 필요'}</span></div>`}).join('')}
+function renderRoster(){const done=s.defeated.filter(Boolean).length;$('rosterCount').textContent=`${done} / ${monsters.length} 처치`;$('monsterRoster').innerHTML=monsters.map((m,i)=>{const killed=s.defeated[i],grade=m.weaponLevel;return `<div class="enemy-row ${killed?'done':''}" aria-label="${escapeHtml(m.name)} · 등급 ${grade} 무기 · 보상 ${rewardFor(m)} 골드" title="${escapeHtml(m.name)} · 등급 ${grade} 장비 · ${rewardFor(m)} 골드"><span class="enemy-icon">${monsterMarkup(i)}</span><div class="enemy-info"><span class="enemy-need">${iconMarkup({type:'weapon',level:grade},'weapon-art')}</span><span class="enemy-reward">🪙 ${rewardFor(m)}</span></div></div>`}).join('')}
 function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 
-function draw(){const dpr=Math.min(window.devicePixelRatio||1,2),baseW=COLS*(CELL+GAP)+PAD*2,baseH=ROWS*(CELL+GAP)+PAD*2,card=canvas.parentElement,maxW=Math.max(120,(card?.clientWidth||canvas.clientWidth||620)-28);let scale=Math.min(maxW/baseW,1.5);const app=document.querySelector('.app');if(app?.classList.contains('desktop-dungeon')||app?.classList.contains('mobile-dungeon')){const fixed=Array.from(card.children).filter(el=>el!==canvas).reduce((sum,el)=>{const r=el.getBoundingClientRect(),st=getComputedStyle(el);return sum+r.height+(parseFloat(st.marginTop)||0)+(parseFloat(st.marginBottom)||0)},0),st=getComputedStyle(card),available=card.clientHeight-fixed-(parseFloat(st.paddingTop)||0)-(parseFloat(st.paddingBottom)||0)-12;scale=Math.min(scale,available/baseH)}scale=Math.max(.32,scale);const w=baseW*scale,h=baseH*scale;canvas.style.width=`${w}px`;canvas.style.height=`${h}px`;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(canvas.width/baseW,0,0,canvas.height/baseH,0,0);ctx.clearRect(0,0,baseW,baseH);const now=performance.now();pops=pops.filter(p=>now-p.time<430);for(let i=0;i<s.board.length;i++){const col=i%COLS,row=Math.floor(i/COLS),x=PAD+col*(CELL+GAP),y=PAD+row*(CELL+GAP),selected=s.select===i,hover=pointer===i;rounded(x,y,CELL,CELL,13);ctx.fillStyle=selected?'#576b72':hover?'#3c4e5f':'#1d2937';ctx.fill();ctx.strokeStyle=selected?'#f3c96b':hover?'#91d9c4':'#485767';ctx.lineWidth=selected?3:hover?2:1.4;ctx.stroke();const it=s.board[i],incoming=oreFx?.to===i&&now-oreFx.start<420;if(it&&!incoming){const fx=pops.find(p=>p.index===i);let itemScale=1;if(fx){const t=Math.max(0,Math.min(1,(now-fx.time)/430));itemScale=1+Math.sin(t*Math.PI*2.2)*Math.exp(-t*5)*.22;if(t>=1)pops=pops.filter(p=>p!==fx)}ctx.save();ctx.translate(x+CELL/2,y+CELL/2-4);ctx.scale(itemScale,itemScale);ctx.shadowColor='#0008';ctx.shadowBlur=9;drawItemArt(it,0,0,70);ctx.restore();ctx.fillStyle='#dce6e7';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText(itemName(it),x+CELL/2,y+CELL-10);ctx.fillStyle='#f2cf7b';ctx.font='bold 12px system-ui';ctx.textAlign='right';ctx.fillText('★'.repeat(Math.min(it.level,4)),x+CELL-7,y+16)}else if(!it){ctx.fillStyle='#ffffff12';ctx.beginPath();ctx.arc(x+CELL/2,y+CELL/2,3,0,Math.PI*2);ctx.fill()}}
+function draw(){const dpr=Math.min(window.devicePixelRatio||1,2),baseW=COLS*(CELL+GAP)+PAD*2,baseH=ROWS*(CELL+GAP)+PAD*2,card=canvas.parentElement,app=document.querySelector('.app'),mobileFit=app?.classList.contains('mobile-dungeon'),maxW=Math.max(120,(card?.clientWidth||canvas.clientWidth||620)-(mobileFit?14:28));let scale=Math.min(maxW/baseW,1.5);if(app?.classList.contains('desktop-dungeon')||mobileFit){const fixed=Array.from(card.children).filter(el=>el!==canvas).reduce((sum,el)=>{const r=el.getBoundingClientRect(),st=getComputedStyle(el);return sum+r.height+(parseFloat(st.marginTop)||0)+(parseFloat(st.marginBottom)||0)},0),st=getComputedStyle(card),available=card.clientHeight-fixed-(parseFloat(st.paddingTop)||0)-(parseFloat(st.paddingBottom)||0)-12;scale=Math.min(scale,available/baseH)}scale=Math.max(.32,scale);const w=baseW*scale,h=baseH*scale;canvas.style.width=`${w}px`;canvas.style.height=`${h}px`;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(canvas.width/baseW,0,0,canvas.height/baseH,0,0);ctx.clearRect(0,0,baseW,baseH);const now=performance.now();pops=pops.filter(p=>now-p.time<430);for(let i=0;i<s.board.length;i++){const col=i%COLS,row=Math.floor(i/COLS),x=PAD+col*(CELL+GAP),y=PAD+row*(CELL+GAP),selected=s.select===i,hover=pointer===i;rounded(x,y,CELL,CELL,13);ctx.fillStyle=selected?'#576b72':hover?'#3c4e5f':'#1d2937';ctx.fill();ctx.strokeStyle=selected?'#f3c96b':hover?'#91d9c4':'#485767';ctx.lineWidth=selected?3:hover?2:1.4;ctx.stroke();const it=s.board[i],incoming=oreFx?.to===i&&now-oreFx.start<420;if(it&&!incoming){const fx=pops.find(p=>p.index===i);let itemScale=1;if(fx){const t=Math.max(0,Math.min(1,(now-fx.time)/430));itemScale=1+Math.sin(t*Math.PI*2.2)*Math.exp(-t*5)*.22;if(t>=1)pops=pops.filter(p=>p!==fx)}ctx.save();ctx.translate(x+CELL/2,y+CELL/2-4);ctx.scale(itemScale,itemScale);ctx.shadowColor='#0008';ctx.shadowBlur=9;drawItemArt(it,0,0,70);ctx.restore();ctx.fillStyle='#dce6e7';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText(itemName(it),x+CELL/2,y+CELL-10);ctx.fillStyle='#f2cf7b';ctx.font='bold 12px system-ui';ctx.textAlign='right';ctx.fillText('★'.repeat(Math.min(it.level,4)),x+CELL-7,y+16)}else if(!it){ctx.fillStyle='#ffffff12';ctx.beginPath();ctx.arc(x+CELL/2,y+CELL/2,3,0,Math.PI*2);ctx.fill()}}
 if(oreFx){const elapsed=now-oreFx.start,t=Math.max(0,Math.min(1,elapsed/420)),ease=1-Math.pow(1-t,3),fromX=PAD+(oreFx.from%COLS)*(CELL+GAP)+CELL/2,fromY=PAD+Math.floor(oreFx.from/COLS)*(CELL+GAP)+CELL/2,toX=PAD+(oreFx.to%COLS)*(CELL+GAP)+CELL/2,toY=PAD+Math.floor(oreFx.to/COLS)*(CELL+GAP)+CELL/2,x=fromX+(toX-fromX)*ease,y=fromY+(toY-fromY)*ease-Math.sin(t*Math.PI)*26;ctx.save();ctx.globalAlpha=1;ctx.shadowColor='#ffe6a0';ctx.shadowBlur=20;ctx.translate(x,y);ctx.rotate(-.35*(1-t));drawItemArt({type:'weapon',level:oreFx.level},0,0,42+18*Math.sin(t*Math.PI));ctx.restore();if(elapsed>=420)oreFx=null}
 particles=particles.filter(p=>now-p.time<p.life);for(const p of particles){const t=(now-p.time)/p.life,ease=1-(1-t)*(1-t),x=p.x+p.dx*ease,y=p.y+p.dy*ease+Math.sin(t*Math.PI)*p.lift,r=p.size*(1-t);ctx.globalAlpha=1-t;ctx.fillStyle=p.color;if(p.star){ctx.save();ctx.translate(x,y);ctx.rotate(p.rot+t*4);ctx.fillRect(-r/2,-r/2,r,r);ctx.restore()}else{ctx.beginPath();ctx.arc(x,y,Math.max(.5,r),0,Math.PI*2);ctx.fill()}}ctx.globalAlpha=1;if(particles.length||pops.some(p=>now-p.time<430)||oreFx){if(!fxRunning){fxRunning=true;requestAnimationFrame(function tick(){draw();if(particles.length||pops.some(p=>performance.now()-p.time<430)||oreFx)requestAnimationFrame(tick);else fxRunning=false})}}}
 
