@@ -1412,16 +1412,19 @@
 
     const playerDead = player.currentHp <= 0;
     const enemyDead = enemy.currentHp <= 0;
+    let drewCard = false;
+
     if (!playerDead) {
       player.abilityNotice = "";
       player.abilityTextVisible = true;
       state.playerHand.push(player);
     }
+
     if (enemyDead) {
       if (enemy.isMvp) state.mvpCard = null;
       else state.enemyCards = state.enemyCards.filter(card => card !== enemy);
 
-      await drawCard();
+      drewCard = Boolean(await drawCard());
       if (gameId !== state.gameId) return;
     }
 
@@ -1436,9 +1439,16 @@
     }
 
     if (enemyDead && player.level < 10) {
+      // 카드 뽑기 애니메이션이 끝난 뒤 1초 후 레벨업 창을 엽니다.
+      if (drewCard) {
+        await delay(1000);
+        if (gameId !== state.gameId) return;
+      }
+
       openStatChoiceModal(player, () => continueAfterBattle(gameId));
       return;
     }
+
     continueAfterBattle(gameId);
   }
 

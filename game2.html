@@ -121,6 +121,19 @@
  .app.mobile-dungeon .board-card{padding:4px}
 }
 
+
+/* Mobile board focus: keep only the dungeon name and devote the lower panel to the board. */
+@media(max-width:759px){
+ .app.mobile-dungeon .board-card{padding:4px;gap:0}
+ .app.mobile-dungeon .board-card>.section-head{flex:0 0 auto;min-height:24px;margin:0 0 2px;padding:0 4px}
+ .app.mobile-dungeon .board-card>.section-head .sub,
+ .app.mobile-dungeon .board-card>.section-head .level-tag,
+ .app.mobile-dungeon .board-card>.section-head #floorLabel,
+ .app.mobile-dungeon .board-legend,
+ .app.mobile-dungeon .bar-bottom{display:none!important}
+ .app.mobile-dungeon .board-card>#board{flex:0 0 auto!important;min-height:0;max-width:100%;align-self:center!important;margin:0 auto!important;object-fit:contain}
+}
+
 </style>
 </head>
 <body>
@@ -136,7 +149,7 @@
     
   </div>
   <div class="card board-card">
-    <div class="section-head"><div><h2>🌿 이끼 동굴 <span id="floorLabel">1층</span></h2><div class="sub">보드의 광석을 터치해 무기를 캐고, 같은 아이템과 광석을 합쳐 더 강한 장비를 만드세요.</div></div><span class="level-tag" id="stageLabel">탐험 1</span></div>
+    <div class="section-head"><div><h2>이끼 동굴 <span id="floorLabel" aria-hidden="true"></span></h2><div class="sub">보드의 광석을 터치해 무기를 캐고, 같은 아이템과 광석을 합쳐 더 강한 장비를 만드세요.</div></div><span class="level-tag" id="stageLabel">탐험 1</span></div>
     <canvas id="board" width="620" height="696" aria-label="아이템 머지 보드와 낡은 단검을 캐는 광석"></canvas>
     <div class="board-legend"><span>🪨 보드 위 광석을 터치해 무기 채굴 (⚡1) · 광석도 같은 등급끼리 합성</span><span>⚔️ 완성한 무기를 위 몬스터 영역으로 드래그</span><span>✨ 같은 단계끼리 합성</span></div>
     <div class="bar-bottom card"><div class="energy-info">⚡ 에너지 <b id="energyText">12 / 12</b> <span class="sub">· 20초마다 1 회복</span></div><div class="bottom-nav"><button class="secondary" id="hintBtn">도움말</button></div></div>
