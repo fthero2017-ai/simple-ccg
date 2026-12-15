@@ -799,7 +799,7 @@
       #battleScreen {
         --stage-art:clamp(72px,21vw,96px);
         --hand-art:clamp(39px,11vw,58px);
-        --enemy-art:clamp(37px,10vw,52px);
+        --enemy-art:clamp(39px,11vw,58px);
         --hand-gap:3px;
       }
       #battleScreen .panel { padding:5px; margin-bottom:5px; }
@@ -881,6 +881,10 @@
       #playerHand .has-ability .card-emoji { transform:translateY(-5px); }
       #enemyHand .has-ability .card-emoji { transform:translateY(-4px); }
       #playerHand :is(.ability-toggle,.ability-overlay) { display:none; }
+      #playerHand .player-hand-ability-name {
+        right:1px; bottom:1px; left:1px; padding:1px; font-size:clamp(6px,1.8vw,8px);
+        line-height:1.05; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      }
       #playerHand .mobile-hand-ability {
         position:absolute; top:calc(var(--hand-art) - 22px); inset-inline:0; bottom:auto; z-index:3;
         display:flex; align-items:flex-end; justify-content:center; min-height:22px; padding:1px 1px 2px;
@@ -920,6 +924,17 @@
 
       .modal { padding:9px; }
       .dialog { max-height:88vh; max-height:88dvh; padding:9px; }
+      #modal:has(#modalCards.deck-editor-mode) { padding:2px; }
+      #modal:has(#modalCards.deck-editor-mode) .dialog {
+        width:100%; max-width:none; padding:4px; border-radius:8px;
+      }
+      #modal:has(#modalCards.deck-editor-mode) #modalCards.deck-editor-mode {
+        justify-items:stretch;
+      }
+      #modal:has(#modalCards.deck-editor-mode) .deck-editor-section {
+        width:100%; padding:6px; border-radius:8px;
+      }
+      #modal:has(#modalCards.deck-editor-mode) .deck-editor-cards { gap:4px; }
       .dialog-head { margin-bottom:7px; }
       .dialog-head h2 { font-size:16px; }
       #closeModal { flex:none; min-height:40px; }
@@ -932,8 +947,8 @@
       .card-grid .stats { min-height:36px; padding:1px 4px 3px; }
       .card-grid .stat-value { font-size:10px; }
       .deck-editor-cards .card { max-width:none; border-width:1px; border-radius:8px; }
-      .deck-editor-cards .card-art { height:clamp(54px,17vw,82px); }
-      .deck-editor-cards .card-emoji { font-size:clamp(27px,8vw,40px); }
+      .deck-editor-cards .card-art { height:clamp(66px,20vw,94px); }
+      .deck-editor-cards .card-emoji { font-size:clamp(32px,9.5vw,48px); }
       .deck-editor-cards .card-name { min-height:25px; padding:3px 2px 1px; font-size:clamp(8px,2.7vw,10px); }
       .deck-editor-cards .card-meta { min-height:14px; padding:1px 2px 2px; font-size:8px; }
       .deck-editor-cards .stats { min-height:33px; padding:1px 2px 3px; font-size:8px; }
@@ -1897,6 +1912,15 @@
 
     state.playerHand.forEach(card => {
       const element = createCardElement(card, true);
+      const ability = ABILITIES[card.name];
+      if (ability) {
+        const abilityName = document.createElement("span");
+        abilityName.className = "enemy-ability-name player-hand-ability-name";
+        abilityName.textContent = ability.skillName;
+        abilityName.title = ability.skillName;
+        abilityName.setAttribute("aria-label", `특수능력: ${ability.skillName}`);
+        element.querySelector(".card-art")?.appendChild(abilityName);
+      }
       element.addEventListener("click", () => stagePlayerCard(card));
       playerHandElement.appendChild(element);
     });
