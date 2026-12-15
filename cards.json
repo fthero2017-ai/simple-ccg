@@ -1,0 +1,177 @@
+{
+  "cards": [
+    {
+      "name": "HONET",
+      "emoji": "🐝",
+      "atk": 5,
+      "hp": 6,
+      "spd": 4,
+      "element": "풍속성"
+    },
+    {
+      "name": "GOLEM",
+      "emoji": "🪨",
+      "atk": 6,
+      "hp": 10,
+      "spd": 1,
+      "element": "지속성"
+    },
+    {
+      "name": "THIEF BUG",
+      "emoji": "🪲",
+      "atk": 5,
+      "hp": 5,
+      "spd": 5,
+      "element": "암속성"
+    },
+    {
+      "name": "DETALE",
+      "emoji": "🐉",
+      "atk": 7,
+      "hp": 8,
+      "spd": 3,
+      "element": "암속성"
+    },
+    {
+      "name": "MUKA",
+      "emoji": "🌵",
+      "atk": 4,
+      "hp": 7,
+      "spd": 3,
+      "element": "지속성"
+    },
+    {
+      "name": "WOLF",
+      "emoji": "🐺",
+      "atk": 6,
+      "hp": 5,
+      "spd": 5,
+      "element": "지속성"
+    },
+    {
+      "name": "FABRE",
+      "emoji": "🐛",
+      "atk": 3,
+      "hp": 9,
+      "spd": 2,
+      "element": "지속성"
+    },
+    {
+      "name": "PORING",
+      "emoji": "💧",
+      "atk": 2,
+      "hp": 6,
+      "spd": 4,
+      "element": "수속성"
+    },
+    {
+      "name": "EGGYRA",
+      "emoji": "🔮",
+      "atk": 4,
+      "hp": 7,
+      "spd": 3,
+      "element": "암속성"
+    },
+    {
+      "name": "ORK WARRIOR",
+      "emoji": "👹",
+      "atk": 6,
+      "hp": 8,
+      "spd": 2,
+      "element": "화속성"
+    },
+    {
+      "name": "JOKER",
+      "emoji": "🃏",
+      "atk": 8,
+      "hp": 5,
+      "spd": 5,
+      "element": "암속성"
+    },
+    {
+      "name": "CREAMY",
+      "emoji": "🦋",
+      "atk": 3,
+      "hp": 5,
+      "spd": 6,
+      "element": "풍속성"
+    },
+    {
+      "name": "PARASITE",
+      "emoji": "🪱",
+      "atk": 4,
+      "hp": 8,
+      "spd": 2,
+      "element": "지속성"
+    },
+    {
+      "name": "PERMETER",
+      "emoji": "🐢",
+      "atk": 5,
+      "hp": 9,
+      "spd": 2,
+      "element": "성속성"
+    },
+    {
+      "name": "POPORING",
+      "emoji": "💗",
+      "atk": 2,
+      "hp": 5,
+      "spd": 5,
+      "element": "수속성"
+    },
+    {
+      "name": "PUPA",
+      "emoji": "🥚",
+      "atk": 2,
+      "hp": 10,
+      "spd": 1,
+      "element": "지속성"
+    },
+    {
+      "name": "GARM",
+      "emoji": "🐻‍❄️",
+      "atk": 8,
+      "hp": 10,
+      "spd": 4,
+      "element": "수속성"
+    }
+  ],
+  "abilities": {
+    "JOKER": {
+      "title": "조커 (JOKER)",
+      "skillName": "운명 교환",
+      "text": "전투 시작 시 상대의 공격력과 남은 체력을 바꿉니다."
+    },
+    "MUKA": {
+      "title": "무카 (MUKA)",
+      "skillName": "가시 반격",
+      "text": "전투에서 일반 공격 피해를 받으면 받은 피해만큼 상대에게 되돌려줍니다."
+    },
+    "PORING": {
+      "title": "포링 (PORING)",
+      "skillName": "물방울 회복",
+      "text": "전투 후 살아 있다면 입힌 피해만큼 체력을 회복합니다."
+    },
+    "PERMETER": {
+      "title": "퍼머터 (PERMETER)",
+      "skillName": "수호의 손길",
+      "text": "전투 시작 시 자기 손패의 카드들을 각각 3 회복합니다."
+    },
+    "THIEF BUG": {
+      "title": "도둑벌레 (THIEF BUG)",
+      "skillName": "선제 기습",
+      "text": "상대보다 빠르면 속도 차이만큼 일반 공격 피해가 증가합니다."
+    },
+    "ORK WARRIOR": {
+      "title": "오크 전사 (ORK WARRIOR)",
+      "skillName": "대장 지휘",
+      "text": "출전해 싸울 때마다 내 손패와 자신의 공격력 +1."
+    },
+    "GOLEM": {
+      "title": "골렘 (GOLEM)",
+      "skillName": "전투 준비",
+      "text": "전투 시작 시 자신의 체력을 1 회복합니다."
+    }
+  }
+}

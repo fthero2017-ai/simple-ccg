@@ -686,8 +686,94 @@
     .stat-choice-card:hover { border-color: #facc15; }
     .stat-choice-icon { font-size: 38px; }
     .stat-choice-name { font-size: 18px; font-weight: bold; }
-    .stat-choice-description { color: #cbd5e1; font-size: 13px; }
-    .stat-choice-increase { color: #facc15; font-weight: bold; }
+    .stat-choice-description { font-size: 13px; }
+    .stat-choice-increase { color: #facc15; font-size: 13px; font-weight: bold; }
+    .hand-limit-label {
+      display:inline-block; margin-left:5px; padding:3px 8px; border:1px solid #64748b;
+      border-radius:999px; color:#e2e8f0; background:#1e293b; font-size:12px;
+      vertical-align:middle; white-space:nowrap; font-variant-numeric:tabular-nums;
+    }
+    .hand-limit-label.is-full { color:#fde68a; border-color:#a8843e; background:#392916; }
+    .hand-discard-dialog {
+      width:min(690px,calc(100% - 24px)); max-width:none; max-height:min(92vh,690px);
+      max-height:min(92dvh,690px); padding:0; overflow:hidden;
+      color:#f8fafc; background:linear-gradient(165deg,#242d40,#111827 60%);
+      border:1px solid #9a7945; border-radius:16px; box-shadow:0 22px 80px #020617d9;
+    }
+    .hand-discard-dialog[open] { display:flex; flex-direction:column; }
+    .hand-discard-dialog::backdrop { background:rgba(2,6,23,.78); }
+    .hand-discard-head { padding:17px 18px 12px; }
+    .hand-discard-head h2 { margin:0 0 5px; font-size:21px; }
+    .hand-discard-head p { margin:0; color:#d2dcec; font-size:13px; line-height:1.45; }
+    .hand-discard-head strong { color:#fde68a; }
+    .hand-discard-options {
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px;
+      min-height:0; padding:4px 18px 14px; overflow-y:auto; overscroll-behavior:contain;
+    }
+    .discard-option {
+      position:relative; display:flex; flex-direction:column; min-width:0; width:100%;
+      padding:0 0 6px; border:2px solid #50617a; border-radius:10px;
+      color:#f8fafc; background:#192438; text-align:center; overflow:hidden;
+    }
+    .discard-option:hover { background:#24354c; border-color:#9cb3ce; }
+    .discard-option:focus-visible { outline:2px solid #f8fafc; outline-offset:1px; }
+    .discard-option.new-draw { border-color:#ddaf55; }
+    .discard-option[aria-pressed="true"] { background:#4c2631; border-color:#fda4af; }
+    .discard-option[aria-pressed="true"]::after {
+      content:"✓"; position:absolute; top:3px; right:3px; z-index:3; display:grid; place-items:center;
+      width:17px; height:17px; border-radius:50%; color:#4c1423; background:#fecdd3;
+      font-size:11px; font-weight:900;
+    }
+    .discard-option-portrait { position:relative; height:61px; width:100%; }
+    .discard-option-portrait .card-emoji { font-size:33px; }
+    .discard-option-tag {
+      position:absolute; left:3px; top:3px; z-index:2; padding:2px 4px; border-radius:5px;
+      color:#4b2c09; background:#fde68a; font-size:9px; font-weight:900; white-space:nowrap;
+    }
+    .discard-option-name {
+      display:block; width:100%; margin:5px 0 2px; padding:0 2px; font-size:12px;
+      line-height:1.2; font-weight:900; overflow-wrap:anywhere;
+    }
+    .discard-option-meta { width:100%; padding:0 2px; font-size:9px; color:#cbd5e1; overflow-wrap:anywhere; }
+    .discard-option-stats {
+      display:flex; flex-wrap:wrap; justify-content:center; gap:2px 5px; width:100%; padding:5px 2px 0;
+      color:#e2e8f0; font-size:10px; font-weight:800; font-variant-numeric:tabular-nums;
+    }
+    .discard-option-stats span { white-space:nowrap; }
+    .hand-discard-foot {
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      padding:11px 18px; border-top:1px solid #39465a; background:#111827;
+    }
+    .hand-discard-foot p { margin:0; color:#e2e8f0; font-size:12px; overflow-wrap:anywhere; }
+    #confirmHandDiscard { flex:none; color:#fff; background:#a52d41; font-weight:900; white-space:nowrap; }
+    #confirmHandDiscard:disabled { background:#334155; color:#cbd5e1; }
+    .mobile-hand-ability { display:none; }
+    .hand-ability-dialog {
+      width:min(380px,calc(100% - 28px)); max-height:85vh; padding:16px;
+      border:1px solid #d4b56e; border-radius:14px; color:#f8fafc; background:#172338;
+      box-shadow:0 16px 48px #020617b3;
+    }
+    .hand-ability-dialog::backdrop { background:#020617bf; }
+    .hand-ability-dialog h2 { margin:0 0 8px; color:#fde68a; font-size:18px; }
+    .hand-ability-dialog p { margin:0 0 12px; font-size:14px; line-height:1.55; }
+    .hand-ability-dialog p:first-child { margin:0 0 5px; color:#cbd5e1; font-size:12px; }
+    .hand-ability-dialog form { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+    .hand-ability-dialog button { min-height:44px; }
+    .hand-ability-dialog .hand-ability-close { background:#334155; }
+    @media (max-width:560px) {
+      .hand-discard-head { padding:12px 10px 8px; }
+      .hand-discard-head h2 { font-size:17px; }
+      .hand-discard-head p { font-size:11px; }
+      .hand-discard-options { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:3px 10px 9px; }
+      .discard-option-portrait { height:43px; }
+      .discard-option-portrait .card-emoji { font-size:25px; }
+      .discard-option-name { font-size:10px; }
+      .discard-option-meta { font-size:8px; }
+      .discard-option-stats { gap:2px 3px; font-size:8px; }
+      .hand-discard-foot { padding:8px 10px; }
+      .hand-discard-foot p { font-size:11px; }
+      #confirmHandDiscard { padding:8px 9px; font-size:12px; }
+    }
 
     @media (max-width: 650px) {
       h1 { font-size: 22px; }
@@ -700,61 +786,152 @@
       .map-cell-title { font-size: 8px; }
       .map-cell-coord { font-size: 7px; }
       .map-compass { top: 12px; right: 12px; width: 35px; height: 35px; font-size: 18px; }
-      .battle-field { grid-template-columns: minmax(0,1fr) 70px minmax(0,1fr); gap: 5px; }
-      .side { min-height: 230px; padding: 7px; }
-      .side-title { font-size: 13px; }
-      .side-title span { font-size: 10px; }
-      .current-card-area { min-height: 180px; }
-      .card { width: 120px; }
-      .card-art { height: 130px; }
-      .card-name { font-size: 11px; }
-      .card-meta,.stats { font-size: 8px; }
-      .center-action button { padding: 8px 3px; font-size: 11px; }
-      .enemy-hand { gap: 5px; }
-      .enemy-hand .card,.enemy-card-back { width: 62px; }
-      .enemy-card-back { height: 88px; }
-      .mvp-back .enemy-card-back-symbol { font-size:11px; }
-      .enemy-hand .card-art { height: 55px; }
-      .enemy-hand .card-name { font-size: 8px; }
-      .enemy-hand .stats { font-size: 6px; }
+    }
+
+    @media (max-width:650px), (max-width:950px) and (hover:none) and (pointer:coarse) {
+      .game:has(#battleScreen:not(.hidden)) { padding-top:6px; }
+      .game:has(#battleScreen:not(.hidden)) h1 {
+        position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+      }
+      .game:has(#battleScreen:not(.hidden)) .topbar { gap:3px; margin-bottom:5px; justify-content:flex-start; }
+      .game:has(#battleScreen:not(.hidden)) .status { padding:4px; font-size:11px; line-height:1.25; }
+      .game:has(#battleScreen:not(.hidden)) .topbar button { padding:4px 6px; min-height:29px; font-size:11px; }
+      #battleScreen {
+        --stage-art:clamp(72px,21vw,96px);
+        --hand-art:clamp(39px,11vw,58px);
+        --enemy-art:clamp(37px,10vw,52px);
+        --hand-gap:3px;
+      }
+      #battleScreen .panel { padding:5px; margin-bottom:5px; }
+      #battleScreen h2 { margin:0; font-size:14px; line-height:1.25; }
+      .battle-top { gap:4px 8px; }
+      .battle-top > div { display:flex; gap:4px; }
+      #stageTitle { flex:1 1 90px; font-size:13px; line-height:1.28; overflow-wrap:anywhere; }
+      .battle-top button { min-height:35px; padding:5px 8px; font-size:12px; white-space:nowrap; }
+
+      .battle-field { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin-bottom:6px; }
+      .battle-field .side { grid-row:1; min-height:0; padding:5px; }
+      .battle-field .side:first-child { grid-column:1; }
+      .battle-field .side:last-child { grid-column:2; }
+      .side-title { min-height:20px; align-items:center; gap:4px; margin-bottom:3px; font-size:13px; line-height:1.2; }
+      .side-title span { font-size:10px; line-height:1.25; text-align:right; }
+      .current-card-area { min-height:calc(var(--stage-art) + 93px); }
+      .current-card-area .empty { padding:8px; font-size:12px; line-height:1.35; }
+      .current-card-area .battle-card-slot { width:min(100%,158px); }
+      .current-card-area .card { width:100%; border-radius:10px; }
+      .current-card-area .card-art { height:var(--stage-art); }
+      .current-card-area .card-emoji { font-size:clamp(37px,10vw,54px); }
+      .current-card-area .card-name { min-height:22px; padding:3px 3px 1px; font-size:12px; }
+      .current-card-area .card-meta { min-height:15px; padding:1px 3px 2px; font-size:10px; }
+      .current-card-area .stats { min-height:38px; padding:1px 5px 3px; }
+      .current-card-area .stat-value { font-size:11px; }
+      .current-card-area .stat-emoji { font-size:17px; }
+      .current-card-area .ability-toggle { top:3px; right:3px; min-height:25px; }
+      .current-card-area .ability-overlay { inset:auto 3px 3px; max-height:calc(100% - 29px); padding:3px 5px; font-size:11px; line-height:1.3; }
+      .current-card-area .ability-overlay strong { margin-bottom:1px; }
+      .current-card-area .ability-overlay.is-hidden { pointer-events:none; }
+      .staged-player-card::after { content:"눌러서 손패로 되돌리기"; padding:3px; font-size:10px; }
+      .center-action {
+        grid-column:1 / -1; grid-row:2; display:grid; grid-template-columns:minmax(0,1fr) auto;
+        align-items:center; gap:2px 8px; padding:4px 5px 4px 8px;
+        border:1px solid #64748b; border-radius:9px; background:rgba(15,23,42,.94); text-align:left;
+      }
+      #actionLabel { grid-column:1; grid-row:1; margin:0; font-size:12px; line-height:1.3; word-break:keep-all; }
+      .center-action .combat-legend { grid-column:1; grid-row:2; max-width:none; color:#cbd5e1; text-align:left; font-size:9px; }
+      .center-action .combat-legend br { display:none; }
+      .center-action .legend-kill::before { content:" · "; color:#cbd5e1; }
+      .center-action button { grid-column:2; grid-row:1 / 3; min-height:44px; padding:5px 11px; font-size:13px; white-space:nowrap; }
+
+      .player-hand-panel { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 5px; }
+      .player-hand-panel h2 { grid-column:1; grid-row:1; }
+      .hand-limit-label { margin-left:2px; padding:2px 5px; font-size:10px; }
+      .hand-row { display:contents; }
+      .deck-box {
+        grid-column:2; grid-row:1; display:flex; align-items:center; justify-content:flex-end;
+        gap:5px; min-width:0; font-size:11px; white-space:nowrap;
+      }
+      .deck-button { min-height:32px; margin:0; padding:4px 8px; font-size:11px; }
+      #playerHand {
+        grid-column:1 / -1; grid-row:2; display:grid;
+        grid-template-columns:repeat(6,minmax(0,1fr)); align-items:stretch; gap:var(--hand-gap); min-width:0;
+      }
+      .enemy-hand-panel h2 { padding-bottom:4px; }
+      .enemy-hand-panel:has(#enemyHand > :nth-child(7)) h2::after {
+        content:"밀어서 더 보기 →"; float:right; margin-top:2px; color:#cbd5e1; font-size:10px; font-weight:normal;
+      }
+      #enemyHand {
+        display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 5 * var(--hand-gap)) / 6);
+        justify-content:start; align-items:stretch; gap:var(--hand-gap); min-height:calc(var(--enemy-art) + 52px);
+        padding:1px 0 2px; overflow-x:auto; overscroll-behavior-x:contain;
+      }
+      #battleScreen :is(#playerHand,#enemyHand) > .empty { width:max-content; max-width:100%; font-size:12px; }
+      #playerHand > .empty { grid-column:1 / -1; justify-self:center; }
+      #enemyHand > .empty { grid-column:1 / 7; justify-self:center; align-self:center; }
+      #battleScreen :is(#playerHand,#enemyHand) > .card,
+      #enemyHand > .enemy-card-back {
+        width:100%; min-width:0; border-width:1px; border-radius:7px; box-shadow:0 2px 5px #02061780;
+      }
+      #battleScreen :is(#playerHand,#enemyHand) > .has-ability { border-color:#eac96c; }
+      #battleScreen :is(#playerHand,#enemyHand) > .ability-active { border-color:#facc15; box-shadow:0 0 8px #facc15b3; }
+      #playerHand > .card { touch-action:manipulation; }
+      #playerHand .card-art { height:var(--hand-art); }
+      #enemyHand .card-art { height:var(--enemy-art); }
+      #battleScreen :is(#playerHand,#enemyHand) .card-emoji { font-size:clamp(20px,6vw,33px); }
+      #playerHand .has-ability .card-emoji { transform:translateY(-5px); }
+      #enemyHand .has-ability .card-emoji { transform:translateY(-4px); }
+      #playerHand :is(.ability-toggle,.ability-overlay) { display:none; }
+      #playerHand .mobile-hand-ability {
+        position:absolute; top:calc(var(--hand-art) - 22px); inset-inline:0; bottom:auto; z-index:3;
+        display:flex; align-items:flex-end; justify-content:center; min-height:22px; padding:1px 1px 2px;
+        border-radius:0; color:#fff2c0; background:linear-gradient(transparent,#0f172af5);
+        font-size:9px; line-height:1; text-shadow:0 1px 2px #000;
+      }
+      #playerHand .mobile-hand-ability:focus-visible { outline:2px solid #fde68a; outline-offset:-2px; }
+      #enemyHand .enemy-ability-name { inset:auto 1px 1px; padding:1px; font-size:8px; line-height:1.05; }
+      #enemyHand > .enemy-card-back { height:auto; min-height:calc(var(--enemy-art) + 50px); padding:3px; }
+      #enemyHand .mvp-back .enemy-card-back-symbol { font-size:8px; }
+      #battleScreen :is(#playerHand,#enemyHand) .card-name {
+        display:grid; place-items:center; min-height:22px; padding:2px 0;
+        font-size:clamp(8px,2.1vw,11px); letter-spacing:-.02em; line-height:1.05; text-wrap:balance;
+      }
+      #battleScreen :is(#playerHand,#enemyHand) .card-meta { display:none; }
+      #battleScreen :is(#playerHand,#enemyHand) .stats {
+        display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"hp hp" "atk spd";
+        min-height:26px; padding:0 1px 2px; gap:0;
+      }
+      #battleScreen :is(#playerHand,#enemyHand) .stat-hp { grid-area:hp; }
+      #battleScreen :is(#playerHand,#enemyHand) .stat-atk { grid-area:atk; }
+      #battleScreen :is(#playerHand,#enemyHand) .stat-spd { grid-area:spd; }
+      #battleScreen :is(#playerHand,#enemyHand) .stat-marker { display:none; }
+      #battleScreen :is(#playerHand,#enemyHand) .stat-core { display:flex; justify-content:center; gap:1px; min-height:12px; }
+      #battleScreen :is(#playerHand,#enemyHand) .stat-emoji { font-size:8px; }
+      #battleScreen :is(#playerHand,#enemyHand) .stat-value {
+        position:relative; inset:auto; min-width:0; padding:0; border:0; color:inherit;
+        background:#f4f7fa; box-shadow:none; text-shadow:none; font-size:10px; font-variant-numeric:tabular-nums;
+      }
+      #playerHand .command-boosted { color:#92400e; }
+      #battleLog { min-height:0; padding:8px; font-size:12px; }
+      .winner { font-size:16px; }
       .damage-number { font-size: 27px; }
       .ability-toast { top:max(8px,env(safe-area-inset-top)); padding:9px 10px; }
       .ability-toast strong { font-size:13px; }
       .ability-toast span { font-size:11px; }
 
-      .hand-row {
-        width: 100%;
-        align-items: flex-start;
-        gap: 6px;
-      }
-
-      .hand {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        flex: 1 1 0;
-        width: 0;
-        min-width: 0;
-        gap: 5px;
-      }
-
-      .hand .card {
-        width: 100%;
-        min-width: 0;
-        border-width: 2px;
-      }
-
-      .hand .card-art { height: 90px; }
-      .hand .card-emoji { font-size: 58px; }
-      .hand .card-name { min-height: 29px; padding: 4px 2px 2px; font-size: 8px; overflow-wrap: anywhere; }
-      .hand .card-meta { min-height: 15px; padding: 1px 2px 2px; font-size: 7px; }
-      .hand .stats {
-        min-height: 33px; gap: 1px; padding: 2px 1px 4px;
-        font-size: 7px; white-space: normal;
-      }
-      .hand .stat-marker { height: 11px; font-size: 6px; }
-      .hand .stat-marker.kill-mark { height: 11px; padding: 0 2px; font-size: 6px; }
-      .staged-player-card::after { font-size: 8px; }
-      .combat-legend { font-size: 8px; }
+      .modal { padding:9px; }
+      .dialog { max-height:88vh; max-height:88dvh; padding:9px; }
+      .dialog-head { margin-bottom:7px; }
+      .dialog-head h2 { font-size:16px; }
+      #closeModal { flex:none; min-height:40px; }
+      .card-grid,.deck-editor-cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+      .card-grid .card { width:100%; max-width:154px; }
+      .card-grid .card-art { height:clamp(74px,22vw,105px); }
+      .card-grid .card-emoji { font-size:clamp(34px,11vw,54px); }
+      .card-grid .card-name { min-height:24px; font-size:11px; }
+      .card-grid .stats { min-height:36px; padding:1px 4px 3px; }
+      .card-grid .stat-value { font-size:10px; }
+      .stat-choice-card { width:100%; max-width:170px; min-width:0; min-height:136px; padding:7px; }
+      .stat-choice-icon { font-size:27px; }
+      .modal-help { font-size:13px; }
     }
   </style>
   <style id="embedded-midgard-art">
@@ -822,8 +999,8 @@
         <div class="current-card-area" id="playerCurrent"><div class="empty">적 카드가 공개되면 대응 카드를 선택하세요.</div></div>
       </div>
     </section>
-    <section class="panel">
-      <h2>내 손패</h2>
+    <section class="panel player-hand-panel">
+      <h2>내 손패 <span class="hand-limit-label"><span id="playerHandCount">0/6</span>장</span></h2>
       <div class="hand-row">
         <div class="hand" id="playerHand"></div>
         <div class="deck-box">
@@ -854,39 +1031,35 @@
   </section>
 </div>
 
-<script>
-  const CARD_DATA = [
-    { name:"HONET", emoji:"🐝", atk:5, hp:6, spd:4, element:"풍속성" },
-    { name:"GOLEM", emoji:"🪨", atk:6, hp:10, spd:1, element:"지속성" },
-    { name:"THIEF BUG", emoji:"🪲", atk:5, hp:5, spd:5, element:"암속성" },
-    { name:"DETALE", emoji:"🐉", atk:7, hp:8, spd:3, element:"암속성" },
-    { name:"MUKA", emoji:"🌵", atk:4, hp:7, spd:3, element:"지속성" },
-    { name:"WOLF", emoji:"🐺", atk:6, hp:5, spd:5, element:"지속성" },
-    { name:"FABRE", emoji:"🐛", atk:3, hp:9, spd:2, element:"지속성" },
-    { name:"PORING", emoji:"💧", atk:2, hp:6, spd:4, element:"수속성" },
-    { name:"EGGYRA", emoji:"🔮", atk:4, hp:7, spd:3, element:"암속성" },
-    { name:"ORK WARRIOR", emoji:"👹", atk:6, hp:8, spd:2, element:"화속성" },
-    { name:"JOKER", emoji:"🃏", atk:8, hp:5, spd:5, element:"암속성" },
-    { name:"CREAMY", emoji:"🦋", atk:3, hp:5, spd:6, element:"풍속성" },
-    { name:"PARASITE", emoji:"🪱", atk:4, hp:8, spd:2, element:"지속성" },
-    { name:"PERMETER", emoji:"🐢", atk:5, hp:9, spd:2, element:"성속성" },
-    { name:"POPORING", emoji:"💗", atk:2, hp:5, spd:5, element:"수속성" },
-    { name:"PUPA", emoji:"🥚", atk:2, hp:10, spd:1, element:"지속성" },
-    { name:"GARM", emoji:"🐻‍❄️", atk:8, hp:10, spd:4, element:"수속성" }
-  ];
+<dialog id="handDiscardDialog" class="hand-discard-dialog" aria-labelledby="handDiscardTitle" aria-describedby="handDiscardHelp">
+  <header class="hand-discard-head">
+    <h2 id="handDiscardTitle" tabindex="-1">버릴 카드 1장 선택</h2>
+    <p id="handDiscardHelp">손패는 최대 <strong>6장</strong>입니다. 방금 뽑은 카드까지 포함해 1장을 선택하세요.</p>
+  </header>
+  <div class="hand-discard-options" id="handDiscardOptions" role="group" aria-label="버릴 카드 후보"></div>
+  <footer class="hand-discard-foot">
+    <p id="handDiscardSelection" role="status">선택한 카드가 없습니다.</p>
+    <button type="button" id="confirmHandDiscard" disabled>선택한 카드 버리기</button>
+  </footer>
+</dialog>
 
-  const ABILITIES = {
-    JOKER: { title:"조커 (JOKER)", skillName:"운명 교환", text:"전투 시작 시 상대의 공격력과 남은 체력을 바꿉니다." },
-    MUKA: { title:"무카 (MUKA)", skillName:"가시 반격", text:"전투에서 일반 공격 피해를 받으면 받은 피해만큼 상대에게 되돌려줍니다." },
-    PORING: { title:"포링 (PORING)", skillName:"물방울 회복", text:"전투 후 살아 있다면 입힌 피해만큼 체력을 회복합니다." },
-    PERMETER: { title:"퍼머터 (PERMETER)", skillName:"수호의 손길", text:"전투 시작 시 자기 손패의 카드들을 각각 3 회복합니다." },
-    "THIEF BUG": { title:"도둑벌레 (THIEF BUG)", skillName:"선제 기습", text:"상대보다 빠르면 속도 차이만큼 일반 공격 피해가 증가합니다." },
-    "ORK WARRIOR": { title:"오크 전사 (ORK WARRIOR)", skillName:"대장 지휘", text:"출전해 싸울 때마다 자신과 아군 손패의 공격력 +1. 누적되며 이번 전투가 끝날 때 사라집니다." },
-    GOLEM: { title:"골렘 (GOLEM)", skillName:"전투 준비", text:"전투 시작 시 자신의 체력을 최대 체력까지 1 회복합니다." }
-  };
+<dialog id="handAbilityDialog" class="hand-ability-dialog" aria-labelledby="handAbilityTitle" aria-describedby="handAbilityText">
+  <p id="handAbilityCard"></p>
+  <h2 id="handAbilityTitle"></h2>
+  <p id="handAbilityText"></p>
+  <form method="dialog">
+    <button class="hand-ability-close" autofocus>닫기</button>
+    <button type="button" id="playHandAbilityCard">이 카드 내기</button>
+  </form>
+</dialog>
+
+<script>
+  let CARD_DATA = [];
+  let ABILITIES = {};
 
   const GRID_W = 5, GRID_H = 4, CELL_COUNT = GRID_W * GRID_H;
   const START_CELL = 7, CAMP_SAVE_KEY = "midgard-camp-defense-v1";
+  const HAND_LIMIT = 6;
 
   const state = {
     collection: [], deckIds: new Set(), mapNumber: 1, cells: [],
@@ -904,6 +1077,9 @@
   const mapElement = $("map"), playerHandElement = $("playerHand");
   const enemyHandElement = $("enemyHand"), playerCurrent = $("playerCurrent");
   const enemyCurrent = $("enemyCurrent"), logElement = $("battleLog");
+  const compactBattleLayout = matchMedia("(max-width:650px), (max-width:950px) and (hover:none) and (pointer:coarse)");
+  const handDiscardDialog = $("handDiscardDialog");
+  let handDiscardRequest = null;
   const abilityToast = $("abilityToast");
   const abilityToastQueue = [];
   let abilityToastTimer = null, abilityToastVisible = false;
@@ -974,6 +1150,7 @@
       .forEach(element => element.remove());
     state.commandAttack.clear();
     state.gameId++;
+    finishHandDiscard();
     state.collection = shuffle(CARD_DATA).slice(0, 10)
       .map(data => ({ ...makeCard(data), id: data.name }));
     state.deckIds = new Set(state.collection.map(card => card.id));
@@ -1377,6 +1554,7 @@
     updateNextMapButton();
     $("mapButton").disabled = true;
     render();
+    if (compactBattleLayout.matches) window.scrollTo(0, 0);
   }
 
   function nextMobAverageLevel() {
@@ -1620,26 +1798,65 @@
     render();
   }
 
+  function stagePlayerCard(card) {
+    const index = state.playerHand.indexOf(card);
+    if (state.phase !== "select" || index < 0) return;
+    state.stagedPlayerIndex = index;
+    state.stagedPlayer = state.playerHand.splice(index, 1)[0];
+    state.phase = "ready";
+    showCardInArea(playerCurrent, state.stagedPlayer, state.stagedEnemy, true);
+    showCardInArea(enemyCurrent, state.stagedEnemy, state.stagedPlayer);
+    $("playerStatus").textContent = "대응 카드 선택 완료 · 카드를 눌러 취소 가능";
+    $("actionLabel").textContent = "전투를 시작하거나, 낸 카드를 눌러 다른 카드로 바꾸세요.";
+    $("battleButton").disabled = false;
+    render();
+  }
+
+  function openHandAbilityPreview(card) {
+    const dialog = $("handAbilityDialog");
+    const ability = ABILITIES[card.name];
+    if (dialog.open || !ability) return;
+    const gameId = state.gameId;
+    $("handAbilityCard").textContent = `${ability.title} · Lv.${card.level} · ${card.element}`;
+    $("handAbilityTitle").textContent = ability.skillName;
+    $("handAbilityText").textContent = ability.text;
+    const playButton = $("playHandAbilityCard");
+    playButton.disabled = state.phase !== "select";
+    playButton.onclick = () => {
+      if (gameId !== state.gameId || state.phase !== "select" || !state.playerHand.includes(card)) return;
+      dialog.close();
+      stagePlayerCard(card);
+    };
+    dialog.showModal();
+  }
+
+  function addHandAbilityPreview(element, card) {
+    if (!ABILITIES[card.name]) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mobile-hand-ability";
+    button.textContent = "옵션";
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-label", `${card.name} 특수능력 보기`);
+    element.appendChild(button);
+  }
+
   function render() {
     playerHandElement.innerHTML = "";
     if (!state.playerHand.length) playerHandElement.innerHTML = '<div class="empty">손패가 없습니다.</div>';
 
-    state.playerHand.forEach((card, index) => {
+    state.playerHand.forEach(card => {
       const element = createCardElement(card, true);
+      addHandAbilityPreview(element, card);
       element.addEventListener("click", () => {
-        if (state.phase !== "select") return;
-        state.stagedPlayerIndex = index;
-        state.stagedPlayer = state.playerHand.splice(index, 1)[0];
-        state.phase = "ready";
-        showCardInArea(playerCurrent, state.stagedPlayer, state.stagedEnemy, true);
-        showCardInArea(enemyCurrent, state.stagedEnemy, state.stagedPlayer);
-        $("playerStatus").textContent = "대응 카드 선택 완료 · 카드를 눌러 취소 가능";
-        $("actionLabel").textContent = "전투를 시작하거나, 낸 카드를 눌러 다른 카드로 바꾸세요.";
-        $("battleButton").disabled = false;
-        render();
+        if (compactBattleLayout.matches && ABILITIES[card.name]) openHandAbilityPreview(card);
+        else stagePlayerCard(card);
       });
       playerHandElement.appendChild(element);
     });
+    const handCount = $("playerHandCount");
+    handCount.textContent = `${state.playerHand.length}/${HAND_LIMIT}`;
+    handCount.parentElement.classList.toggle("is-full", state.playerHand.length >= HAND_LIMIT);
     $("deckCount").textContent = state.playerDeck.length;
     $("mapButton").disabled = state.phase !== "select" && state.phase !== "ready";
     renderEnemyHand();
@@ -2204,10 +2421,94 @@
     });
   }
 
+  function createDiscardOption(card, isNew) {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = isNew ? "discard-option new-draw" : "discard-option";
+    option.setAttribute("aria-pressed", "false");
+    const span = (className, text = "") => {
+      const element = document.createElement("span");
+      element.className = className;
+      element.textContent = text;
+      return element;
+    };
+    const art = span("discard-option-portrait card-emoji-art");
+    art.dataset.element = card.element || "기본속성";
+    art.setAttribute("aria-hidden", "true");
+    art.appendChild(span("card-emoji", card.emoji || "✨"));
+    if (isNew) art.appendChild(span("discard-option-tag", "새로 뽑음"));
+    const meta = span("discard-option-meta", `Lv.${card.level} · ${card.element}`);
+    const ability = ABILITIES[card.name];
+    if (ability) meta.title = ability.skillName;
+    const attack = getCombatAttack(card);
+    const hp = `${card.currentHp}/${card.maxHp}`;
+    const stats = span("discard-option-stats");
+    stats.append(span("", `⚔️${attack}`), span("", `❤️${hp}`), span("", `⚡${card.spd}`));
+    option.setAttribute("aria-label", `${isNew ? "방금 뽑은 카드, " : ""}${card.name}, 레벨 ${card.level}, 공격력 ${attack}, 체력 ${hp}, 속도 ${card.spd}${ability ? `, ${ability.skillName}` : ""}`);
+    option.append(art, span("discard-option-name", card.name), meta, stats);
+    return option;
+  }
+
+  function chooseHandDiscard(drawn) {
+    if ($("modal").classList.contains("open")) closeModal();
+    const options = $("handDiscardOptions");
+    const confirm = $("confirmHandDiscard");
+    const selection = $("handDiscardSelection");
+    options.replaceChildren();
+    confirm.disabled = true;
+    selection.textContent = "선택한 카드가 없습니다.";
+    return new Promise(resolve => {
+      const request = { drawn, gameId:state.gameId, selected:null, resolve };
+      handDiscardRequest = request;
+      for (const card of [drawn, ...state.playerHand]) {
+        const option = createDiscardOption(card, card === drawn);
+        option.addEventListener("click", () => {
+          if (handDiscardRequest !== request) return;
+          request.selected = card;
+          options.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
+          option.setAttribute("aria-pressed", "true");
+          selection.textContent = `선택: ${card.name}`;
+          confirm.disabled = false;
+        });
+        options.appendChild(option);
+      }
+      handDiscardDialog.showModal();
+      options.scrollTop = 0;
+      $("handDiscardTitle").focus({ preventScroll:true });
+    });
+  }
+
+  function finishHandDiscard(card = null) {
+    const request = handDiscardRequest;
+    if (!request) return;
+    handDiscardRequest = null;
+    handDiscardDialog.close();
+    $("handDiscardOptions").replaceChildren();
+    $("confirmHandDiscard").disabled = true;
+    request.resolve(card);
+  }
+
   async function drawCard() {
     if (!state.playerDeck.length) return null;
 
     const card = state.playerDeck.pop();
+    if (state.playerHand.length >= HAND_LIMIT) {
+      const gameId = state.gameId;
+      const previousPhase = state.phase;
+      state.phase = "discard";
+      render();
+      // The new draw waits outside the hand until one of the seven candidates is discarded.
+      const discarded = await chooseHandDiscard(card);
+      if (gameId !== state.gameId || !discarded) return null;
+      if (discarded !== card) {
+        state.playerHand.splice(state.playerHand.indexOf(discarded), 1);
+        state.playerHand.unshift(card);
+      }
+      state.phase = previousPhase;
+      logElement.textContent += `\n손패 한도에 도달해 ${discarded.name} 카드를 버렸습니다.`;
+      render();
+      return card;
+    }
 
     // 새로 뽑은 카드를 손패의 가장 왼쪽에 둡니다.
     state.playerHand.unshift(card);
@@ -2930,16 +3231,37 @@
   $("deckCountButton").addEventListener("click", () => {
     openCardModal("내 덱에 남은 카드", [...state.playerDeck].reverse());
   });
+  $("confirmHandDiscard").addEventListener("click", () => {
+    const request = handDiscardRequest;
+    if (!request?.selected || request.gameId !== state.gameId) return;
+    if (request.selected !== request.drawn && !state.playerHand.includes(request.selected)) return;
+    finishHandDiscard(request.selected);
+  });
+  handDiscardDialog.addEventListener("cancel", event => event.preventDefault());
   $("modal").addEventListener("click", event => {
     const cannotClose = $("closeModal").classList.contains("hidden");
     if (event.target === $("modal") && !cannotClose) closeModal();
   });
   document.addEventListener("keydown", event => {
     const cannotClose = $("closeModal").classList.contains("hidden");
-    if (event.key === "Escape" && !cannotClose) closeModal();
+    if (event.key === "Escape" && !handDiscardDialog.open && !$("handAbilityDialog").open && !cannotClose) closeModal();
   });
 
-  startNewGame();
+  async function loadCardData() {
+    try {
+      const response = await fetch("./cards.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error(`cards.json 로드 실패 (HTTP ${response.status})`);
+      const data = await response.json();
+      if (!Array.isArray(data.cards) || data.cards.length === 0) throw new Error("cards.json의 cards 배열이 비어 있거나 올바르지 않습니다.");
+      CARD_DATA = data.cards;
+      ABILITIES = data.abilities && typeof data.abilities === "object" ? data.abilities : {};
+      startNewGame();
+    } catch (error) {
+      console.error(error);
+      document.body.innerHTML = `<main style="max-width:760px;margin:40px auto;padding:20px;font:16px/1.6 sans-serif;color:#fff;background:#172033;border-radius:12px"><h1>카드 데이터 로드 실패</h1><p>${String(error.message || error)}</p><p>index.html과 cards.json을 같은 폴더에 두고 로컬 웹 서버로 실행해 주세요. 예: <code>python3 -m http.server 8000</code> 실행 후 <code>http://localhost:8000</code> 접속</p></main>`;
+    }
+  }
+  loadCardData();
 </script>
 </body>
 </html>
