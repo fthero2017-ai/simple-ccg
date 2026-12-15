@@ -669,11 +669,11 @@
       .deck-editor-cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
     }
     @media (max-width:650px) {
-      .deck-editor-cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .deck-editor-cards { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
       .deck-editor-section { padding:9px; }
     }
     @media (max-width:360px) {
-      .deck-editor-cards { grid-template-columns:minmax(0,1fr); }
+      .deck-editor-cards { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
     }
     .modal-help { margin: 0 0 12px; color: #cbd5e1; line-height: 1.5; white-space: pre-line; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
@@ -923,13 +923,22 @@
       .dialog-head { margin-bottom:7px; }
       .dialog-head h2 { font-size:16px; }
       #closeModal { flex:none; min-height:40px; }
-      .card-grid,.deck-editor-cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+      .card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+      .deck-editor-cards { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
       .card-grid .card { width:100%; max-width:154px; }
       .card-grid .card-art { height:clamp(74px,22vw,105px); }
       .card-grid .card-emoji { font-size:clamp(34px,11vw,54px); }
       .card-grid .card-name { min-height:24px; font-size:11px; }
       .card-grid .stats { min-height:36px; padding:1px 4px 3px; }
       .card-grid .stat-value { font-size:10px; }
+      .deck-editor-cards .card { max-width:none; border-width:1px; border-radius:8px; }
+      .deck-editor-cards .card-art { height:clamp(54px,17vw,82px); }
+      .deck-editor-cards .card-emoji { font-size:clamp(27px,8vw,40px); }
+      .deck-editor-cards .card-name { min-height:25px; padding:3px 2px 1px; font-size:clamp(8px,2.7vw,10px); }
+      .deck-editor-cards .card-meta { min-height:14px; padding:1px 2px 2px; font-size:8px; }
+      .deck-editor-cards .stats { min-height:33px; padding:1px 2px 3px; font-size:8px; }
+      .deck-editor-cards .stat-emoji { font-size:16px; }
+      .deck-editor-cards .stat-value { min-width:13px; padding:1px 2px; font-size:8px; }
       .stat-choice-card { width:100%; max-width:170px; min-width:0; min-height:136px; padding:7px; }
       .stat-choice-icon { font-size:27px; }
       .modal-help { font-size:13px; }
