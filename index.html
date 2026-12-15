@@ -809,10 +809,11 @@
       #stageTitle { flex:1 1 90px; font-size:13px; line-height:1.28; overflow-wrap:anywhere; }
       .battle-top button { min-height:35px; padding:5px 8px; font-size:12px; white-space:nowrap; }
 
-      .battle-field { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin-bottom:6px; }
-      .battle-field .side { grid-row:1; min-height:0; padding:5px; }
-      .battle-field .side:first-child { grid-column:1; }
-      .battle-field .side:last-child { grid-column:2; }
+      .battle-field { grid-template-columns:minmax(0,1fr); gap:5px; margin-bottom:6px; }
+      .battle-field .side { grid-column:1; min-height:0; padding:5px; }
+      .battle-field .side:first-child { grid-row:1; }
+      .battle-field .center-action { grid-column:1; grid-row:2; }
+      .battle-field .side:last-child { grid-row:3; }
       .side-title { min-height:20px; align-items:center; gap:4px; margin-bottom:3px; font-size:13px; line-height:1.2; }
       .side-title span { font-size:10px; line-height:1.25; text-align:right; }
       .current-card-area { min-height:calc(var(--stage-art) + 93px); }
@@ -832,7 +833,7 @@
       .current-card-area .ability-overlay.is-hidden { pointer-events:none; }
       .staged-player-card::after { content:"눌러서 손패로 되돌리기"; padding:3px; font-size:10px; }
       .center-action {
-        grid-column:1 / -1; grid-row:2; display:grid; grid-template-columns:minmax(0,1fr) auto;
+        display:grid; grid-template-columns:minmax(0,1fr) auto;
         align-items:center; gap:2px 8px; padding:4px 5px 4px 8px;
         border:1px solid #64748b; border-radius:9px; background:rgba(15,23,42,.94); text-align:left;
       }
@@ -1800,16 +1801,56 @@
 
   function stagePlayerCard(card) {
     const index = state.playerHand.indexOf(card);
-    if (state.phase !== "select" || index < 0) return;
+    if (index < 0) return;
+    if (state.phase === "ready" && state.stagedPlayer) {
+      const handCardElement = [...playerHandElement.querySelectorAll(":scope > .card")][index];
+      const stagedCardElement = playerCurrent.querySelector(".battle-card-slot > .card");
+      const handRect = handCardElement?.getBoundingClientRect();
+      const stagedRect = stagedCardElement?.getBoundingClientRect();
+      const staged = state.stagedPlayer;
+      state.playerHand.splice(index, 1);
+      state.playerHand.splice(index, 0, staged);
+      state.stagedPlayer = card;
+      state.stagedPlayerIndex = index;
+      showCardInArea(playerCurrent, card, state.stagedEnemy, true);
+      showCardInArea(enemyCurrent, state.stagedEnemy, card);
+      render();
+      animateCardExchange(handRect, stagedRect);
+      $("playerStatus").textContent = "대응 카드 교체 완료 · 전투 시작 전 다시 바꿀 수 있습니다.";
+      $("actionLabel").textContent = "전투를 시작하거나 손패에서 다른 카드로 교체하세요.";
+      $("battleButton").disabled = false;
+      return;
+    }
+    if (state.phase !== "select") return;
     state.stagedPlayerIndex = index;
     state.stagedPlayer = state.playerHand.splice(index, 1)[0];
     state.phase = "ready";
     showCardInArea(playerCurrent, state.stagedPlayer, state.stagedEnemy, true);
     showCardInArea(enemyCurrent, state.stagedEnemy, state.stagedPlayer);
-    $("playerStatus").textContent = "대응 카드 선택 완료 · 카드를 눌러 취소 가능";
-    $("actionLabel").textContent = "전투를 시작하거나, 낸 카드를 눌러 다른 카드로 바꾸세요.";
+    $("playerStatus").textContent = "대응 카드 선택 완료 · 손패에서 다른 카드로 교체 가능";
+    $("actionLabel").textContent = "전투를 시작하거나 손패에서 다른 카드로 교체하세요.";
     $("battleButton").disabled = false;
     render();
+  }
+
+  function animateCardExchange(handRect, stagedRect) {
+    if (!handRect || !stagedRect || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const playerRect = playerCurrent.querySelector(".battle-card-slot > .card")?.getBoundingClientRect();
+    const handTarget = [...playerHandElement.querySelectorAll(":scope > .card")].find((el, i) => i === state.stagedPlayerIndex)?.getBoundingClientRect();
+    const fly = (sourceRect, targetRect, card) => {
+      if (!sourceRect || !targetRect || !card) return;
+      const ghost = createCardElement(card);
+      ghost.classList.add("flying-card");
+      ghost.setAttribute("aria-hidden", "true"); ghost.inert = true;
+      Object.assign(ghost.style, {left:`${sourceRect.left}px`,top:`${sourceRect.top}px`,width:`${sourceRect.width}px`,height:`${sourceRect.height}px`});
+      document.body.appendChild(ghost);
+      ghost.animate([
+        {transform:"translate(0,0) scale(1)",opacity:1},
+        {transform:`translate(${targetRect.left-sourceRect.left}px,${targetRect.top-sourceRect.top}px) scale(${targetRect.width/sourceRect.width})`,opacity:.92}
+      ],{duration:360,easing:"cubic-bezier(.2,.75,.25,1)"}).onfinish=()=>ghost.remove();
+    };
+    fly(handRect, playerRect, state.stagedPlayer);
+    fly(stagedRect, handTarget, state.playerHand[state.stagedPlayerIndex]);
   }
 
   function openHandAbilityPreview(card) {
@@ -1847,11 +1888,7 @@
 
     state.playerHand.forEach(card => {
       const element = createCardElement(card, true);
-      addHandAbilityPreview(element, card);
-      element.addEventListener("click", () => {
-        if (compactBattleLayout.matches && ABILITIES[card.name]) openHandAbilityPreview(card);
-        else stagePlayerCard(card);
-      });
+      element.addEventListener("click", () => stagePlayerCard(card));
       playerHandElement.appendChild(element);
     });
     const handCount = $("playerHandCount");
