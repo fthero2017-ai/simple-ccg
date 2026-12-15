@@ -135,22 +135,6 @@
       "hp": 10,
       "spd": 4,
       "element": "수속성"
-    },
-    {
-      "name": "바위 슬라임",
-      "emoji": "💗",
-      "atk": 1,
-      "hp": 1,
-      "spd": 2,
-      "element": "지속성"
-    },
-    {
-      "name": "바위",
-      "emoji": "🥚",
-      "atk": 0,
-      "hp": 3,
-      "spd": 1,
-      "element": "지속성"
     }
   ],
   "abilities": {
@@ -182,17 +166,41 @@
     "ORK WARRIOR": {
       "title": "오크 전사 (ORK WARRIOR)",
       "skillName": "대장 지휘",
-      "text": "출전해 싸울 때마다 내 손패와 자신의 공격력 +1."
+      "text": "출전해 싸울 때마다 자신과 아군 손패의 공격력 +1. 누적되며 이번 전투가 끝날 때 사라집니다."
     },
     "GOLEM": {
       "title": "골렘 (GOLEM)",
       "skillName": "전투 준비",
-      "text": "전투 시작 시 자신의 체력을 1 회복합니다."
+      "text": "전투 시작 시 자신의 체력을 최대 체력까지 1 회복합니다."
     },
     "바위 슬라임": {
       "title": "바위 슬라임",
       "skillName": "느려져라",
       "text": "전투 시작 시, 적의 속도를 1 느리게 한다"
     }
-  }
+  },
+  "tutorialMonsters": {
+    "starter": [
+      {
+        "name": "바위 슬라임",
+        "emoji": "💗",
+        "atk": 1,
+        "hp": 1,
+        "spd": 4,
+        "element": "지속성"
+      }
+    ],
+    "obstacles": [
+      {
+        "name": "바위",
+        "emoji": "🥚",
+        "atk": 0,
+        "hp": 5,
+        "spd": 1,
+        "element": "지속성"
+      }
+    ],
+    "wild": []
+  },
+  "eventMonsters": []
 }

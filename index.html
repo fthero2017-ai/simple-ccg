@@ -54,6 +54,12 @@
     .tutorial-map.tutorial-town-map { grid-template-rows:repeat(8,minmax(62px,1fr)) !important; }
     .tutorial-map.tutorial-town-map .map-cell { min-height:62px; }
     .tutorial-map.tutorial-town-map .map-avatar { width:24px; height:24px; font-size:14px; }
+    .tutorial-map.tutorial-plain-map {
+      grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+      grid-template-rows:repeat(5,minmax(0,1fr)) !important;
+      width:min(100%,620px) !important; aspect-ratio:1 / 1 !important;
+    }
+    .tutorial-map.tutorial-plain-map .map-cell { min-height:0; }
     .tutorial-map .map-cell::before { display:none; }
     .tutorial-speech { display:flex; align-items:flex-start; gap:10px; max-width:620px; margin:0 auto 12px; padding:12px; border:1px solid #fde68a; border-radius:14px; color:#fff7d6; background:linear-gradient(145deg,#172033f2,#293449f5); box-shadow:0 8px 24px #02061788; line-height:1.5; }
     .tutorial-speech-avatar { flex:none; font-size:26px; }
@@ -1091,9 +1097,12 @@
 
 <script>
   let CARD_DATA = [];
+  let TUTORIAL_MONSTERS = { starter:[], obstacles:[], wild:[] };
+  let EVENT_MONSTERS = [];
   let ABILITIES = {};
 
   const GRID_W = 5, GRID_H = 4, CELL_COUNT = GRID_W * GRID_H;
+  const TUTORIAL_PLAIN_START = 22, TUTORIAL_PLAIN_SIZE = 5;
   const START_CELL = 7, CAMP_SAVE_KEY = "midgard-camp-defense-v1";
   const HAND_LIMIT = 6;
 
@@ -1107,7 +1116,8 @@
     commandAttack: new Map(), // 전투용 카드 객체별 누적 보너스. 기본 스탯 및 저장과 분리합니다.
     bossPhase: 0, gameId: 0, selectedCampIds: new Set(), campBossId: null,
     deckEditorUnlocked: false, modalOnClose: null,
-    tutorialMode:false, tutorialStage:0, tutorialMapId:0, tutorialSpeechOpen:false, tutorialAfterSpeech:null
+    tutorialMode:false, tutorialStage:0, tutorialMapId:0, tutorialSpeechOpen:false, tutorialAfterSpeech:null,
+    tutorialPlainStartingCount:0, tutorialPlainVisitedOutside:false
   };
 
   const $ = id => document.getElementById(id);
@@ -1188,7 +1198,7 @@
     state.commandAttack.clear();
     state.gameId++;
     finishHandDiscard();
-    const starter = CARD_DATA.find(data => data.name === "바위 슬라임");
+    const starter = TUTORIAL_MONSTERS.starter.find(data => data.name === "바위 슬라임") || CARD_DATA.find(data => data.name === "바위 슬라임");
     state.collection = starter ? [{ ...makeCard(starter), id:starter.name }] : shuffle(CARD_DATA).slice(0,10).map(data => ({ ...makeCard(data), id:data.name }));
     state.deckIds = new Set(state.collection.map(card => card.id));
     state.mapNumber = 1;
@@ -1257,6 +1267,33 @@
     drawMap();
   }
 
+  function initializeTutorialPlainMap() {
+    state.tutorialMode=true; state.tutorialStage=3; state.tutorialMapId=3;
+    state.mapNumber=3; state.mobEncounterCount=0;
+    state.tutorialSpeechOpen=false; state.tutorialAfterSpeech=null;
+    $("tutorialSpeech").classList.add("hidden");
+    const cells=Array.from({length:25},(_,id)=>({
+      id,revealed:id===TUTORIAL_PLAIN_START,cleared:id===TUTORIAL_PLAIN_START,
+      event:id===TUTORIAL_PLAIN_START?"tutorial-village":null,failed:false,resultText:"",mobRoster:null
+    }));
+    const events=[
+      ...Array(8).fill("tutorial-wild"),
+      ...Array(8).fill("tutorial-plain-mob"),
+      ...Array(7).fill("tutorial-nothing"),
+      "tutorial-evolution-lake"
+    ];
+    const remaining=cells.filter(cell=>cell.id!==TUTORIAL_PLAIN_START);
+    shuffle(events).forEach((event,index)=>{remaining[index].event=event;});
+    state.cells=cells; state.currentCell=TUTORIAL_PLAIN_START;
+    state.encounterReturnCell=null; state.mapAvatarCell=null; state.mapRetreat=null;
+    state.mapMoving=false; state.mapMoveToken++;
+    state.tutorialPlainStartingCount=state.collection.length;
+    state.tutorialPlainVisitedOutside=false;
+    state.mapSnapshot=state.collection.map(card=>({id:card.id,level:card.level,atk:card.atk,maxHp:card.maxHp,hp:card.hp,spd:card.spd,currentHp:card.currentHp}));
+    $("retryButton").classList.add("hidden");
+    drawMap();
+  }
+
   function createMap() {
     state.tutorialMode=false; state.tutorialStage=0; state.tutorialMapId=0; state.tutorialSpeechOpen=false; state.tutorialAfterSpeech=null;
     $("tutorialSpeech")?.classList.add("hidden");
@@ -1295,10 +1332,11 @@
   }
 
   function neighbors(id) {
-    if (state.tutorialMode) return id > 0 ? [id - 1] : [];
+    if (state.tutorialMode && state.tutorialMapId !== 3) return id > 0 ? [id - 1] : [];
+    const height=state.tutorialMode && state.tutorialMapId===3?TUTORIAL_PLAIN_SIZE:GRID_H;
     const row = Math.floor(id / GRID_W), col = id % GRID_W, result = [];
     if (row > 0) result.push(id - GRID_W);
-    if (row < GRID_H - 1) result.push(id + GRID_W);
+    if (row < height - 1) result.push(id + GRID_W);
     if (col > 0) result.push(id - 1);
     if (col < GRID_W - 1) result.push(id + 1);
     return result;
@@ -1314,6 +1352,11 @@
       if (cell.event === "tutorial-town-start") return {icon:"👴",title:"마을 · 할아버지",kind:"start"};
       if (cell.event === "tutorial-duelist") return {icon:"🧔",title:"낯선 남성",kind:"mob"};
       if (cell.event === "tutorial-duelist-left") return {icon:"💨",title:"남성이 떠난 자리",kind:"nothing"};
+      if (cell.event === "tutorial-village") return {icon:"🏘️",title:"마을",kind:"start"};
+      if (cell.event === "tutorial-wild") return {icon:"🐾",title:"야생 조우",kind:"wild"};
+      if (cell.event === "tutorial-plain-mob") return {icon:"⚔️",title:"몬스터 등장",kind:"mob"};
+      if (cell.event === "tutorial-nothing") return {icon:"🌿",title:"아무 일도 없음",kind:"nothing"};
+      if (cell.event === "tutorial-evolution-lake") return {icon:"🌊",title:"진화의 호수",kind:"wild"};
     }
     if (!state.tutorialMode && cell.id === START_CELL) return { icon:"🧭", title:"출발 거점", kind:"start" };
     if (cell.event === "boss") return { icon:"👑", title:cell.resultText || "보스 거점", kind:"boss" };
@@ -1325,7 +1368,7 @@
   }
 
   function mapCellCoordinate(id) {
-    if (state.tutorialMode) return `길 ${state.cells.length-id}`;
+    if (state.tutorialMode && state.tutorialMapId !== 3) return `길 ${state.cells.length-id}`;
     return `${String.fromCharCode(65 + (id % GRID_W))}${Math.floor(id / GRID_W) + 1}`;
   }
 
@@ -1335,7 +1378,9 @@
     if (!state.mapRetreat) return;
     const { from, to } = state.mapRetreat;
     const origin = mapCellCoordinate(from);
-    const destination = `${mapCellCoordinate(to)} ${to === START_CELL ? "출발 거점" : "칸"}`;
+    const tutorialStart=state.tutorialMode?(state.tutorialMapId===1?4:state.tutorialMapId===2?7:TUTORIAL_PLAIN_START):START_CELL;
+    const startLabel=!state.tutorialMode?"출발 거점":state.tutorialMapId===1?"동굴 시작":"마을";
+    const destination = `${mapCellCoordinate(to)} ${to === tutorialStart ? startLabel : "칸"}`;
     $("mapRetreatTitle").textContent = from === to ? "전투 패배"
       : remainingMotion ? "전투 패배 · 후퇴 중" : "전투 패배 · 후퇴 완료";
     $("mapRetreatText").textContent = from === to ? `${origin} 전투에서 패배했습니다. 이 칸은 다시 도전할 수 있습니다.`
@@ -1347,15 +1392,16 @@
     const destination = state.currentCell;
     mapElement.classList.toggle("tutorial-map",state.tutorialMode);
     mapElement.classList.toggle("tutorial-town-map",state.tutorialMode && state.tutorialMapId===2);
-    $("mapHeading").textContent=state.tutorialMode?(state.tutorialMapId===2?"튜토리얼 2단계 · 마을":"튜토리얼 1단계 · 동굴"):"탐험 지도 · 미드가르드 변방";
-    $("mapIntro").textContent=state.tutorialMode?(state.tutorialMapId===2?"마을에서 위쪽으로 이어지는 여덟 칸 길입니다. 아직은 앞의 두 칸만 열려 있어요.":state.tutorialStage===2?"동굴을 빠져나와 마을로 향하는 길입니다.":"동굴 바닥에서 위쪽 출구를 향해 한 칸씩 올라가세요."):"출발 거점에서 미지의 땅을 탐험하세요. 안개 속의 장소는 발을 들여놓을 때 비로소 모습을 드러냅니다.";
+    mapElement.classList.toggle("tutorial-plain-map",state.tutorialMode && state.tutorialMapId===3);
+    $("mapHeading").textContent=state.tutorialMode?(state.tutorialMapId===2?"튜토리얼 2단계 · 마을":state.tutorialMapId===3?"튜토리얼 3단계 · 평원":"튜토리얼 1단계 · 동굴"):"탐험 지도 · 미드가르드 변방";
+    $("mapIntro").textContent=state.tutorialMode?(state.tutorialMapId===2?"마을에서 위쪽으로 이어지는 여덟 칸 길입니다. 아직은 앞의 두 칸만 열려 있어요.":state.tutorialMapId===3?"남쪽 중앙의 마을에서 출발해 평원을 탐험하고 몬스터를 모은 뒤 다시 마을로 돌아오세요.":state.tutorialStage===2?"동굴을 빠져나와 마을로 향하는 길입니다.":"동굴 바닥에서 위쪽 출구를 향해 한 칸씩 올라가세요."):"출발 거점에서 미지의 땅을 탐험하세요. 안개 속의 장소는 발을 들여놓을 때 비로소 모습을 드러냅니다.";
     const isRetreating = Number.isInteger(retreatFrom) && retreatFrom !== destination;
     const displayCell = isRetreating ? retreatFrom : destination;
     renderMapRetreat(isRetreating);
     mapElement.innerHTML = "";
     const adjacent = new Set(neighbors(destination));
 
-    const orderedCells=state.tutorialMode?[...state.cells].sort((a,b)=>state.tutorialMapId===2?a.id-b.id:b.id-a.id):state.cells;
+    const orderedCells=state.tutorialMode?[...state.cells].sort((a,b)=>state.tutorialMapId===1?b.id-a.id:a.id-b.id):state.cells;
     orderedCells.forEach(cell => {
       const button = document.createElement("button");
       button.className = "map-cell";
@@ -1365,7 +1411,8 @@
       if (info.kind === "shadow") {
         // Each hidden cell samples a different part of one continuous fog texture.
         button.style.setProperty("--fog-x", `${(cell.id % GRID_W) * 100 / (GRID_W - 1)}%`);
-        button.style.setProperty("--fog-y", `${Math.floor(cell.id / GRID_W) * 100 / (GRID_H - 1)}%`);
+        const mapHeight=state.tutorialMode && state.tutorialMapId===3?TUTORIAL_PLAIN_SIZE:GRID_H;
+        button.style.setProperty("--fog-y", `${Math.floor(cell.id / GRID_W) * 100 / (mapHeight - 1)}%`);
       }
       const icon = document.createElement("span");
       icon.className = "map-cell-icon";
@@ -1451,11 +1498,11 @@
 
     $("stageText").textContent = String(state.mapNumber);
     $("locationText").textContent = state.tutorialMode
-      ? (state.tutorialMapId===2 ? `마을 · ${mapCellCoordinate(displayCell)}` : state.tutorialStage===2 ? "평원 · 튜토리얼 2단계" : `동굴 · ${mapCellCoordinate(displayCell)}`)
+      ? (state.tutorialMapId===2 ? `마을 · ${mapCellCoordinate(displayCell)}` : state.tutorialMapId===3 ? `평원 · ${mapCellCoordinate(displayCell)}` : state.tutorialStage===2 ? "평원 · 튜토리얼 2단계" : `동굴 · ${mapCellCoordinate(displayCell)}`)
       : displayCell === START_CELL ? "중앙 시작 지점" : `맵 ${state.mapNumber} · 칸 ${displayCell + 1}`;
     $("retryButton").classList.toggle("hidden", isRetreating || !state.cells[destination].failed);
     $("mapHelp").textContent = state.tutorialMode
-      ? (state.tutorialMapId===2 ? "아직 사용하지 않는 여섯 칸은 나중에 이어질 이야기의 공간입니다." : "동굴 통로는 위쪽으로 한 칸씩 이어집니다. 바위와 몬스터를 돌파해 평원으로 나아가세요.")
+      ? (state.tutorialMapId===2 ? "아직 사용하지 않는 여섯 칸은 나중에 이어질 이야기의 공간입니다." : state.tutorialMapId===3 ? "야생 조우에서 동료를 모으고, 평원 몬스터와 전투한 뒤 C5 마을로 돌아오세요. 진화의 호수 이벤트는 추후 정해집니다." : "동굴 통로는 위쪽으로 한 칸씩 이어집니다. 바위와 몬스터를 돌파해 평원으로 나아가세요.")
       : "이동 가능한 칸은 노란색 테두리로 표시됩니다. 미클리어 칸은 통과할 수 없습니다. 인접한 다른 길로 우회할 수 있습니다.";
     updateDeckButton();
     updateNextMapButton();
@@ -1521,6 +1568,9 @@
     if (state.phase !== "map" || state.mapMoving || state.tutorialSpeechOpen || !neighbors(state.currentCell).includes(id)) return;
     const cell = state.cells[id];
     const firstVisit = !cell.cleared;
+    if (state.tutorialMode && state.tutorialMapId===3 && state.currentCell===TUTORIAL_PLAIN_START && id!==TUTORIAL_PLAIN_START) {
+      state.tutorialPlainVisitedOutside=true;
+    }
     state.mapMoving = true;
     const moveToken = ++state.mapMoveToken;
     state.mapRetreat = null;
@@ -1534,6 +1584,10 @@
     updateNextMapButton();
     if (firstVisit) {
       triggerCell(cell);
+    } else if (state.tutorialMode && state.tutorialMapId===3 && id===TUTORIAL_PLAIN_START && state.tutorialPlainVisitedOutside) {
+      state.tutorialPlainVisitedOutside=false;
+      const gained=Math.max(0,state.collection.length-state.tutorialPlainStartingCount);
+      showNotice("마을로 귀환",`평원 탐험을 마치고 마을로 돌아왔습니다. 이번 탐험에서 새로 모은 몬스터: ${gained}마리. 현재 보유 몬스터: ${state.collection.length}마리.`,showMap);
     } else {
       drawMap();
     }
@@ -1562,6 +1616,16 @@
       return;
     }
     if (cell.event === "wild") { encounterWildMonster(cell); return; }
+    if (cell.event === "tutorial-wild") { encounterTutorialWildMonster(cell); return; }
+    if (cell.event === "tutorial-plain-mob") { startTutorialPlainBattle(cell); return; }
+    if (cell.event === "tutorial-nothing") {
+      cell.cleared=true; cell.resultText="아무 일도 없음"; drawMap();
+      showNotice("평원의 한 칸","이곳에서는 아무 일도 일어나지 않았습니다.",showMap); return;
+    }
+    if (cell.event === "tutorial-evolution-lake") {
+      cell.cleared=true; cell.resultText="진화의 호수"; drawMap();
+      showNotice("진화의 호수","바위 슬라임을 위한 특별한 장소입니다. 호수의 이벤트는 나중에 정합니다.",showMap); return;
+    }
     if (cell.event === "tutorial-rock" || cell.event === "tutorial-foe") { startTutorialBattle(cell); return; }
     if (cell.event === "tutorial-exit") {
       cell.cleared=true; cell.resultText="평원으로"; state.tutorialStage=2; state.mapNumber=2; drawMap();
@@ -1598,15 +1662,50 @@
     setEnemyCard();
   }
 
+  function startTutorialPlainBattle(cell) {
+    const pool=TUTORIAL_MONSTERS.wild;
+    if (!pool.length) {
+      showNotice("튜토리얼 몬스터 준비 중","cards.json의 tutorialMonsters.wild 배열에 평원용 약한 몬스터를 추가해 주세요.",showMap);
+      return;
+    }
+    const data=pool[Math.floor(Math.random()*pool.length)];
+    beginEncounter("튜토리얼 · 평원 몬스터","tutorial-plain-mob");
+    state.enemyCards=[makeCard(data,1,true,{id:`tutorial-plain-${cell.id}-${data.name}`})];
+    state.mvpCard=null; state.bossPhase=0; state.encounterNames=[data.name];
+    logElement.textContent=`약한 평원 몬스터 ${data.name} 한 마리가 나타났습니다.`;
+    setEnemyCard();
+  }
+
   function startTutorialBattle(cell) {
     const wildPool=CARD_DATA.filter(card=>!["바위","바위 슬라임"].includes(card.name));
-    const data=cell.event==="tutorial-rock"?CARD_DATA.find(card=>card.name==="바위"):wildPool[Math.floor(Math.random()*wildPool.length)];
+    const data=cell.event==="tutorial-rock"?TUTORIAL_MONSTERS.obstacles.find(card=>card.name==="바위"):wildPool[Math.floor(Math.random()*wildPool.length)];
     if(!data) return;
     beginEncounter(cell.event==="tutorial-rock"?"튜토리얼 · 바위":"튜토리얼 · 야생 몬스터","tutorial");
     state.enemyCards=[makeCard(data,1,true,{id:`tutorial-${cell.id}-${data.name}`})];
     state.mvpCard=null; state.bossPhase=0; state.encounterNames=[data.name];
     logElement.textContent=cell.event==="tutorial-rock"?"바위가 길을 막고 있습니다. 바위 슬라임으로 바위를 돌파하세요.":`${data.name} 한 마리가 나타났습니다.`;
     setEnemyCard();
+  }
+
+  function encounterTutorialWildMonster(cell) {
+    const pool=TUTORIAL_MONSTERS.wild;
+    if (!pool.length) {
+      showNotice("튜토리얼 몬스터 준비 중","cards.json의 tutorialMonsters.wild 배열에 평원에서 만날 약한 몬스터를 추가해 주세요.",showMap);
+      return;
+    }
+    const owned=new Set(state.collection.map(card=>card.name));
+    const available=pool.filter(card=>!owned.has(card.name));
+    if (!available.length) {
+      cell.cleared=true; cell.resultText="동료가 모두 합류함"; drawMap();
+      showNotice("야생 몬스터 조우","모든 튜토리얼 몬스터가 이미 동료가 되었습니다.",showMap); return;
+    }
+    const data=available[Math.floor(Math.random()*available.length)];
+    const recruited={...makeCard(data),id:data.name};
+    state.collection.push(recruited); state.deckIds.add(recruited.id);
+    cell.cleared=true; cell.resultText=`${data.name} 합류`;
+    $("ownedCount").textContent=state.collection.length;
+    drawMap();
+    showNotice("야생 몬스터 합류",`평원에서 튜토리얼 몬스터 '${data.name}'를 발견했습니다. 동료로 합류합니다.`,showMap);
   }
 
   function encounterWildMonster(cell) {
@@ -3107,6 +3206,8 @@
       );
     } else if (state.eventType === "tutorial" && cell.event === "tutorial-rock") {
       showBattleResult("바위 돌파", "바위 슬라임이 바위를 먹어 길을 열었습니다. 전투 경험으로 레벨도 올랐어요.");
+    } else if (state.eventType === "tutorial-plain-mob") {
+      showBattleResult("평원 몬스터 격파", "약한 몬스터를 물리쳤습니다. 탐험을 계속해 동료를 모으고 C5 마을로 돌아오세요.");
     } else if (state.eventType === "tutorial") {
       showBattleResult("동굴 통로 확보", "적 몬스터를 물리쳤습니다. 위쪽으로 올라가 동굴을 빠져나가세요.");
     } else {
@@ -3144,7 +3245,7 @@
         showTutorialDialogue("바위 슬라임? 이런 허접한 몬스터라니. 필요 없다.",{speaker:"낯선 남성",emoji:"🧔",onClose:()=>{
           cell.event="tutorial-duelist-left"; cell.cleared=true; cell.failed=false; cell.resultText="남성이 떠난 자리";
           state.mapRetreat=null; drawMap();
-          showTutorialDialogue("아직 동료가 부족하구나. 평원에 가면 동료가 되어줄 몬스터를 구할 수 있을 거란다.",{speaker:"할아버지",emoji:"👴"});
+          showTutorialDialogue("아직 동료가 부족하구나. 평원에 가면 동료가 되어줄 몬스터를 구할 수 있을 거란다.",{speaker:"할아버지",emoji:"👴",onClose:initializeTutorialPlainMap});
         }});
       });
     } else {
@@ -3463,6 +3564,13 @@
       const data = await response.json();
       if (!Array.isArray(data.cards) || data.cards.length === 0) throw new Error("cards.json의 cards 배열이 비어 있거나 올바르지 않습니다.");
       CARD_DATA = data.cards;
+      const tutorial=data.tutorialMonsters && typeof data.tutorialMonsters === "object" ? data.tutorialMonsters : {};
+      TUTORIAL_MONSTERS = {
+        starter:Array.isArray(tutorial.starter)?tutorial.starter:[],
+        obstacles:Array.isArray(tutorial.obstacles)?tutorial.obstacles:[],
+        wild:Array.isArray(tutorial.wild)?tutorial.wild:[]
+      };
+      EVENT_MONSTERS = Array.isArray(data.eventMonsters)?data.eventMonsters:[];
       ABILITIES = data.abilities && typeof data.abilities === "object" ? data.abilities : {};
       startNewGame();
     } catch (error) {
