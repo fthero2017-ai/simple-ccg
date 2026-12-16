@@ -18,8 +18,61 @@
       "name": "반짝이는 돌",
       "emoji": "✨",
       "description": "햇빛을 받으면 반짝이는 작은 돌"
+    },
+    {
+      "id": "vexthorn_briar_core",
+      "name": "가시덤불 심장",
+      "emoji": "💚",
+      "description": "VEXTHORN의 덤불 깊은 곳에서 맺히는 단단한 생명의 핵"
+    },
+    {
+      "id": "brumblek_iron_burr",
+      "name": "철가시 씨앗",
+      "emoji": "🌰",
+      "description": "BRUMBLEK의 바위껍질 틈에서 자란 묵직한 철빛 씨앗"
+    },
+    {
+      "id": "nyxwisp_moon_ash",
+      "name": "달빛 재",
+      "emoji": "🌙",
+      "description": "밤안개가 걷힌 뒤에만 남는 희미한 은빛 재"
+    },
+    {
+      "id": "mirellune_moonreed",
+      "name": "달빛 갈대",
+      "emoji": "🌾",
+      "description": "달이 비친 늪에서 자라 물기를 머금은 갈대"
+    },
+    {
+      "id": "thistlebop_sunseed",
+      "name": "햇살 씨앗",
+      "emoji": "🌻",
+      "description": "따뜻한 햇살을 모아 품은 작은 씨앗"
+    },
+    {
+      "id": "gloamlet_dusk_lantern",
+      "name": "황혼 등불",
+      "emoji": "🏮",
+      "description": "해 질 녘의 빛을 담아 어둠 속에서도 은은히 빛나는 등불"
+    },
+    {
+      "id": "fernoggle_fern_crown",
+      "name": "고사리 왕관",
+      "emoji": "🌿",
+      "description": "오래된 고사리 잎을 엮어 만든 작은 관"
+    },
+    {
+      "id": "quillum_prism_quill",
+      "name": "프리즘 깃",
+      "emoji": "🪶",
+      "description": "빛을 여러 색으로 나누는 투명한 수정 깃털"
     }
   ],
+  "tutorialFirstMap": {
+    "_설명": "첫 튜토리얼 맵에서 바위를 깨면 받는 아이템과, 그 아이템으로 합류할 야생 튜토리얼 몬스터입니다. wildMonster의 선호 아이템은 rockVictoryItem과 같아야 합니다.",
+    "rockVictoryItem": "bandage",
+    "wildMonster": "THISTLEBOP"
+  },
   "monsters": {
     "HONET": {
       "situation": "HONET은 배가 고픈 듯 열매 냄새를 따라 주위를 맴돈다.",

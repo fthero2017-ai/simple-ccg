@@ -21,9 +21,9 @@
     ]
   },
   "evolutionLake": {
-    "title": "진화의 호수",
+    "title": "진화의 숲",
     "pages": [
-      "바위 슬라임을 위한 특별한 장소입니다. 호수의 이벤트는 나중에 정합니다."
+      "바위 슬라임을 위한 특별한 장소입니다. 숲의 이벤트는 나중에 정합니다."
     ]
   },
   "mobEncounterFound": {
@@ -42,6 +42,12 @@
     "title": "튜토리얼 몬스터 준비 중",
     "pages": [
       "cards.json의 tutorialMonsters.wild 배열에 평원용 약한 몬스터를 추가해 주세요."
+    ]
+  },
+  "tutorialRockPoolEmptyBattle": {
+    "title": "튜토리얼 바위 데이터 확인",
+    "pages": [
+      "cards.json의 tutorialMonsters.obstacles 배열에 이름이 '바위'인 장애물 카드를 등록해 주세요."
     ]
   },
   "tutorialWildPoolEmptyRecruit": {
@@ -99,7 +105,7 @@
   "tutorialRockVictory": {
     "title": "바위 돌파",
     "pages": [
-      "바위 슬라임이 바위를 먹어 길을 열었습니다. 전투 경험으로 레벨도 올랐어요.{{levelText}}"
+      "바위 슬라임이 바위를 먹어 길을 열었습니다. 전투 경험으로 레벨도 올랐어요.{{levelText}}{{rewardMessage}}"
     ]
   },
   "tutorialPlainVictory": {
@@ -138,6 +144,26 @@
     "title": "결투 패배",
     "pages": [
       "낯선 남성의 몬스터 세 마리를 당해내지 못했습니다."
+    ]
+  },
+  "castleExamVictory": {
+    "title": "왕궁 등록 시험 통과",
+    "pages": [
+      "연습용 몬스터 세 마리를 모두 물리쳤습니다. 왕궁 듀얼리스트 등록 시험에 합격했습니다.{{levelText}}",
+      "확인을 누르면 심사관과 라이벌의 이야기가 이어집니다."
+    ]
+  },
+  "castleExamDefeat": {
+    "title": "왕궁 등록 시험 패배",
+    "pages": [
+      "시험 상대의 몬스터에게 패배했습니다. 이번 전투에서 올린 레벨과 능력치는 전투 시작 당시로 복구되었습니다.",
+      "{{retreatHint}} 왕성으로 돌아가 다시 도전할 수 있습니다."
+    ]
+  },
+  "castleExamPoolIncomplete": {
+    "title": "왕궁 시험 몬스터 데이터 확인",
+    "pages": [
+      "cards.json의 tutorialMonsters.wild에 이름이 서로 다른 튜토리얼 몬스터를 최소 3종 등록해 주세요."
     ]
   },
   "retrySameCell": "맵에서 이 칸에 다시 도전할 수 있습니다.",
