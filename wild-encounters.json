@@ -1,0 +1,188 @@
+{
+  "_설명": "items 목록은 탐험 칸에서 얻는 아이템입니다. monsters에서 카드 이름별 situation, preferredItem, acceptText, rejectText를 편집하세요. 선호 아이템을 주면 동료가 되고, 다른 아이템은 소비하지 않고 돌려받습니다.",
+  "items": [
+    {
+      "id": "bandage",
+      "name": "붕대",
+      "emoji": "🩹",
+      "description": "다친 곳을 감싸는 깨끗한 붕대"
+    },
+    {
+      "id": "berry",
+      "name": "달콤한 열매",
+      "emoji": "🫐",
+      "description": "향긋하고 수분이 많은 열매"
+    },
+    {
+      "id": "shinyStone",
+      "name": "반짝이는 돌",
+      "emoji": "✨",
+      "description": "햇빛을 받으면 반짝이는 작은 돌"
+    }
+  ],
+  "monsters": {
+    "HONET": {
+      "situation": "HONET은 배가 고픈 듯 열매 냄새를 따라 주위를 맴돈다.",
+      "preferredItem": "berry",
+      "acceptText": "달콤한 열매를 먹은 HONET은 기운을 되찾고 날개를 활짝 편다.",
+      "rejectText": "HONET은 그 물건을 살펴보다가 고개를 젓는다. 배고픈 것 같다."
+    },
+    "GOLEM": {
+      "situation": "GOLEM은 금이 간 몸을 웅크린 채 반짝이는 무언가를 찾고 있다.",
+      "preferredItem": "shinyStone",
+      "acceptText": "반짝이는 돌을 받아든 GOLEM의 몸에 따뜻한 빛이 번진다.",
+      "rejectText": "GOLEM은 그 물건을 내려놓고 다시 반짝이는 것을 찾는다."
+    },
+    "THIEF BUG": {
+      "situation": "THIEF BUG은 기운이 없는 듯 바닥을 더듬으며 먹을 것을 찾고 있다.",
+      "preferredItem": "berry",
+      "acceptText": "열매를 먹은 THIEF BUG은 만족한 듯 더듬이를 흔든다.",
+      "rejectText": "THIEF BUG은 그 물건을 훔쳐 보려다 관심을 잃고 되돌려준다."
+    },
+    "DETALE": {
+      "situation": "DETALE은 한쪽 날개를 다친 듯 제대로 펴지 못하고 있다.",
+      "preferredItem": "bandage",
+      "acceptText": "붕대로 날개를 감싸자 DETALE의 상처가 나아지고, 힘차게 날갯짓한다.",
+      "rejectText": "DETALE은 그 물건을 바라보다가 다친 날개를 감싼다. 치료가 필요한 것 같다."
+    },
+    "MUKA": {
+      "situation": "MUKA의 몸이 말라 쪼그라들었고, 물기 있는 먹이를 찾는 것 같다.",
+      "preferredItem": "berry",
+      "acceptText": "열매의 즙을 머금은 MUKA는 촉촉한 가시를 세우며 생기를 되찾는다.",
+      "rejectText": "MUKA는 그 물건을 밀어내고 촉촉한 먹이를 찾는다."
+    },
+    "WOLF": {
+      "situation": "WOLF은 지친 모습으로 배를 움켜쥐고 먹을 것을 기다린다.",
+      "preferredItem": "berry",
+      "acceptText": "열매를 먹은 WOLF은 꼬리를 흔들며 당신 곁에 선다.",
+      "rejectText": "WOLF은 그 물건의 냄새를 맡고는 먹을 것이 아니라는 듯 고개를 돌린다."
+    },
+    "FABRE": {
+      "situation": "FABRE는 얽힌 실타래 옆에서 반짝이는 것을 향해 기어가고 있다.",
+      "preferredItem": "shinyStone",
+      "acceptText": "반짝이는 돌을 본 FABRE는 실타래에서 빠져나와 기쁜 듯 몸을 꿈틀거린다.",
+      "rejectText": "FABRE는 그 물건을 지나쳐 다시 반짝이는 곳을 찾는다."
+    },
+    "PORING": {
+      "situation": "PORING은 물기를 잃어 흐릿해진 채 목마른 듯 출렁인다.",
+      "preferredItem": "berry",
+      "acceptText": "열매의 수분을 얻은 PORING은 맑고 통통한 모습으로 돌아온다.",
+      "rejectText": "PORING은 그 물건을 삼키지 못하고 아쉬운 듯 물방울을 흘린다."
+    },
+    "EGGYRA": {
+      "situation": "EGGYRA의 마법 구슬이 빛을 잃어, 반짝이는 물건을 간절히 바라본다.",
+      "preferredItem": "shinyStone",
+      "acceptText": "반짝이는 돌을 가까이 대자 EGGYRA의 구슬이 다시 빛난다.",
+      "rejectText": "EGGYRA는 그 물건을 보고도 구슬의 빛을 되찾지 못한 듯 고개를 젓는다."
+    },
+    "ORK WARRIOR": {
+      "situation": "ORK WARRIOR은 빈 냄비를 두드리며 배고프다는 듯 투덜거린다.",
+      "preferredItem": "berry",
+      "acceptText": "열매를 먹은 ORK WARRIOR은 만족스럽게 웃고 무기를 어깨에 멘다.",
+      "rejectText": "ORK WARRIOR은 그 물건을 냄비에 넣어 보고는 먹을 게 아니라며 돌려준다."
+    },
+    "JOKER": {
+      "situation": "JOKER은 손에 아무것도 없는데도 무언가를 숨긴 듯 반짝이는 손짓을 한다.",
+      "preferredItem": "shinyStone",
+      "acceptText": "반짝이는 돌을 받은 JOKER은 진짜 보물을 얻었다는 듯 웃는다.",
+      "rejectText": "JOKER은 그 물건을 뒤집어 보더니 재미없다는 듯 돌려준다."
+    },
+    "CREAMY": {
+      "situation": "CREAMY의 날개 끝이 찢어져 부드럽게 날지 못하고 있다.",
+      "preferredItem": "bandage",
+      "acceptText": "찢어진 날개를 붕대로 감싸자 CREAMY가 다시 가볍게 날아오른다.",
+      "rejectText": "CREAMY는 그 물건을 날개에 대어 보지만 도움이 되지 않는 듯하다."
+    },
+    "PARASITE": {
+      "situation": "PARASITE는 힘없이 늘어진 채 먹을 것을 찾아 바닥을 더듬는다.",
+      "preferredItem": "berry",
+      "acceptText": "열매를 먹은 PARASITE는 활기를 되찾고 당신의 손목에 가볍게 감긴다.",
+      "rejectText": "PARASITE는 그 물건을 외면하고 먹이를 찾아 다시 움직인다."
+    },
+    "PERMETER": {
+      "situation": "PERMETER의 단단한 등껍질에 금이 가서 몸을 숨긴 채 떨고 있다.",
+      "preferredItem": "bandage",
+      "acceptText": "금이 간 곳을 붕대로 감싸 주자 PERMETER가 안심하고 머리를 내민다.",
+      "rejectText": "PERMETER는 그 물건을 등껍질에 대어 보다가 조용히 밀어낸다."
+    },
+    "POPORING": {
+      "situation": "POPORING은 물기가 부족한 듯 작게 오그라들어 있다.",
+      "preferredItem": "berry",
+      "acceptText": "열매의 즙을 머금은 POPORING이 말랑하고 선명한 빛을 되찾는다.",
+      "rejectText": "POPORING은 그 물건을 받아도 기운이 나지 않는 듯 다시 웅크린다."
+    },
+    "PUPA": {
+      "situation": "PUPA는 찬바람에 떨며 몸을 감싸 줄 것을 찾고 있다.",
+      "preferredItem": "bandage",
+      "acceptText": "붕대로 감싸 주자 PUPA가 따뜻해진 듯 조용히 꿈틀거린다.",
+      "rejectText": "PUPA는 그 물건으로 몸을 감싸 보지만 따뜻하지 않은 듯하다."
+    },
+    "GARM": {
+      "situation": "GARM은 한쪽 앞발을 다쳐 눈밭에 웅크리고 있다.",
+      "preferredItem": "bandage",
+      "acceptText": "다친 앞발을 붕대로 감싸자 GARM이 일어나 당신 곁에 선다.",
+      "rejectText": "GARM은 그 물건을 앞발에 대어 보다가 아픈 듯 고개를 젓는다."
+    },
+    "VEXTHORN": {
+      "situation": "VEXTHORN은 덤불 사이를 서성이며 달콤한 열매 냄새를 찾고 있다.",
+      "preferredItem": "berry",
+      "acceptText": "열매를 받아든 VEXTHORN은 기운을 차리고 덤불 사이에서 신나게 뛰어다닌다.",
+      "rejectText": "VEXTHORN은 그 물건의 냄새를 맡아 보더니 열매가 아니라는 듯 고개를 젓는다."
+    },
+    "BRUMBLEK": {
+      "situation": "BRUMBLEK은 갈라진 바위 껍질을 웅크리고 반짝이는 조각을 바라본다.",
+      "preferredItem": "shinyStone",
+      "acceptText": "반짝이는 돌을 받아든 BRUMBLEK의 돌껍질에 은은한 빛이 돈다.",
+      "rejectText": "BRUMBLEK은 그 물건을 돌틈에 대어 보지만 도움이 되지 않는 듯 밀어낸다."
+    },
+    "NYXWISP": {
+      "situation": "NYXWISP는 풀숲에서 작은 상처를 감싸 쥔 채 희미하게 빛나고 있다.",
+      "preferredItem": "bandage",
+      "acceptText": "붕대로 상처를 감싸자 NYXWISP의 빛이 또렷해지고 주위를 맴돈다.",
+      "rejectText": "NYXWISP는 그 물건을 받아 들었다가 상처에 도움이 되지 않는 듯 내려놓는다."
+    },
+    "MIRELLUNE": {
+      "situation": "MIRELLUNE은 연못가에서 배고픈 듯 통통한 열매를 바라본다.",
+      "preferredItem": "berry",
+      "acceptText": "열매를 먹은 MIRELLUNE은 개굴 소리를 내며 기운차게 물가를 뛰어다닌다.",
+      "rejectText": "MIRELLUNE은 그 물건을 맛보려다 먹을 것이 아니라는 듯 돌려준다."
+    },
+    "THISTLEBOP": {
+      "situation": "THISTLEBOP은 풀밭을 뛰놀다 발을 삐끗했는지 절뚝거린다.",
+      "preferredItem": "bandage",
+      "acceptText": "다친 발을 붕대로 감싸 주자 THISTLEBOP은 다시 가볍게 폴짝인다.",
+      "rejectText": "THISTLEBOP은 그 물건을 살펴보다 다친 발에는 도움이 되지 않는 듯 고개를 젓는다."
+    },
+    "GLOAMLET": {
+      "situation": "GLOAMLET은 나무 그늘에 숨어 반짝이는 물건을 호기심 어린 눈으로 바라본다.",
+      "preferredItem": "shinyStone",
+      "acceptText": "반짝이는 돌을 받은 GLOAMLET은 기뻐하며 어둠 속에서 돌을 빙글빙글 굴린다.",
+      "rejectText": "GLOAMLET은 그 물건을 살펴보고는 반짝이지 않는다며 다시 그늘로 물러난다."
+    },
+    "FERNOGGLE": {
+      "situation": "FERNOGGLE은 낙엽 아래에서 먹을 것을 찾으며 꼬르륵 소리를 낸다.",
+      "preferredItem": "berry",
+      "acceptText": "열매를 받아든 FERNOGGLE은 배를 채우고 낙엽 사이에서 만족스럽게 몸을 웅크린다.",
+      "rejectText": "FERNOGGLE은 그 물건의 냄새를 맡고는 먹을 것이 아니라며 돌려준다."
+    },
+    "QUILLUM": {
+      "situation": "QUILLUM은 한쪽 날개를 접은 채 나뭇가지에 앉아 쉬고 있다.",
+      "preferredItem": "bandage",
+      "acceptText": "날개를 붕대로 가볍게 감싸자 QUILLUM은 안심한 듯 날개를 펼친다.",
+      "rejectText": "QUILLUM은 그 물건을 날개에 대어 보지만 도움이 되지 않는다며 돌려준다."
+    }
+  },
+  "tutorialPlains": {
+    "_설명": "튜토리얼 평원 전용 배분입니다. 시작 선물 1개와 fieldItemDrops 7개가 평원 몬스터 8종의 preferredItem 수량과 일치하도록 편집하세요.",
+    "starterItem": "bandage",
+    "fieldItemDrops": [
+      "bandage",
+      "bandage",
+      "berry",
+      "berry",
+      "berry",
+      "shinyStone",
+      "shinyStone"
+    ]
+  }
+}
