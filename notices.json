@@ -23,7 +23,7 @@
   "evolutionLake": {
     "title": "진화의 숲",
     "pages": [
-      "바위 슬라임을 위한 특별한 장소입니다. 숲의 이벤트는 나중에 정합니다."
+      "호수의 정령이 성장 한계에 도달한 동료를 더욱 강하게 만들어 줍니다."
     ]
   },
   "mobEncounterFound": {
@@ -171,8 +171,8 @@
   "itemFound": {
     "title": "아이템 발견",
     "pages": [
-      "{{emoji}} {{name}} 아이템을 찾았습니다.",
-      "아이템을 {{count}}개 가지고 있습니다."
+      "{{discovery}}",
+      "{{emoji}} {{name}} 1개를 손에 넣었다. 지금 보유한 수량은 {{count}}개다."
     ]
   },
   "wildMonsterMeet": {
@@ -188,6 +188,14 @@
     "pages": [
       "{{name}}에게는 {{itemName}} 선물이 마음에 들지 않는 모양이다. 아이템을 돌려받았다.",
       "{{reaction}}"
+    ]
+  },
+  "wildGiftRejectedHint": {
+    "title": "선물 반응 · 힌트",
+    "pages": [
+      "{{name}}에게는 {{itemName}} 선물이 마음에 들지 않는 모양이다. 아이템을 돌려받았다.",
+      "{{reaction}}",
+      "{{hint}}"
     ]
   },
   "wildGiftAccepted": {
@@ -207,6 +215,12 @@
     "title": "튜토리얼 몬스터 데이터 확인",
     "pages": [
       "cards.json의 tutorialMonsters.wild에 서로 다른 평원 몬스터 8종을 등록해 주세요. 현재 확인된 종: {{available}}/{{total}}."
+    ]
+  },
+  "evolutionSuccess": {
+    "title": "진화 완료",
+    "pages": [
+      "{{oldName}}이(가) {{newName}}(으)로 진화했습니다. 레벨은 {{levelLabel}}이고, 성장으로 얻은 능력치도 이어받았습니다.{{itemMessage}}"
     ]
   }
 }

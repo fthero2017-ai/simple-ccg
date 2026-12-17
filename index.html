@@ -695,6 +695,15 @@
       .deck-editor-cards { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
     }
     .modal-help { margin: 0 0 12px; color: #cbd5e1; line-height: 1.5; white-space: pre-line; }
+    .evolution-choice {
+      display:flex; flex-direction:column; gap:7px; width:100%; min-width:0; padding:12px;
+      border:1px solid #64748b; border-radius:10px; color:#f8fafc; background:#1e293b;
+      text-align:left; cursor:pointer; touch-action:manipulation;
+    }
+    .evolution-choice:active { transform:translateY(1px); }
+    .evolution-choice-title { display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:900; }
+    .evolution-choice-meta { color:#cbd5e1; font-size:13px; line-height:1.35; }
+    .evolution-empty { grid-column:1 / -1; width:100%; padding:14px; border:1px dashed #64748b; border-radius:10px; color:#cbd5e1; line-height:1.5; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
     .stat-choice-card {
       display: flex; flex-direction: column; justify-content: space-between;
@@ -1121,6 +1130,7 @@
 
   const state = {
     collection: [], deckIds: new Set(), itemInventory:{}, mapNumber: 1, cells: [],
+    wildGiftHintsSeen: new Set(),
     currentCell: START_CELL, encounterReturnCell:null, mapSnapshot: [], encounterSnapshot: [], mobEncounterCount:0,
     mapAvatarCell:null, mapMoving:false, mapMoveToken:0, mapRetreat:null,
     levelUpResults: [], encounterNames: [], finalBossData: null,
@@ -1221,6 +1231,7 @@
     clearAbilityToasts();
     document.querySelectorAll(".flying-card, .draw-flight-card, .battle-card-slot.is-shattering, .battle-card-slot.is-shattered")
       .forEach(element => element.remove());
+    state.wildGiftHintsSeen.clear();
     state.commandAttack.clear();
     state.gameId++;
     finishHandDiscard();
@@ -1462,13 +1473,13 @@
         "tutorial-rock":"🪨", "tutorial-foe":"⚔️", "tutorial-plain-mob":"⚔️",
         "tutorial-wild":"🤝", "wild":"🤝", "tutorial-nothing":"🌿", "nothing":"🌿",
         "tutorial-royal-castle":"🏰", "boss":"👑", "camp":"🏕️", "tutorial-duelist":"🧔",
-        "mob":"⚔️"
+        "mob":"⚔️", "tutorial-evolution-lake":"🌳"
       };
       const completedKinds = {
         "tutorial-rock":"mob", "tutorial-foe":"mob", "tutorial-plain-mob":"mob",
         "tutorial-wild":"wild", "wild":"wild", "tutorial-nothing":"nothing", "nothing":"nothing",
         "tutorial-royal-castle":"boss", "boss":"boss", "camp":"camp", "tutorial-duelist":"mob",
-        "mob":"mob"
+        "mob":"mob", "tutorial-evolution-lake":"other"
       };
       return { icon:completedIcons[cell.event] || "✨", title:"탐험 완료", kind:completedKinds[cell.event] || "other" };
     }
@@ -1487,7 +1498,7 @@
       if (cell.event === "tutorial-plain-mob") return {icon:"⚔️",title:"몬스터 등장",kind:"mob"};
       if (cell.event === "tutorial-nothing") return {icon:"🌿",title:"아무 일도 없음",kind:"nothing"};
       if (cell.event === "tutorial-item") return {icon:"🎒",title:cell.resultText || "아이템 발견",kind:"item"};
-      if (cell.event === "tutorial-evolution-lake") return {icon:"🌊",title:"진화의 호수",kind:"wild"};
+      if (cell.event === "tutorial-evolution-lake") return {icon:"🌳",title:"진화의 숲",kind:"other"};
     }
     if (!state.tutorialMode && cell.id === START_CELL) return { icon:"🧭", title:"출발 거점", kind:"start" };
     if (cell.event === "boss") return { icon:"👑", title:cell.resultText || "보스 거점", kind:"boss" };
@@ -1634,7 +1645,7 @@
       : displayCell === START_CELL ? "중앙 시작 지점" : `맵 ${state.mapNumber} · 칸 ${displayCell + 1}`;
     $("retryButton").classList.toggle("hidden", isRetreating || !state.cells[destination].failed);
     $("mapHelp").textContent = state.tutorialMode
-      ? (state.tutorialMapId===2 ? "아직 사용하지 않는 여섯 칸은 나중에 이어질 이야기의 공간입니다." : state.tutorialMapId===3 ? "아이템을 찾아 야생 몬스터에게 선물하세요. 평원 몬스터 8종을 모으면 C5 마을로 돌아와 왕성으로 향할 수 있습니다. 진화의 호수는 추후 정합니다." : state.tutorialMapId===4 ? "길을 따라 북쪽으로 올라가 왕성에 도착하세요." : "동굴 통로는 위쪽으로 한 칸씩 이어집니다. 바위와 몬스터를 돌파해 평원으로 나아가세요.")
+      ? (state.tutorialMapId===2 ? "아직 사용하지 않는 여섯 칸은 나중에 이어질 이야기의 공간입니다." : state.tutorialMapId===3 ? "아이템을 찾아 야생 몬스터에게 선물하세요. 평원 몬스터 8종을 모으면 C5 마을로 돌아와 왕성으로 향할 수 있습니다. 진화의 숲에서는 Lv.Max 동료를 진화시킬 수 있습니다." : state.tutorialMapId===4 ? "길을 따라 북쪽으로 올라가 왕성에 도착하세요." : "동굴 통로는 위쪽으로 한 칸씩 이어집니다. 바위와 몬스터를 돌파해 평원으로 나아가세요.")
       : "이동 가능한 칸은 노란색 테두리로 표시됩니다. 미클리어 칸은 통과할 수 없습니다. 인접한 다른 길로 우회할 수 있습니다.";
     updateDeckButton();
     updateNextMapButton();
@@ -1714,12 +1725,14 @@
     if (moveToken !== state.mapMoveToken) return;
     state.mapMoving = false;
     updateNextMapButton();
-    if (firstVisit) {
+    if (firstVisit || cell.event === "tutorial-evolution-lake") {
       triggerCell(cell);
     } else if (state.tutorialMode && state.tutorialMapId===3 && id===TUTORIAL_PLAIN_START && state.tutorialPlainVisitedOutside) {
       state.tutorialPlainVisitedOutside=false;
       const gained=Math.max(0,state.collection.length-state.tutorialPlainStartingCount);
-      const collected=state.tutorialPlainWildNames.filter(name=>state.collection.some(card=>card.name===name)).length;
+      const collected=state.tutorialPlainWildNames.filter(name=>state.collection.some(card=>
+        card.name===name || TUTORIAL_MONSTERS.wild.find(base=>base.name===name)?.evolvesInto===card.name
+      )).length;
       const complete=state.tutorialPlainWildNames.length===8 && collected===8;
       showNotice("returnToVillage",{gained,owned:state.collection.length,collected,total:8},()=>{
         if (!complete) { showMap(); return; }
@@ -1795,8 +1808,10 @@
       showNotice("plainNothing",{},showMap); return;
     }
     if (cell.event === "tutorial-evolution-lake") {
-      cell.cleared=true; cell.resultText="진화의 호수"; drawMap();
-      showNotice("evolutionLake",{},showMap); return;
+      cell.resultText="진화의 숲";
+      drawMap();
+      showTutorialDialogue("evolutionLakeSpirit",{onClose:()=>openEvolutionPicker(cell)});
+      return;
     }
     if (cell.event === "tutorial-castle-road") {
       cell.cleared=true; cell.resultText="왕성으로"; drawMap(); return;
@@ -1957,7 +1972,10 @@
     cell.resultText=`${item.emoji} ${item.name}`;
     updateItemInventory();
     drawMap();
-    showNotice("itemFound",{emoji:item.emoji,name:item.name,count:state.itemInventory[item.id]},showMap);
+    showNotice("itemFound",{
+      emoji:item.emoji,name:item.name,count:state.itemInventory[item.id],
+      discovery:item.discoveryText || "주변을 살펴보다 쓸 만한 물건을 발견했다. 조심스럽게 챙겨 가방에 넣었다."
+    },showMap);
   }
 
   function openWildGiftPicker(cell,data,encounter,isTutorial) {
@@ -2002,8 +2020,13 @@
     const {cell,data,encounter,isTutorial}=context;
     state.wildGiftContext=null;
     if (itemId!==encounter.preferredItem) {
+      const firstHint=Boolean(encounter.hint && !state.wildGiftHintsSeen.has(data.name));
+      if (firstHint) state.wildGiftHintsSeen.add(data.name);
       closeModal();
-      showNotice("wildGiftRejected",{name:data.name,itemName:item.name,reaction:encounter.rejectText||""},showMap);
+      showNotice(firstHint?"wildGiftRejectedHint":"wildGiftRejected",{
+        name:data.name,itemName:item.name,reaction:encounter.rejectText||"",
+        hint:firstHint?encounter.hint:""
+      },showMap);
       return;
     }
 
@@ -2025,6 +2048,117 @@
     drawMap();
     closeModal();
     showNotice("wildGiftAccepted",{name:data.name,itemName:item.name,reaction:encounter.acceptText||"",extraMessage},showMap);
+  }
+
+
+  function openEvolutionPicker(cell) {
+    const candidates=state.collection.filter(card => card.canEvolve && card.evolvesInto &&
+      card.level >= getMonsterMaxLevel(card));
+    state.activeNotice=null;
+    state.modalOnClose=()=>showMap();
+    $("modalTitle").textContent="진화의 숲 · 동료 선택";
+    $("modalHelp").textContent="Lv.Max에 도달한 진화 가능 동료만 선택할 수 있어. 재료가 필요한 동료는 아이템이 있어야 진화가 완료돼.";
+    $("modalHelp").classList.remove("hidden");
+    $("modalCards").replaceChildren();
+    $("modalCards").classList.remove("deck-editor-mode");
+    $("modalActions").replaceChildren();
+    $("modalActions").classList.remove("hidden");
+    $("closeModal").classList.remove("hidden");
+    $("closeModal").textContent="숲을 나가기";
+
+    if (!candidates.length) {
+      const empty=document.createElement("div");
+      empty.className="evolution-empty";
+      empty.textContent="지금은 진화할 수 있는 동료가 없어. 진화 가능으로 설정된 몬스터를 Lv.Max까지 성장시킨 뒤 다시 찾아와.";
+      $("modalCards").appendChild(empty);
+    }
+    for (const card of candidates) {
+      const item=card.evolutionItem ? ITEM_DATA.find(entry=>entry.id===card.evolutionItem) : null;
+      const count=card.evolutionItem ? (state.itemInventory[card.evolutionItem]||0) : 0;
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="evolution-choice";
+      button.setAttribute("aria-label",`${card.name}, ${formatLevelLabel(card)}, 진화 선택`);
+      const title=document.createElement("span");
+      title.className="evolution-choice-title";
+      const name=document.createElement("span"); name.textContent=`${card.emoji||"✨"} ${card.name}`;
+      const level=document.createElement("span"); level.textContent=formatLevelLabel(card);
+      title.append(name,level);
+      const stats=document.createElement("span");
+      stats.className="evolution-choice-meta";
+      stats.textContent=`⚔️ ${card.atk}　❤️ ${card.maxHp}　⚡ ${card.spd}`;
+      const target=document.createElement("span");
+      target.className="evolution-choice-meta";
+      target.textContent=`진화 후: ${card.evolvesInto}`;
+      const cost=document.createElement("span");
+      cost.className="evolution-choice-meta";
+      cost.textContent=card.evolutionItem
+        ? (item ? `필요 재료: ${item.emoji} ${item.name} · 보유 ${count}개` : "필요 재료 데이터가 없어 진화할 수 없어.")
+        : "필요 재료 없음 · 선택하면 바로 진화";
+      button.append(title,stats,target,cost);
+      button.addEventListener("click",()=>evolveOwnedMonster(card.id,cell));
+      $("modalCards").appendChild(button);
+    }
+    $("modal").classList.add("open");
+    $("modal").setAttribute("aria-hidden","false");
+  }
+
+  function evolveOwnedMonster(cardId, cell) {
+    const index=state.collection.findIndex(card=>card.id===cardId);
+    const original=state.collection[index];
+    if (!original || !original.canEvolve || !original.evolvesInto ||
+        original.level < getMonsterMaxLevel(original)) {
+      $("modalHelp").textContent="진화하려면 보유 중인 진화 가능 몬스터가 Lv.Max여야 해.";
+      return;
+    }
+    const evolvedTemplate=EVENT_MONSTERS.find(monster=>monster.name===original.evolvesInto);
+    if (!evolvedTemplate) {
+      $("modalHelp").textContent=`cards.json의 eventMonsters에서 진화형 ‘${original.evolvesInto}’ 데이터를 찾지 못했어. 원본 카드는 그대로야.`;
+      return;
+    }
+    const itemId=original.evolutionItem||null;
+    const item=itemId ? ITEM_DATA.find(entry=>entry.id===itemId) : null;
+    if (itemId && !item) {
+      $("modalHelp").textContent="진화 아이템 데이터가 없어. cards.json의 evolutionItem과 wild-encounters.json의 아이템 ID를 확인해줘. 원본 카드와 재고는 그대로야.";
+      return;
+    }
+    const count=itemId ? (state.itemInventory[itemId]||0) : 0;
+    if (itemId && count<1) {
+      $("modalHelp").textContent=`${original.name}의 진화에는 ${item.emoji} ${item.name} 1개가 필요해. 현재 보유량은 ${count}개라서 진화하지 않았어. 아이템을 얻은 뒤 다시 선택해줘.`;
+      return;
+    }
+
+    const baseTemplate=[...(TUTORIAL_MONSTERS.starter||[]),...(TUTORIAL_MONSTERS.wild||[])].find(base=>base.name===original.name);
+    const bonus={
+      atk:Math.max(0,original.atk-(baseTemplate?.atk??original.atk)),
+      hp:Math.max(0,original.maxHp-(baseTemplate?.hp??original.maxHp)),
+      spd:Math.max(0,original.spd-(baseTemplate?.spd??original.spd))
+    };
+    const evolved=makeCard(evolvedTemplate,original.level,false,{id:original.id});
+    evolved.atk=evolvedTemplate.atk+bonus.atk;
+    evolved.maxHp=evolvedTemplate.hp+bonus.hp;
+    evolved.hp=evolved.maxHp;
+    evolved.currentHp=evolved.maxHp;
+    evolved.spd=evolvedTemplate.spd+bonus.spd;
+    evolved.evolvedFrom=original.evolvedFrom||original.name;
+
+    if (itemId) state.itemInventory[itemId]=count-1;
+    state.collection[index]=evolved;
+    const snapshot=state.mapSnapshot.find(saved=>saved.id===original.id);
+    const snapshotStats={id:evolved.id,level:evolved.level,atk:evolved.atk,maxHp:evolved.maxHp,hp:evolved.hp,spd:evolved.spd,currentHp:evolved.currentHp};
+    if (snapshot) Object.assign(snapshot,snapshotStats);
+    else state.mapSnapshot.push(snapshotStats);
+    cell.cleared=true;
+    cell.explorationComplete=true;
+    cell.resultText=`${original.name} → ${evolved.name}`;
+    updateItemInventory();
+    drawMap();
+    state.modalOnClose=null;
+    closeModal();
+    showNotice("evolutionSuccess",{
+      oldName:original.name,newName:evolved.name,levelLabel:formatLevelLabel(evolved),
+      itemMessage:item?`\n${item.emoji} ${item.name} 1개를 사용했습니다.`:""
+    },showMap);
   }
 
   function buildEnemy(data, level, isBoss = false) {
@@ -3234,6 +3368,21 @@
     announceAbility(card, heal > 0 ? "자신의 체력을 1 회복했습니다." : "이미 최대 체력입니다.", messages);
   }
 
+  function activateEnemySpeedSlow(card, opponent, messages) {
+    if (!hasAbilityEffect(card,"enemySpeedSlow","바위 슬라임")) return;
+    const reduced=Math.min(1,Math.max(0,opponent.spd));
+    opponent.spd-=reduced;
+    announceAbility(card,reduced>0?`전투 시작 시 적의 속도를 ${reduced} 낮춥니다.`:"적의 속도가 이미 0이라 더 낮아지지 않습니다.",messages);
+  }
+
+  function activateSlowAttackerOnDamage(target, attacker, damage, attackerArea, messages) {
+    if (damage<=0 || !hasAbilityEffect(target,"slowAttackerOnHit","암반 슬라임")) return;
+    const reduced=Math.min(2,Math.max(0,attacker.spd));
+    attacker.spd-=reduced;
+    announceAbility(target,reduced>0?`${attacker.name}에게 피해를 받아, 피해를 준 몬스터의 속도를 ${reduced} 낮춥니다.`:`${attacker.name}의 속도가 이미 0이라 더 낮아지지 않습니다.`,messages);
+    refreshCardArea(attackerArea,attacker);
+  }
+
   async function battle() {
     if (state.phase !== "ready" || !state.stagedPlayer || !state.stagedEnemy) return;
     const gameId = state.gameId;
@@ -3256,6 +3405,8 @@
     activateCommander(enemy, "enemy", messages);
     activatePreparation(player, messages);
     activatePreparation(enemy, messages);
+    activateEnemySpeedSlow(player,enemy,messages);
+    activateEnemySpeedSlow(enemy,player,messages);
 
     const dealt = new Map([[player, 0], [enemy, 0]]);
     const received = new Map([[player, 0], [enemy, 0]]);
@@ -3288,6 +3439,7 @@
       target.currentHp -= damage;
       dealt.set(attacker, dealt.get(attacker) + damage);
       received.set(target, received.get(target) + damage);
+      activateSlowAttackerOnDamage(target,attacker,damage,sourceArea,messages);
 
       showRoundImpact(targetArea, target, damage, label);
 
@@ -3327,6 +3479,8 @@
       dealt.set(enemy, damageToPlayer);
       received.set(player, damageToPlayer);
       received.set(enemy, damageToEnemy);
+      activateSlowAttackerOnDamage(enemy,player,damageToEnemy,playerCurrent,messages);
+      activateSlowAttackerOnDamage(player,enemy,damageToPlayer,enemyCurrent,messages);
 
       showRoundImpact(enemyCurrent, enemy, damageToEnemy, "동시");
       showRoundImpact(playerCurrent, player, damageToPlayer, "동시");
@@ -3361,6 +3515,7 @@
         const damage = Math.min(target.currentHp, returned);
         target.currentHp -= damage;
         dealt.set(reflector, dealt.get(reflector) + damage);
+        activateSlowAttackerOnDamage(target,reflector,damage,reflectorArea,messages);
 
         showRoundImpact(targetArea, target, damage, `${reflector.name} 반격`, true);
 
