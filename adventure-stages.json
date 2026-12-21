@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "stages": [
+    {
+      "mapNumber": 6,
+      "name": "가시덤불 숲길",
+      "description": "가시나무와 오래된 전초기지가 이어지는 첫 번째 변방 너머의 길이다.",
+      "width": 5,
+      "height": 4,
+      "startCell": 17,
+      "bossCell": 2,
+      "tileCounts": {
+        "start": 1,
+        "wild": 3,
+        "item": 4,
+        "mob": 9,
+        "camp": 2,
+        "boss": 1
+      },
+      "itemDrops": {
+        "berry": 2,
+        "bandage": 1,
+        "shinyStone": 1
+      },
+      "monsters": {
+        "wild": [
+          { "name": "송곳침벌", "level": 3 },
+          { "name": "그늘도둑벌레", "level": 4 },
+          { "name": "솔숲늑대", "level": 4 }
+        ],
+        "group": {
+          "totalCount": 4,
+          "regularPool": [
+            { "name": "송곳침벌", "level": 5 },
+            { "name": "그늘도둑벌레", "level": 5 },
+            { "name": "잿불부족 전사", "level": 6 },
+            { "name": "뿌리잠식충", "level": 6 }
+          ],
+          "leaderPool": [
+            { "name": "바위등 수호상", "level": 7 },
+            { "name": "가시군주 베스", "level": 8 }
+          ]
+        },
+        "bossBattle": {
+          "phase1": {
+            "minions": [
+              { "name": "송곳침벌", "level": 6 },
+              { "name": "잿불부족 전사", "level": 6 },
+              { "name": "그늘도둑벌레", "level": 7 }
+            ],
+            "boss": { "name": "가시군주 베스", "level": 8 }
+          },
+          "phase2": {
+            "minions": [
+              { "name": "솔숲늑대", "level": 8 },
+              { "name": "뿌리잠식충", "level": 8 }
+            ],
+            "boss": { "name": "브램블록", "level": 9 }
+          }
+        }
+      }
+    },
+    {
+      "mapNumber": 7,
+      "name": "달빛이 고인 늪",
+      "description": "푸른 물안개가 감도는 습지다. 물가의 정령과 늪지의 무리가 길을 지킨다.",
+      "width": 5,
+      "height": 4,
+      "startCell": 17,
+      "bossCell": 2,
+      "tileCounts": {
+        "start": 1,
+        "wild": 4,
+        "item": 4,
+        "mob": 8,
+        "camp": 2,
+        "boss": 1
+      },
+      "itemDrops": {
+        "berry": 1,
+        "bandage": 1,
+        "shinyStone": 1,
+        "mirellune_moonreed": 1
+      },
+      "monsters": {
+        "wild": [
+          { "name": "물방울 정령", "level": 4 },
+          { "name": "청류방울 정령", "level": 5 },
+          { "name": "밤껍질 알깨비", "level": 5 },
+          { "name": "뿌리잠식충", "level": 5 }
+        ],
+        "group": {
+          "totalCount": 4,
+          "regularPool": [
+            { "name": "물방울 정령", "level": 6 },
+            { "name": "청류방울 정령", "level": 7 },
+            { "name": "밤껍질 알깨비", "level": 7 },
+            { "name": "잎고치 잠복충", "level": 8 }
+          ],
+          "leaderPool": [
+            { "name": "월소택 미렐", "level": 8 },
+            { "name": "양치숲 노글", "level": 9 }
+          ]
+        },
+        "bossBattle": {
+          "phase1": {
+            "minions": [
+              { "name": "물방울 정령", "level": 7 },
+              { "name": "밤껍질 알깨비", "level": 7 },
+              { "name": "청류방울 정령", "level": 8 }
+            ],
+            "boss": { "name": "월소택 미렐", "level": 9 }
+          },
+          "phase2": {
+            "minions": [
+              { "name": "뿌리잠식충", "level": 9 },
+              { "name": "잎고치 잠복충", "level": 9 }
+            ],
+            "boss": { "name": "녹스루미", "level": 10 }
+          }
+        }
+      }
+    },
+    {
+      "mapNumber": 8,
+      "name": "프리즘깃 고원",
+      "description": "수정 바람이 부는 고원이다. 높은 절벽과 빛나는 바위 사이에서 강한 무리가 기다린다.",
+      "width": 5,
+      "height": 4,
+      "startCell": 17,
+      "bossCell": 2,
+      "tileCounts": {
+        "start": 1,
+        "wild": 4,
+        "item": 3,
+        "mob": 9,
+        "camp": 2,
+        "boss": 1
+      },
+      "itemDrops": {
+        "bandage": 1,
+        "shinyStone": 1,
+        "quillum_prism_quill": 1
+      },
+      "monsters": {
+        "wild": [
+          { "name": "바람비단나방", "level": 5 },
+          { "name": "빛등껍질 거북", "level": 5 },
+          { "name": "서리송곳니 사냥개", "level": 6 },
+          { "name": "심연비늘룡", "level": 6 }
+        ],
+        "group": {
+          "totalCount": 5,
+          "regularPool": [
+            { "name": "심연비늘룡", "level": 8 },
+            { "name": "서리송곳니 사냥개", "level": 9 },
+            { "name": "바람비단나방", "level": 9 },
+            { "name": "빛등껍질 거북", "level": 9 },
+            { "name": "흑패 광대", "level": 10 }
+          ],
+          "leaderPool": [
+            { "name": "수정깃 퀼럼", "level": 10 },
+            { "name": "황혼등 글로움", "level": 10 }
+          ]
+        },
+        "bossBattle": {
+          "phase1": {
+            "minions": [
+              { "name": "바람비단나방", "level": 9 },
+              { "name": "심연비늘룡", "level": 9 },
+              { "name": "빛등껍질 거북", "level": 10 }
+            ],
+            "boss": { "name": "수정깃 퀼럼", "level": 10 }
+          },
+          "phase2": {
+            "minions": [
+              { "name": "서리송곳니 사냥개", "level": 10 },
+              { "name": "흑패 광대", "level": 10 }
+            ],
+            "boss": { "name": "황혼등 글로움", "level": 10 }
+          }
+        }
+      }
+    }
+  ]
+}

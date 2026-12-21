@@ -1,7 +1,7 @@
 {
   "cards": [
     {
-      "name": "HONET",
+      "name": "송곳침벌",
       "emoji": "🐝",
       "atk": 6,
       "hp": 2,
@@ -14,7 +14,7 @@
       "tier": 2
     },
     {
-      "name": "GOLEM",
+      "name": "바위등 수호상",
       "emoji": "🪨",
       "atk": 3,
       "hp": 5,
@@ -27,7 +27,7 @@
       "tier": 2
     },
     {
-      "name": "THIEF BUG",
+      "name": "그늘도둑벌레",
       "emoji": "🪲",
       "atk": 2,
       "hp": 2,
@@ -40,7 +40,7 @@
       "tier": 2
     },
     {
-      "name": "DETALE",
+      "name": "심연비늘룡",
       "emoji": "🐉",
       "atk": 8,
       "hp": 2,
@@ -53,7 +53,7 @@
       "tier": 2
     },
     {
-      "name": "MUKA",
+      "name": "모래가시충",
       "emoji": "🌵",
       "atk": 3,
       "hp": 4,
@@ -66,7 +66,7 @@
       "tier": 2
     },
     {
-      "name": "WOLF",
+      "name": "솔숲늑대",
       "emoji": "🐺",
       "atk": 6,
       "hp": 2,
@@ -79,7 +79,7 @@
       "tier": 2
     },
     {
-      "name": "FABRE",
+      "name": "새싹애벌레",
       "emoji": "🐛",
       "atk": 3,
       "hp": 6,
@@ -92,7 +92,7 @@
       "tier": 2
     },
     {
-      "name": "PORING",
+      "name": "물방울 정령",
       "emoji": "💧",
       "atk": 3,
       "hp": 3,
@@ -105,7 +105,7 @@
       "tier": 2
     },
     {
-      "name": "EGGYRA",
+      "name": "밤껍질 알깨비",
       "emoji": "🔮",
       "atk": 5,
       "hp": 4,
@@ -118,7 +118,7 @@
       "tier": 2
     },
     {
-      "name": "ORK WARRIOR",
+      "name": "잿불부족 전사",
       "emoji": "👹",
       "atk": 3,
       "hp": 3,
@@ -131,7 +131,7 @@
       "tier": 2
     },
     {
-      "name": "JOKER",
+      "name": "흑패 광대",
       "emoji": "🃏",
       "atk": 4,
       "hp": 2,
@@ -144,7 +144,7 @@
       "tier": 2
     },
     {
-      "name": "CREAMY",
+      "name": "바람비단나방",
       "emoji": "🦋",
       "atk": 4,
       "hp": 2,
@@ -157,7 +157,7 @@
       "tier": 2
     },
     {
-      "name": "PARASITE",
+      "name": "뿌리잠식충",
       "emoji": "🪱",
       "atk": 3,
       "hp": 6,
@@ -170,7 +170,7 @@
       "tier": 2
     },
     {
-      "name": "PERMETER",
+      "name": "빛등껍질 거북",
       "emoji": "🐢",
       "atk": 4,
       "hp": 4,
@@ -183,7 +183,7 @@
       "tier": 2
     },
     {
-      "name": "POPORING",
+      "name": "청류방울 정령",
       "emoji": "💗",
       "atk": 3,
       "hp": 3,
@@ -196,7 +196,7 @@
       "tier": 2
     },
     {
-      "name": "PUPA",
+      "name": "잎고치 잠복충",
       "emoji": "🥚",
       "atk": 4,
       "hp": 5,
@@ -209,7 +209,7 @@
       "tier": 2
     },
     {
-      "name": "GARM",
+      "name": "서리송곳니 사냥개",
       "emoji": "🐻‍❄️",
       "atk": 3,
       "hp": 7,
@@ -223,38 +223,38 @@
     }
   ],
   "abilities": {
-    "JOKER": {
-      "title": "조커 (JOKER)",
+    "흑패 광대": {
+      "title": "흑패 광대",
       "skillName": "운명 교환",
       "text": "전투 시작 시 상대의 공격력과 남은 체력을 바꿉니다."
     },
-    "MUKA": {
-      "title": "무카 (MUKA)",
+    "모래가시충": {
+      "title": "모래가시충",
       "skillName": "가시 반격",
       "text": "전투에서 일반 공격 피해를 받으면 받은 피해만큼 상대에게 되돌려줍니다."
     },
-    "PORING": {
-      "title": "포링 (PORING)",
+    "물방울 정령": {
+      "title": "물방울 정령",
       "skillName": "물방울 회복",
       "text": "전투 후 살아 있다면 입힌 피해만큼 체력을 회복합니다."
     },
-    "PERMETER": {
-      "title": "퍼머터 (PERMETER)",
+    "빛등껍질 거북": {
+      "title": "빛등껍질 거북",
       "skillName": "수호의 손길",
       "text": "전투 시작 시 자기 손패의 카드들을 각각 3 회복합니다."
     },
-    "THIEF BUG": {
-      "title": "도둑벌레 (THIEF BUG)",
+    "그늘도둑벌레": {
+      "title": "그늘도둑벌레",
       "skillName": "선제 기습",
       "text": "상대보다 빠르면 속도 차이만큼 일반 공격 피해가 증가합니다."
     },
-    "ORK WARRIOR": {
-      "title": "오크 전사 (ORK WARRIOR)",
+    "잿불부족 전사": {
+      "title": "잿불부족 전사",
       "skillName": "대장 지휘",
       "text": "출전해 싸울 때마다 자신과 아군 손패의 공격력 +1. 누적되며 이번 전투가 끝날 때 사라집니다."
     },
-    "GOLEM": {
-      "title": "골렘 (GOLEM)",
+    "바위등 수호상": {
+      "title": "바위등 수호상",
       "skillName": "전투 준비",
       "text": "전투 시작 시 자신의 체력을 최대 체력까지 1 회복합니다."
     },
@@ -264,26 +264,26 @@
       "text": "전투 시작 시 적의 속도를 1 낮춥니다.",
       "effect": "enemySpeedSlow"
     },
-    "VEXTHORN": {
-      "title": "덤불뿔 (VEXTHORN)",
+    "덤불뿔": {
+      "title": "덤불뿔",
       "skillName": "덤불 틈 질주",
       "text": "상대보다 빠르면 속도 차이만큼 일반 공격 피해가 증가합니다.",
       "effect": "speedAmbush"
     },
-    "BRUMBLEK": {
-      "title": "돌가시 수호자 (BRUMBLEK)",
+    "돌가시 수호자": {
+      "title": "돌가시 수호자",
       "skillName": "돌가시 반사",
       "text": "일반 공격으로 받은 피해를 상대에게 그대로 되돌립니다.",
       "effect": "reflect"
     },
-    "NYXWISP": {
-      "title": "밤안개 정령 (NYXWISP)",
+    "밤안개 정령": {
+      "title": "밤안개 정령",
       "skillName": "반딧불 회복",
       "text": "전투에서 살아남으면 입힌 피해만큼 체력을 회복합니다.",
       "effect": "damageRecovery"
     },
-    "MIRELLUNE": {
-      "title": "늪개구리 (MIRELLUNE)",
+    "달늪개구리": {
+      "title": "달늪개구리",
       "skillName": "연못 숨고르기",
       "text": "전투 시작 시 자신의 체력을 1 회복합니다.",
       "effect": "preparation"
@@ -317,7 +317,7 @@
         "emoji": "🥚",
         "atk": 0,
         "hp": 3,
-        "spd": 1,
+        "spd": 0,
         "element": "지속성",
         "maxLevel": 10,
         "canEvolve": false,
@@ -327,104 +327,104 @@
     ],
     "wild": [
       {
-        "name": "VEXTHORN",
+        "name": "덤불뿔",
         "emoji": "🌿",
         "atk": 1,
         "hp": 1,
         "spd": 4,
         "element": "지속성",
-        "maxLevel": 3,
+        "maxLevel": 4,
         "canEvolve": true,
         "evolutionItem": "vexthorn_briar_core",
         "evolvesInto": "가시군주 베스",
         "tier": 1
       },
       {
-        "name": "BRUMBLEK",
+        "name": "돌가시 수호자",
         "emoji": "🪨",
         "atk": 1,
         "hp": 3,
         "spd": 1,
         "element": "지속성",
-        "maxLevel": 3,
+        "maxLevel": 4,
         "canEvolve": true,
         "evolutionItem": "brumblek_iron_burr",
         "evolvesInto": "브램블록",
         "tier": 1
       },
       {
-        "name": "NYXWISP",
+        "name": "밤안개 정령",
         "emoji": "✨",
         "atk": 1,
         "hp": 1,
         "spd": 4,
         "element": "성속성",
-        "maxLevel": 3,
+        "maxLevel": 4,
         "canEvolve": true,
         "evolutionItem": "nyxwisp_moon_ash",
         "evolvesInto": "녹스루미",
         "tier": 1
       },
       {
-        "name": "MIRELLUNE",
+        "name": "달늪개구리",
         "emoji": "🐸",
         "atk": 1,
         "hp": 3,
         "spd": 2,
         "element": "수속성",
-        "maxLevel": 3,
+        "maxLevel": 4,
         "canEvolve": true,
         "evolutionItem": "mirellune_moonreed",
         "evolvesInto": "월소택 미렐",
         "tier": 1
       },
       {
-        "name": "THISTLEBOP",
+        "name": "엉겅퀴 폴짝이",
         "emoji": "🐇",
         "atk": 1,
         "hp": 3,
         "spd": 4,
         "element": "지속성",
-        "maxLevel": 3,
+        "maxLevel": 4,
         "canEvolve": true,
         "evolutionItem": "thistlebop_sunseed",
         "evolvesInto": "엉겅퀸 점퍼",
         "tier": 1
       },
       {
-        "name": "GLOAMLET",
+        "name": "황혼등불",
         "emoji": "🦇",
         "atk": 2,
         "hp": 3,
         "spd": 3,
         "element": "암속성",
-        "maxLevel": 3,
+        "maxLevel": 4,
         "canEvolve": true,
         "evolutionItem": "gloamlet_dusk_lantern",
         "evolvesInto": "황혼등 글로움",
         "tier": 1
       },
       {
-        "name": "FERNOGGLE",
+        "name": "고사리 숲꼬마",
         "emoji": "🦔",
         "atk": 1,
         "hp": 5,
         "spd": 2,
         "element": "지속성",
-        "maxLevel": 3,
+        "maxLevel": 4,
         "canEvolve": true,
         "evolutionItem": "fernoggle_fern_crown",
         "evolvesInto": "양치숲 노글",
         "tier": 1
       },
       {
-        "name": "QUILLUM",
+        "name": "수정깃 새",
         "emoji": "🦉",
         "atk": 2,
         "hp": 4,
         "spd": 2,
         "element": "풍속성",
-        "maxLevel": 3,
+        "maxLevel": 4,
         "canEvolve": true,
         "evolutionItem": "quillum_prism_quill",
         "evolvesInto": "수정깃 퀼럼",
