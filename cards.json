@@ -317,7 +317,7 @@
         "emoji": "🥚",
         "atk": 0,
         "hp": 3,
-        "spd": 0,
+        "spd": 1,
         "element": "지속성",
         "maxLevel": 10,
         "canEvolve": false,

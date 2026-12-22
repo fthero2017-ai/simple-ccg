@@ -2,6 +2,65 @@
   "schemaVersion": 1,
   "stages": [
     {
+      "mapNumber": 5,
+      "name": "아르누리 변방",
+      "description": "왕성 바깥의 숲과 오래된 길을 탐사하는 첫 변방 지역이다. 출발 거점으로 돌아오면 마을 귀환 선택을 할 수 있다.",
+      "width": 5,
+      "height": 4,
+      "startCell": 7,
+      "bossCell": 2,
+      "tileCounts": {
+        "start": 1,
+        "wild": 4,
+        "item": 7,
+        "mob": 6,
+        "camp": 1,
+        "boss": 1
+      },
+      "itemDrops": {
+        "berry": 3,
+        "shinyStone": 2,
+        "bandage": 2
+      },
+      "monsters": {
+        "wild": [
+          { "name": "송곳침벌", "level": 2 },
+          { "name": "바위등 수호상", "level": 2 },
+          { "name": "심연비늘룡", "level": 3 },
+          { "name": "물방울 정령", "level": 3 }
+        ],
+        "group": {
+          "totalCount": 4,
+          "regularPool": [
+            { "name": "송곳침벌", "level": 3 },
+            { "name": "그늘도둑벌레", "level": 3 },
+            { "name": "새싹애벌레", "level": 3 },
+            { "name": "잿불부족 전사", "level": 4 }
+          ],
+          "leaderPool": [
+            { "name": "솔숲늑대", "level": 4 },
+            { "name": "바위등 수호상", "level": 4 }
+          ]
+        },
+        "bossBattle": {
+          "phase1": {
+            "minions": [
+              { "name": "송곳침벌", "level": 4 },
+              { "name": "잿불부족 전사", "level": 4 }
+            ],
+            "boss": { "name": "가시군주 베스", "level": 5 }
+          },
+          "phase2": {
+            "minions": [
+              { "name": "솔숲늑대", "level": 5 },
+              { "name": "바위등 수호상", "level": 5 }
+            ],
+            "boss": { "name": "브램블록", "level": 6 }
+          }
+        }
+      }
+    },
+    {
       "mapNumber": 6,
       "name": "가시덤불 숲길",
       "description": "가시나무와 오래된 전초기지가 이어지는 첫 번째 변방 너머의 길이다.",

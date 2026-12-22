@@ -1312,8 +1312,8 @@
       state.tutorialCompleted=Boolean(data.tutorialCompleted); state.tutorialPlainStartingCount=Math.max(0,Math.floor(data.tutorialPlainStartingCount||0));
       state.tutorialPlainVisitedOutside=Boolean(data.tutorialPlainVisitedOutside); state.tutorialPlainWildNames=Array.isArray(data.tutorialPlainWildNames)?data.tutorialPlainWildNames:[];
       state.homeTownMode=Boolean(data.homeTownMode); state.hasHeartstone=Boolean(data.hasHeartstone); state.hasVisitedHome=Boolean(data.hasVisitedHome);
-      if (state.tutorialCompleted && !state.homeTownMode && state.mapNumber===5 && state.cells[START_CELL]) {
-        state.cells[START_CELL].event="frontier-town-return";
+      if (state.tutorialCompleted && !state.homeTownMode && state.mapNumber===5 && state.cells[getMapStartCell()]) {
+        state.cells[getMapStartCell()].event="frontier-town-return";
       }
       state.playerName=typeof data.playerName==="string" && data.playerName.trim()?data.playerName.trim().slice(0,24):"여행자";
       state.lifePoints=data.version>=2 && Number.isInteger(data.lifePoints)?Math.max(0,Math.min(3,data.lifePoints)):3;
@@ -1681,7 +1681,7 @@
       }
     };
     for (const stage of ADVENTURE_MAPS.stages) {
-      if (!Number.isInteger(stage.mapNumber) || stage.mapNumber<6 || usedNumbers.has(stage.mapNumber) || !stage.name ||
+      if (!Number.isInteger(stage.mapNumber) || stage.mapNumber<5 || usedNumbers.has(stage.mapNumber) || !stage.name ||
           !Number.isInteger(stage.width) || stage.width<2 || !Number.isInteger(stage.height) || stage.height<2) {
         throw new Error("adventure-stages.json에 잘못된 맵 번호, 이름, 너비 또는 높이가 있습니다.");
       }
