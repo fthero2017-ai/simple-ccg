@@ -18,44 +18,92 @@
         "boss": 1
       },
       "itemDrops": {
-        "berry": 3,
-        "shinyStone": 2,
-        "bandage": 2
+        "달콤한 열매": 3,
+        "반짝이는 돌": 2,
+        "붕대": 2
       },
       "monsters": {
         "wild": [
-          { "name": "송곳침벌", "level": 2 },
-          { "name": "바위등 수호상", "level": 2 },
-          { "name": "심연비늘룡", "level": 3 },
-          { "name": "물방울 정령", "level": 3 }
+          {
+            "name": "말벌",
+            "level": 1
+          },
+          {
+            "name": "돌 골렘",
+            "level": 1
+          },
+          {
+            "name": "새끼 용",
+            "level": 1
+          },
+          {
+            "name": "물 정령",
+            "level": 1
+          }
         ],
         "group": {
           "totalCount": 4,
           "regularPool": [
-            { "name": "송곳침벌", "level": 3 },
-            { "name": "그늘도둑벌레", "level": 3 },
-            { "name": "새싹애벌레", "level": 3 },
-            { "name": "잿불부족 전사", "level": 4 }
+            {
+              "name": "말벌",
+              "level": 3
+            },
+            {
+              "name": "고블린",
+              "level": 3
+            },
+            {
+              "name": "애벌레",
+              "level": 3
+            },
+            {
+              "name": "오크",
+              "level": 4
+            }
           ],
           "leaderPool": [
-            { "name": "솔숲늑대", "level": 4 },
-            { "name": "바위등 수호상", "level": 4 }
+            {
+              "name": "늑대",
+              "level": 4
+            },
+            {
+              "name": "돌 골렘",
+              "level": 4
+            }
           ]
         },
         "bossBattle": {
           "phase1": {
             "minions": [
-              { "name": "송곳침벌", "level": 4 },
-              { "name": "잿불부족 전사", "level": 4 }
+              {
+                "name": "말벌",
+                "level": 4
+              },
+              {
+                "name": "오크",
+                "level": 4
+              }
             ],
-            "boss": { "name": "가시군주 베스", "level": 5 }
+            "boss": {
+              "name": "가시 멧돼지",
+              "level": 5
+            }
           },
           "phase2": {
             "minions": [
-              { "name": "솔숲늑대", "level": 5 },
-              { "name": "바위등 수호상", "level": 5 }
+              {
+                "name": "늑대",
+                "level": 5
+              },
+              {
+                "name": "돌 골렘",
+                "level": 5
+              }
             ],
-            "boss": { "name": "브램블록", "level": 6 }
+            "boss": {
+              "name": "바위 골렘",
+              "level": 6
+            }
           }
         }
       }
@@ -77,44 +125,92 @@
         "boss": 1
       },
       "itemDrops": {
-        "berry": 2,
-        "bandage": 1,
-        "shinyStone": 1
+        "달콤한 열매": 2,
+        "붕대": 1,
+        "반짝이는 돌": 1
       },
       "monsters": {
         "wild": [
-          { "name": "송곳침벌", "level": 3 },
-          { "name": "그늘도둑벌레", "level": 4 },
-          { "name": "솔숲늑대", "level": 4 }
+          {
+            "name": "말벌",
+            "level": 1
+          },
+          {
+            "name": "고블린",
+            "level": 1
+          },
+          {
+            "name": "늑대",
+            "level": 1
+          }
         ],
         "group": {
           "totalCount": 4,
           "regularPool": [
-            { "name": "송곳침벌", "level": 5 },
-            { "name": "그늘도둑벌레", "level": 5 },
-            { "name": "잿불부족 전사", "level": 6 },
-            { "name": "뿌리잠식충", "level": 6 }
+            {
+              "name": "말벌",
+              "level": 5
+            },
+            {
+              "name": "고블린",
+              "level": 5
+            },
+            {
+              "name": "오크",
+              "level": 6
+            },
+            {
+              "name": "땅벌레",
+              "level": 6
+            }
           ],
           "leaderPool": [
-            { "name": "바위등 수호상", "level": 7 },
-            { "name": "가시군주 베스", "level": 8 }
+            {
+              "name": "돌 골렘",
+              "level": 7
+            },
+            {
+              "name": "가시 멧돼지",
+              "level": 8
+            }
           ]
         },
         "bossBattle": {
           "phase1": {
             "minions": [
-              { "name": "송곳침벌", "level": 6 },
-              { "name": "잿불부족 전사", "level": 6 },
-              { "name": "그늘도둑벌레", "level": 7 }
+              {
+                "name": "말벌",
+                "level": 6
+              },
+              {
+                "name": "오크",
+                "level": 6
+              },
+              {
+                "name": "고블린",
+                "level": 7
+              }
             ],
-            "boss": { "name": "가시군주 베스", "level": 8 }
+            "boss": {
+              "name": "가시 멧돼지",
+              "level": 8
+            }
           },
           "phase2": {
             "minions": [
-              { "name": "솔숲늑대", "level": 8 },
-              { "name": "뿌리잠식충", "level": 8 }
+              {
+                "name": "늑대",
+                "level": 8
+              },
+              {
+                "name": "땅벌레",
+                "level": 8
+              }
             ],
-            "boss": { "name": "브램블록", "level": 9 }
+            "boss": {
+              "name": "바위 골렘",
+              "level": 9
+            }
           }
         }
       }
@@ -136,46 +232,97 @@
         "boss": 1
       },
       "itemDrops": {
-        "berry": 1,
-        "bandage": 1,
-        "shinyStone": 1,
-        "mirellune_moonreed": 1
+        "달콤한 열매": 1,
+        "붕대": 1,
+        "반짝이는 돌": 1,
+        "달빛 갈대": 1
       },
       "monsters": {
         "wild": [
-          { "name": "물방울 정령", "level": 4 },
-          { "name": "청류방울 정령", "level": 5 },
-          { "name": "밤껍질 알깨비", "level": 5 },
-          { "name": "뿌리잠식충", "level": 5 }
+          {
+            "name": "물 정령",
+            "level": 1
+          },
+          {
+            "name": "물 요정",
+            "level": 1
+          },
+          {
+            "name": "도깨비",
+            "level": 1
+          },
+          {
+            "name": "땅벌레",
+            "level": 1
+          }
         ],
         "group": {
           "totalCount": 4,
           "regularPool": [
-            { "name": "물방울 정령", "level": 6 },
-            { "name": "청류방울 정령", "level": 7 },
-            { "name": "밤껍질 알깨비", "level": 7 },
-            { "name": "잎고치 잠복충", "level": 8 }
+            {
+              "name": "물 정령",
+              "level": 6
+            },
+            {
+              "name": "물 요정",
+              "level": 7
+            },
+            {
+              "name": "도깨비",
+              "level": 7
+            },
+            {
+              "name": "고치 벌레",
+              "level": 8
+            }
           ],
           "leaderPool": [
-            { "name": "월소택 미렐", "level": 8 },
-            { "name": "양치숲 노글", "level": 9 }
+            {
+              "name": "늪 개구리",
+              "level": 8
+            },
+            {
+              "name": "숲 고슴도치",
+              "level": 9
+            }
           ]
         },
         "bossBattle": {
           "phase1": {
             "minions": [
-              { "name": "물방울 정령", "level": 7 },
-              { "name": "밤껍질 알깨비", "level": 7 },
-              { "name": "청류방울 정령", "level": 8 }
+              {
+                "name": "물 정령",
+                "level": 7
+              },
+              {
+                "name": "도깨비",
+                "level": 7
+              },
+              {
+                "name": "물 요정",
+                "level": 8
+              }
             ],
-            "boss": { "name": "월소택 미렐", "level": 9 }
+            "boss": {
+              "name": "늪 개구리",
+              "level": 9
+            }
           },
           "phase2": {
             "minions": [
-              { "name": "뿌리잠식충", "level": 9 },
-              { "name": "잎고치 잠복충", "level": 9 }
+              {
+                "name": "땅벌레",
+                "level": 9
+              },
+              {
+                "name": "고치 벌레",
+                "level": 9
+              }
             ],
-            "boss": { "name": "녹스루미", "level": 10 }
+            "boss": {
+              "name": "달 정령",
+              "level": 10
+            }
           }
         }
       }
@@ -197,46 +344,100 @@
         "boss": 1
       },
       "itemDrops": {
-        "bandage": 1,
-        "shinyStone": 1,
-        "quillum_prism_quill": 1
+        "붕대": 1,
+        "반짝이는 돌": 1,
+        "프리즘 깃": 1
       },
       "monsters": {
         "wild": [
-          { "name": "바람비단나방", "level": 5 },
-          { "name": "빛등껍질 거북", "level": 5 },
-          { "name": "서리송곳니 사냥개", "level": 6 },
-          { "name": "심연비늘룡", "level": 6 }
+          {
+            "name": "나방",
+            "level": 1
+          },
+          {
+            "name": "거북",
+            "level": 1
+          },
+          {
+            "name": "곰",
+            "level": 1
+          },
+          {
+            "name": "새끼 용",
+            "level": 1
+          }
         ],
         "group": {
           "totalCount": 5,
           "regularPool": [
-            { "name": "심연비늘룡", "level": 8 },
-            { "name": "서리송곳니 사냥개", "level": 9 },
-            { "name": "바람비단나방", "level": 9 },
-            { "name": "빛등껍질 거북", "level": 9 },
-            { "name": "흑패 광대", "level": 10 }
+            {
+              "name": "새끼 용",
+              "level": 8
+            },
+            {
+              "name": "곰",
+              "level": 9
+            },
+            {
+              "name": "나방",
+              "level": 9
+            },
+            {
+              "name": "거북",
+              "level": 9
+            },
+            {
+              "name": "광대",
+              "level": 10
+            }
           ],
           "leaderPool": [
-            { "name": "수정깃 퀼럼", "level": 10 },
-            { "name": "황혼등 글로움", "level": 10 }
+            {
+              "name": "큰 부엉이",
+              "level": 10
+            },
+            {
+              "name": "유령 박쥐",
+              "level": 10
+            }
           ]
         },
         "bossBattle": {
           "phase1": {
             "minions": [
-              { "name": "바람비단나방", "level": 9 },
-              { "name": "심연비늘룡", "level": 9 },
-              { "name": "빛등껍질 거북", "level": 10 }
+              {
+                "name": "나방",
+                "level": 9
+              },
+              {
+                "name": "새끼 용",
+                "level": 9
+              },
+              {
+                "name": "거북",
+                "level": 10
+              }
             ],
-            "boss": { "name": "수정깃 퀼럼", "level": 10 }
+            "boss": {
+              "name": "큰 부엉이",
+              "level": 10
+            }
           },
           "phase2": {
             "minions": [
-              { "name": "서리송곳니 사냥개", "level": 10 },
-              { "name": "흑패 광대", "level": 10 }
+              {
+                "name": "곰",
+                "level": 10
+              },
+              {
+                "name": "광대",
+                "level": 10
+              }
             ],
-            "boss": { "name": "황혼등 글로움", "level": 10 }
+            "boss": {
+              "name": "유령 박쥐",
+              "level": 10
+            }
           }
         }
       }

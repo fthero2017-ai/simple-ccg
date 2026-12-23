@@ -303,6 +303,17 @@
     .card.selectable:hover { transform: translateY(-4px); border-color: #38bdf8; }
     .card.selected { border-color: #facc15; box-shadow: 0 0 14px #facc15; transform: translateY(-4px); }
     .card-art { position: relative; width: 100%; height: 165px; overflow: hidden; background: #1e293b; }
+    .card-rarity-badge {
+      position:absolute; top:6px; left:6px; z-index:4; padding:3px 7px;
+      border:1px solid rgba(255,255,255,.72); border-radius:999px;
+      color:#fff; font-size:10px; font-weight:950; line-height:1.1;
+      letter-spacing:.01em; white-space:nowrap; text-shadow:0 1px 2px #020617;
+      box-shadow:0 2px 5px rgba(0,0,0,.38); pointer-events:none;
+    }
+    .rarity-normal { background:#64748b; }
+    .rarity-rare { background:#1769aa; border-color:#93c5fd; }
+    .rarity-epic { background:#7543a8; border-color:#d8b4fe; }
+    .rarity-ancient { color:#3b2400; background:linear-gradient(120deg,#fef3c7,#f59e0b); border-color:#fff1a8; text-shadow:none; }
     .card-emoji-art {
       isolation: isolate; display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at 50% 38%, var(--element-a,#64748b) 0%, var(--element-b,#1e293b) 67%, #0f172a 100%);
@@ -1200,31 +1211,64 @@
   ];
   const START_CELL = 7, CAMP_SAVE_KEY = "midgard-camp-defense-v1";
   const LEGACY_CARD_NAME_MAP = {
-    "HONET":"송곳침벌",
-    "GOLEM":"바위등 수호상",
-    "THIEF BUG":"그늘도둑벌레",
-    "DETALE":"심연비늘룡",
-    "MUKA":"모래가시충",
-    "WOLF":"솔숲늑대",
-    "FABRE":"새싹애벌레",
-    "PORING":"물방울 정령",
-    "EGGYRA":"밤껍질 알깨비",
-    "ORK WARRIOR":"잿불부족 전사",
-    "JOKER":"흑패 광대",
-    "CREAMY":"바람비단나방",
-    "PARASITE":"뿌리잠식충",
-    "PERMETER":"빛등껍질 거북",
-    "POPORING":"청류방울 정령",
-    "PUPA":"잎고치 잠복충",
-    "GARM":"서리송곳니 사냥개",
-    "VEXTHORN":"덤불뿔",
-    "BRUMBLEK":"돌가시 수호자",
-    "NYXWISP":"밤안개 정령",
-    "MIRELLUNE":"달늪개구리",
-    "THISTLEBOP":"엉겅퀴 폴짝이",
-    "GLOAMLET":"황혼등불",
-    "FERNOGGLE":"고사리 숲꼬마",
-    "QUILLUM":"수정깃 새",
+    "HONET":"말벌",
+    "GOLEM":"돌 골렘",
+    "THIEF BUG":"고블린",
+    "DETALE":"새끼 용",
+    "MUKA":"전갈",
+    "WOLF":"늑대",
+    "FABRE":"애벌레",
+    "PORING":"물 정령",
+    "EGGYRA":"도깨비",
+    "ORK WARRIOR":"오크",
+    "JOKER":"광대",
+    "CREAMY":"나방",
+    "PARASITE":"땅벌레",
+    "PERMETER":"거북",
+    "POPORING":"물 요정",
+    "PUPA":"고치 벌레",
+    "GARM":"곰",
+    "VEXTHORN":"멧돼지",
+    "BRUMBLEK":"돌 수호자",
+    "NYXWISP":"안개 정령",
+    "MIRELLUNE":"연못 개구리",
+    "THISTLEBOP":"토끼",
+    "GLOAMLET":"박쥐",
+    "FERNOGGLE":"고슴도치",
+    "QUILLUM":"산새",
+    "송곳침벌":"말벌",
+    "바위등 수호상":"돌 골렘",
+    "그늘도둑벌레":"고블린",
+    "심연비늘룡":"새끼 용",
+    "모래가시충":"전갈",
+    "솔숲늑대":"늑대",
+    "새싹애벌레":"애벌레",
+    "물방울 정령":"물 정령",
+    "밤껍질 알깨비":"도깨비",
+    "잿불부족 전사":"오크",
+    "흑패 광대":"광대",
+    "바람비단나방":"나방",
+    "뿌리잠식충":"땅벌레",
+    "빛등껍질 거북":"거북",
+    "청류방울 정령":"물 요정",
+    "잎고치 잠복충":"고치 벌레",
+    "서리송곳니 사냥개":"곰",
+    "가시군주 베스":"가시 멧돼지",
+    "브램블록":"바위 골렘",
+    "녹스루미":"달 정령",
+    "월소택 미렐":"늪 개구리",
+    "엉겅퀸 점퍼":"큰 토끼",
+    "황혼등 글로움":"유령 박쥐",
+    "양치숲 노글":"숲 고슴도치",
+    "수정깃 퀼럼":"큰 부엉이",
+    "덤불뿔":"멧돼지",
+    "돌가시 수호자":"돌 수호자",
+    "밤안개 정령":"안개 정령",
+    "달늪개구리":"연못 개구리",
+    "엉겅퀴 폴짝이":"토끼",
+    "황혼등불":"박쥐",
+    "고사리 숲꼬마":"고슴도치",
+    "수정깃 새":"산새",
   };
   const HAND_LIMIT = 6;
 
@@ -1232,6 +1276,7 @@
   const SAVE_VERSION = 2;
   let isRestoringSave = false;
   let saveFailureShown = false;
+  let encounterCombatModifiers = new WeakMap();
   const state = {
     collection: [], deckIds: new Set(), itemInventory:{}, mapNumber: 1, cells: [],
     wildGiftHintsSeen: new Set(),
@@ -1257,7 +1302,7 @@
   }
 
   function saveCardRecord(card) {
-    const keys=["id","name","emoji","atk","hp","maxHp","spd","element","maxLevel","canEvolve","evolutionItem","evolvesInto","tier","level","currentHp"];
+    const keys=["id","name","emoji","atk","hp","maxHp","spd","element","maxLevel","canEvolve","evolutionItem","evolvesInto","tier","rarity","level","currentHp"];
     return Object.fromEntries(keys.filter(key=>card[key]!==undefined).map(key=>[key,card[key]]));
   }
 
@@ -1291,6 +1336,14 @@
     return true;
   }
 
+  const LEGACY_ITEM_ID_MAP={
+    "bandage":"붕대", "berry":"달콤한 열매", "shinyStone":"반짝이는 돌",
+    "vexthorn_briar_core":"가시덤불 심장", "brumblek_iron_burr":"철가시 씨앗",
+    "nyxwisp_moon_ash":"달빛 재", "mirellune_moonreed":"달빛 갈대",
+    "thistlebop_sunseed":"햇살 씨앗", "gloamlet_dusk_lantern":"황혼 등불",
+    "fernoggle_fern_crown":"고사리 왕관", "quillum_prism_quill":"프리즘 깃"
+  };
+
   function loadSavedGame() {
     let raw;
     try { raw=localStorage.getItem(SAVE_KEY); }
@@ -1302,10 +1355,17 @@
       const validNames=new Set([...CARD_DATA,...TUTORIAL_MONSTERS.starter,...TUTORIAL_MONSTERS.obstacles,...TUTORIAL_MONSTERS.wild,...EVENT_MONSTERS].map(card=>card.name));
       if (!data.collection.every(card=>validNames.has(card.name))) throw new Error("저장된 카드 데이터를 현재 카드 목록에서 찾지 못했어");
       isRestoringSave=true;
-      state.collection=data.collection.map(card=>({...card, maxHp:card.maxHp, hp:card.maxHp, currentHp:Math.max(0,Math.min(card.maxHp,card.currentHp)), revealed:false, abilityTextVisible:true, abilityNotice:""}));
+      state.collection=data.collection.map(card=>({...card, rarity:card.rarity ?? findCardTemplate(card.name)?.rarity ?? null, maxHp:card.maxHp, hp:card.maxHp, currentHp:Math.max(0,Math.min(card.maxHp,card.currentHp)), revealed:false, abilityTextVisible:true, abilityNotice:""}));
       state.deckIds=new Set(data.deckIds.filter(id=>state.collection.some(card=>card.id===id)));
       if (!state.deckIds.size) state.deckIds=new Set(state.collection.map(card=>card.id));
-      state.itemInventory=Object.fromEntries(ITEM_DATA.map(item=>[item.id,Math.max(0,Math.floor(Number(data.itemInventory[item.id])||0))]));
+      const migratedInventory={...data.itemInventory};
+      for (const [oldId,newId] of Object.entries(LEGACY_ITEM_ID_MAP)) {
+        if (Object.prototype.hasOwnProperty.call(migratedInventory,oldId)) {
+          migratedInventory[newId]=(Number(migratedInventory[newId])||0)+(Number(migratedInventory[oldId])||0);
+          delete migratedInventory[oldId];
+        }
+      }
+      state.itemInventory=Object.fromEntries(ITEM_DATA.map(item=>[item.id,Math.max(0,Math.floor(Number(migratedInventory[item.id])||0))]));
       state.mapNumber=data.mapNumber; state.cells=data.cells; state.currentCell=data.currentCell;
       state.mapSnapshot=data.mapSnapshot; state.mobEncounterCount=Math.max(0,Math.floor(data.mobEncounterCount||0));
       state.tutorialMode=Boolean(data.tutorialMode); state.tutorialStage=Math.max(0,Math.floor(data.tutorialStage||0)); state.tutorialMapId=Math.max(0,Math.floor(data.tutorialMapId||0));
@@ -1417,6 +1477,10 @@
   function formatLevelLabel(monster, level=monster?.level) {
     const current=Math.max(1,Math.floor(Number(level)||1));
     return current>=getMonsterMaxLevel(monster)?"Lv.Max":`Lv.${current}`;
+  }
+
+  function findCardTemplate(name) {
+    return [...CARD_DATA,...TUTORIAL_MONSTERS.starter,...TUTORIAL_MONSTERS.obstacles,...TUTORIAL_MONSTERS.wild,...EVENT_MONSTERS].find(card=>card.name===name) || null;
   }
 
   function makeCard(data, level = 1, enemy = false, extra = {}) {
@@ -2834,6 +2898,7 @@
     saveGameState();
     clearAbilityToasts();
     state.commandAttack.clear();
+    encounterCombatModifiers=new WeakMap();
     state.gameId++;
     state.encounterSnapshot = state.collection.map(card => ({
       id:card.id, level:card.level, atk:card.atk, maxHp:card.maxHp,
@@ -3364,7 +3429,7 @@
   const STAT_PULSE_MS = 840;
 
   function trackCardStats(card) {
-    const values = { atk:getCombatAttack(card), hp:card.currentHp, maxHp:card.maxHp, spd:card.spd };
+    const values = { atk:getCombatAttack(card), hp:card.currentHp, maxHp:getCombatMaxHp(card), spd:getCombatSpeed(card) };
     const previous = statHistory.get(card);
     const effects = previous ? previous.effects : {};
     const now = performance.now();
@@ -3413,6 +3478,14 @@
     const art = document.createElement("div");
     art.className = "card-art card-emoji-art";
     art.dataset.element = card.element || "기본속성";
+    const rarity = card.rarity;
+    if (rarity && rarity !== "등급 없음") {
+      const badge = document.createElement("span");
+      badge.className = `card-rarity-badge rarity-${({"노멀":"normal","레어":"rare","에픽":"epic","에인션트":"ancient"})[rarity] || "unknown"}`;
+      badge.textContent = rarity;
+      badge.setAttribute("aria-label", `카드 등급: ${rarity}`);
+      art.appendChild(badge);
+    }
     if (!skillNameOnly) {
       art.setAttribute("role", "img");
       art.setAttribute("aria-label", `${card.name} 임시 이모지 아트`);
@@ -3509,14 +3582,14 @@
     const attackPower = statFeedback.values.atk;
     const commandBonus = state.commandAttack.get(card) || 0;
     const canKill = opponent && attackPower + getAmbushBonus(card, opponent) >= opponent.currentHp;
-    const isFaster = opponent && card.spd > opponent.spd;
+    const isFaster = opponent && getCombatSpeed(card) > getCombatSpeed(opponent);
     const showCommandMarker = commandBonus > 0 && !skillNameOnly;
     addStat("atk", commandBonus ? "stat-atk command-boosted" : "stat-atk", "⚔️", attackPower,
       showCommandMarker ? `공격력 (대장 지휘 +${commandBonus})` : "공격력",
       canKill ? "KILL" : showCommandMarker ? `+${commandBonus}` : "",
       canKill ? "kill-mark" : showCommandMarker ? "command-mark" : "");
-    addStat("hp", "stat-hp", "❤️", `${card.currentHp}/${card.maxHp}`, "체력");
-    addStat("spd", "stat-spd", "⚡", card.spd, "속도", isFaster ? "선제" : "", isFaster ? "speed-edge" : "");
+    addStat("hp", "stat-hp", "❤️", `${card.currentHp}/${getCombatMaxHp(card)}`, "체력");
+    addStat("spd", "stat-spd", "⚡", getCombatSpeed(card), "속도", isFaster ? "선제" : "", isFaster ? "speed-edge" : "");
     element.append(art, name, meta, stats);
     return element;
   }
@@ -3971,8 +4044,42 @@
     return card;
   }
 
+  function getCombatModifiers(card) {
+    if (!card || typeof card!="object") return {};
+    return encounterCombatModifiers.get(card) || {};
+  }
+
+  function addCombatModifier(card,key,amount) {
+    if (!card || !Number.isFinite(amount) || amount===0) return;
+    const modifiers={...getCombatModifiers(card)};
+    modifiers[key]=(modifiers[key]||0)+amount;
+    encounterCombatModifiers.set(card,modifiers);
+  }
+
+  function setCombatModifier(card,key,value) {
+    const modifiers={...getCombatModifiers(card)};
+    modifiers[key]=value;
+    encounterCombatModifiers.set(card,modifiers);
+  }
+
+  function getCombatSpeed(card) {
+    return Math.max(0,card.spd+(getCombatModifiers(card).spd||0));
+  }
+
+  function getCombatMaxHp(card) {
+    return Math.max(0,card.maxHp+(getCombatModifiers(card).maxHp||0));
+  }
+
+  function adjustCombatSpeed(card,delta) {
+    const before=getCombatSpeed(card);
+    const after=Math.max(0,before+delta);
+    setCombatModifier(card,"spd",after-card.spd);
+    return before-after;
+  }
+
   function hasAbilityEffect(card,effect,legacyName) {
-    return ABILITIES[card.name]?.effect===effect || card.name===legacyName;
+    const ability=ABILITIES[card?.name];
+    return ability?.effect===effect || (!ability && card?.name===legacyName);
   }
 
   function announceAbility(card, detail, messages) {
@@ -3985,71 +4092,115 @@
   }
 
   function activatePermeter(card, side, messages) {
-    if (card.name !== "빛등껍질 거북") return;
+    const ability=ABILITIES[card.name];
+    if (ability?.effect!=="handHeal") return;
     const hand = side === "player"
       ? state.playerHand
       : [...state.enemyCards, ...(state.mvpCard ? [state.mvpCard] : [])];
+    const amount=ability.amount||3;
     let healed = 0;
     hand.forEach(other => {
       const before = other.currentHp;
-      other.currentHp = Math.min(other.maxHp, other.currentHp + 3);
+      other.currentHp = Math.min(getCombatMaxHp(other), other.currentHp + amount);
       if (other.currentHp > before) healed++;
     });
-    announceAbility(card, `자기 손패 카드 ${healed}장을 각각 최대 3 회복했습니다.`, messages);
+    announceAbility(card, `자기 손패 카드 ${healed}장을 각각 최대 ${amount} 회복했습니다.`, messages);
   }
 
   function activateJoker(card, opponent, messages) {
-    if (card.name !== "흑패 광대") return;
+    if (!hasAbilityEffect(card,"jokerSwap","광대")) return;
     // 일시적인 지휘 보너스는 교환하지 않고 공격력 보정으로만 유지합니다.
-    const oldAttack = opponent.atk;
-    opponent.atk = opponent.currentHp;
-    opponent.maxHp = oldAttack;
-    opponent.hp = oldAttack;
-    opponent.currentHp = oldAttack;
+    const oldAttack=opponent.atk+(getCombatModifiers(opponent).atk||0);
+    setCombatModifier(opponent,"atk",opponent.currentHp-opponent.atk);
+    setCombatModifier(opponent,"maxHp",oldAttack-opponent.maxHp);
+    opponent.currentHp=oldAttack;
     announceAbility(card, "상대의 공격력과 남은 체력을 교환했습니다.", messages);
   }
 
   function getCombatAttack(card) {
-    return card.atk + (state.commandAttack.get(card) || 0);
+    return card.atk + (getCombatModifiers(card).atk||0) + (state.commandAttack.get(card) || 0);
   }
 
   function getAmbushBonus(attacker, target) {
-    return hasAbilityEffect(attacker,"speedAmbush","그늘도둑벌레") ? Math.max(0, attacker.spd - target.spd) : 0;
+    return hasAbilityEffect(attacker,"speedAmbush","고블린") ? Math.max(0, getCombatSpeed(attacker) - getCombatSpeed(target)) : 0;
   }
 
   function activateCommander(card, side, messages) {
-    if (card.name !== "잿불부족 전사") return;
+    if (!hasAbilityEffect(card,"commander","오크")) return;
     const hand = side === "player" ? state.playerHand
       : [...state.enemyCards, ...(state.mvpCard ? [state.mvpCard] : [])];
     // 적의 손패 목록에는 출전 카드도 남아 있으므로, 자신을 중복 집계하지 않습니다.
     const waiting = hand.filter(other => other !== card && other.currentHp > 0);
+    const ability=ABILITIES[card.name];
+    const amount=ability?.amount||1;
     [card, ...waiting].forEach(other => {
-      state.commandAttack.set(other, (state.commandAttack.get(other) || 0) + 1);
+      state.commandAttack.set(other, (state.commandAttack.get(other) || 0) + amount);
     });
     const targets = waiting.length ? `자신과 아군 손패 ${waiting.length}장` : "자신";
-    announceAbility(card, `${targets}의 공격력 +1 (이번 전투 동안 누적).`, messages);
+    announceAbility(card, `${targets}의 공격력 +${amount} (이번 조우 동안 누적).`, messages);
   }
 
   function activatePreparation(card, messages) {
-    if (!hasAbilityEffect(card,"preparation","바위등 수호상")) return;
-    const heal = Math.min(1, card.maxHp - card.currentHp);
+    if (!hasAbilityEffect(card,"preparation","돌 골렘")) return;
+    const amount=ABILITIES[card.name]?.amount||1;
+    const heal = Math.min(amount, getCombatMaxHp(card) - card.currentHp);
     if (heal > 0) card.currentHp += heal;
-    announceAbility(card, heal > 0 ? "자신의 체력을 1 회복했습니다." : "이미 최대 체력입니다.", messages);
+    announceAbility(card, heal > 0 ? `자신의 체력을 ${heal} 회복했습니다.` : "이미 최대 체력입니다.", messages);
   }
 
   function activateEnemySpeedSlow(card, opponent, messages) {
     if (!hasAbilityEffect(card,"enemySpeedSlow","바위 슬라임")) return;
-    const reduced=Math.min(1,Math.max(0,opponent.spd));
-    opponent.spd-=reduced;
+    const amount=ABILITIES[card.name]?.amount||1;
+    const reduced=adjustCombatSpeed(opponent,-amount);
     announceAbility(card,reduced>0?`전투 시작 시 적의 속도를 ${reduced} 낮춥니다.`:"적의 속도가 이미 0이라 더 낮아지지 않습니다.",messages);
   }
 
   function activateSlowAttackerOnDamage(target, attacker, damage, attackerArea, messages) {
     if (damage<=0 || !hasAbilityEffect(target,"slowAttackerOnHit","암반 슬라임")) return;
-    const reduced=Math.min(2,Math.max(0,attacker.spd));
-    attacker.spd-=reduced;
+    const amount=ABILITIES[target.name]?.amount||2;
+    const reduced=adjustCombatSpeed(attacker,-amount);
     announceAbility(target,reduced>0?`${attacker.name}에게 피해를 받아, 피해를 준 몬스터의 속도를 ${reduced} 낮춥니다.`:`${attacker.name}의 속도가 이미 0이라 더 낮아지지 않습니다.`,messages);
     refreshCardArea(attackerArea,attacker);
+  }
+
+  function activateBattleStartStats(card, opponent, messages) {
+    const ability=ABILITIES[card.name];
+    if (!ability) return;
+    if (ability.effect==="speedBonus") {
+      const amount=ability.amount||1;
+      addCombatModifier(card,"spd",amount);
+      announceAbility(card,`전투 시작 시 속도가 ${amount} 증가합니다. (이번 조우 동안 누적)`,messages);
+      return;
+    }
+    if (ability.effect==="elementSpeedBonus" && opponent.element===ability.targetElement) {
+      const amount=ability.amount||1;
+      addCombatModifier(card,"spd",amount);
+      announceAbility(card,`${opponent.element} 몬스터를 상대해 속도가 ${amount} 증가합니다. (이번 조우 동안 누적)`,messages);
+      return;
+    }
+    if (ability.effect==="elementStatBonus" && opponent.element===ability.targetElement) {
+      const amount=ability.amount||1;
+      addCombatModifier(card,"atk",amount);
+      addCombatModifier(card,"maxHp",amount);
+      card.currentHp+=amount;
+      announceAbility(card,`${opponent.element} 몬스터를 상대해 공격력과 최대 체력이 각각 ${amount} 증가합니다. (이번 조우 동안 누적)`,messages);
+    }
+  }
+
+  function calculateCombatDamage(attacker,target,baseDamage,messages,normalAttack=true) {
+    let bonus=0;
+    const attackAbility=ABILITIES[attacker.name];
+    if (normalAttack && attackAbility?.effect==="elementDamageBonus" && target.element===attackAbility.targetElement) {
+      bonus=attackAbility.amount||1;
+      announceAbility(attacker,`${target.element} 몬스터를 상대해 공격 피해 +${bonus}.`,messages);
+    }
+    let reduction=0;
+    const guardAbility=ABILITIES[target.name];
+    if (guardAbility?.effect==="elementDamageReduction" && attacker.element===guardAbility.sourceElement) {
+      reduction=guardAbility.amount||1;
+      announceAbility(target,`${attacker.element} 몬스터에게 받는 피해 -${reduction}.`,messages);
+    }
+    return Math.max(0,Math.min(target.currentHp,baseDamage+bonus-reduction));
   }
 
   async function battle() {
@@ -4076,6 +4227,8 @@
     activatePreparation(enemy, messages);
     activateEnemySpeedSlow(player,enemy,messages);
     activateEnemySpeedSlow(enemy,player,messages);
+    activateBattleStartStats(player,enemy,messages);
+    activateBattleStartStats(enemy,player,messages);
 
     const dealt = new Map([[player, 0], [enemy, 0]]);
     const received = new Map([[player, 0], [enemy, 0]]);
@@ -4104,7 +4257,7 @@
         announceAbility(attacker, `속도 차이로 일반 공격 피해 +${ambushBonus}.`, messages);
         refreshCardArea(sourceArea, attacker);
       }
-      const damage = Math.min(target.currentHp, getCombatAttack(attacker) + ambushBonus);
+      const damage = calculateCombatDamage(attacker,target,getCombatAttack(attacker)+ambushBonus,messages,true);
       target.currentHp -= damage;
       dealt.set(attacker, dealt.get(attacker) + damage);
       received.set(target, received.get(target) + damage);
@@ -4116,7 +4269,7 @@
       logElement.textContent = messages.join("\n");
     }
 
-    if (player.spd > enemy.spd) {
+    if (getCombatSpeed(player) > getCombatSpeed(enemy)) {
       await attack(player, enemy, "선공");
       if (gameId !== state.gameId) return;
 
@@ -4126,7 +4279,7 @@
         await attack(enemy, player, "반격");
         if (gameId !== state.gameId) return;
       }
-    } else if (enemy.spd > player.spd) {
+    } else if (getCombatSpeed(enemy) > getCombatSpeed(player)) {
       await attack(enemy, player, "선공");
       if (gameId !== state.gameId) return;
 
@@ -4140,8 +4293,8 @@
       await animateSimultaneousAttacks(playerCurrent, enemyCurrent);
       if (gameId !== state.gameId) return;
 
-      const damageToEnemy = Math.min(enemy.currentHp, getCombatAttack(player));
-      const damageToPlayer = Math.min(player.currentHp, getCombatAttack(enemy));
+      const damageToEnemy = calculateCombatDamage(player,enemy,getCombatAttack(player),messages,true);
+      const damageToPlayer = calculateCombatDamage(enemy,player,getCombatAttack(enemy),messages,true);
       enemy.currentHp -= damageToEnemy;
       player.currentHp -= damageToPlayer;
       dealt.set(player, damageToEnemy);
@@ -4160,14 +4313,14 @@
     }
 
     const reflectionPairs = [];
-    if (hasAbilityEffect(player,"reflect","모래가시충") && received.get(player) > 0) {
+    if (hasAbilityEffect(player,"reflect","전갈") && received.get(player) > 0) {
       reflectionPairs.push([player, enemy, playerCurrent, enemyCurrent]);
     }
-    if (hasAbilityEffect(enemy,"reflect","모래가시충") && received.get(enemy) > 0) {
+    if (hasAbilityEffect(enemy,"reflect","전갈") && received.get(enemy) > 0) {
       reflectionPairs.push([enemy, player, enemyCurrent, playerCurrent]);
     }
     const bothSurvived = () => player.currentHp > 0 && enemy.currentHp > 0;
-    if (player.spd === enemy.spd && (bothSurvived() || reflectionPairs.some(([, target]) => target.currentHp > 0))) {
+    if (getCombatSpeed(player) === getCombatSpeed(enemy) && (bothSurvived() || reflectionPairs.some(([, target]) => target.currentHp > 0))) {
       await delay(900);
       if (gameId !== state.gameId) return;
     }
@@ -4181,7 +4334,7 @@
         await animateCardAttack(reflectorArea, targetArea);
         if (gameId !== state.gameId) return;
 
-        const damage = Math.min(target.currentHp, returned);
+        const damage = calculateCombatDamage(reflector,target,returned,messages,false);
         target.currentHp -= damage;
         dealt.set(reflector, dealt.get(reflector) + damage);
         activateSlowAttackerOnDamage(target,reflector,damage,reflectorArea,messages);
@@ -4197,8 +4350,8 @@
       }
     }
 
-    const recoveries = [player, enemy].filter(card => hasAbilityEffect(card,"damageRecovery","물방울 정령") && card.currentHp > 0)
-      .map(card => [card, Math.min(card.maxHp - card.currentHp, dealt.get(card))]);
+    const recoveries = [player, enemy].filter(card => hasAbilityEffect(card,"damageRecovery","물 정령") && card.currentHp > 0)
+      .map(card => [card, Math.min(getCombatMaxHp(card) - card.currentHp, dealt.get(card))]);
     if (recoveries.some(([, heal]) => heal > 0)) {
       // Let the hit and negative HP pulse register before the recovery replaces it.
       await delay(380);
@@ -4245,9 +4398,17 @@
       player.abilityTextVisible = true;
       if (!keepPlayerInBattle) state.playerHand.push(player);
     }
-    if (enemyDead) {
-      drewCard = Boolean(await drawCard());
+    if (playerDead && hasAbilityEffect(player,"drawOnDefeat","박쥐")) {
+      const deathDraw=await drawCard();
       if (gameId !== state.gameId) return;
+      drewCard=Boolean(deathDraw);
+      announceAbility(player,deathDraw?"쓰러지며 내 덱에서 카드 1장을 뽑았습니다.":"쓰러졌지만 덱에 남은 카드가 없어 뽑지 못했습니다.",messages);
+      logElement.textContent=messages.join("\n");
+    }
+    if (enemyDead) {
+      const regularDraw=await drawCard();
+      if (gameId !== state.gameId) return;
+      drewCard=Boolean(regularDraw)||drewCard;
     }
 
     state.stagedPlayer = keepPlayerInBattle ? player : null;
@@ -4262,7 +4423,7 @@
       return;
     }
 
-    if (enemyDead && player.level < getMonsterMaxLevel(player)) {
+    if (enemyDead && !playerDead && player.level < getMonsterMaxLevel(player)) {
       // 카드 뽑기 애니메이션이 끝난 뒤 1초 후 레벨업 창을 엽니다.
       if (drewCard) {
         await delay(1000);
@@ -4370,6 +4531,7 @@
   }
 
   function clearEncounter(lastMatch) {
+    encounterCombatModifiers=new WeakMap();
     const cell = state.cells[state.currentCell];
     cell.cleared = true;
     cell.explorationComplete = true;
@@ -4432,6 +4594,7 @@
   }
 
   function loseEncounter(lastMatch) {
+    encounterCombatModifiers=new WeakMap();
     state.phase = "result";
     endCommandAttack(lastMatch);
     $("winnerText").textContent = "패배했습니다.";
@@ -4538,6 +4701,7 @@
     // Invalidate any pending round continuation and roll back all encounter-only progression.
     state.gameId++;
     state.commandAttack.clear();
+    encounterCombatModifiers=new WeakMap();
     clearAbilityToasts();
     restoreEncounterLevels();
     state.levelUpResults = [];
@@ -4618,12 +4782,14 @@
 
     const owned = state.collection.find(item => item.id === card.id);
     if (owned) {
-      owned.level = card.level;
-      owned.atk = card.atk;
-      owned.maxHp = card.maxHp;
-      owned.hp = card.maxHp;
-      owned.spd = card.spd;
-      owned.currentHp = owned.maxHp;
+      owned.level++;
+      if (statKey==="maxHp") {
+        owned.maxHp++;
+        owned.hp=owned.maxHp;
+      } else {
+        owned[statKey]++;
+      }
+      owned.currentHp=owned.maxHp;
     }
 
     const existing = state.levelUpResults.find(item => item.id === card.id);

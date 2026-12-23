@@ -1,7 +1,7 @@
 {
   "cards": [
     {
-      "name": "송곳침벌",
+      "name": "말벌",
       "emoji": "🐝",
       "atk": 6,
       "hp": 2,
@@ -11,10 +11,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에픽"
     },
     {
-      "name": "바위등 수호상",
+      "name": "돌 골렘",
       "emoji": "🪨",
       "atk": 3,
       "hp": 5,
@@ -24,10 +25,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "그늘도둑벌레",
+      "name": "고블린",
       "emoji": "🪲",
       "atk": 2,
       "hp": 2,
@@ -37,10 +39,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에인션트"
     },
     {
-      "name": "심연비늘룡",
+      "name": "새끼 용",
       "emoji": "🐉",
       "atk": 8,
       "hp": 2,
@@ -50,10 +53,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에픽"
     },
     {
-      "name": "모래가시충",
+      "name": "전갈",
       "emoji": "🌵",
       "atk": 3,
       "hp": 4,
@@ -63,10 +67,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "솔숲늑대",
+      "name": "늑대",
       "emoji": "🐺",
       "atk": 6,
       "hp": 2,
@@ -76,10 +81,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에픽"
     },
     {
-      "name": "새싹애벌레",
+      "name": "애벌레",
       "emoji": "🐛",
       "atk": 3,
       "hp": 6,
@@ -89,10 +95,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "물방울 정령",
+      "name": "물 정령",
       "emoji": "💧",
       "atk": 3,
       "hp": 3,
@@ -102,10 +109,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "밤껍질 알깨비",
+      "name": "도깨비",
       "emoji": "🔮",
       "atk": 5,
       "hp": 4,
@@ -115,10 +123,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에픽"
     },
     {
-      "name": "잿불부족 전사",
+      "name": "오크",
       "emoji": "👹",
       "atk": 3,
       "hp": 3,
@@ -128,10 +137,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "흑패 광대",
+      "name": "광대",
       "emoji": "🃏",
       "atk": 4,
       "hp": 2,
@@ -141,10 +151,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "바람비단나방",
+      "name": "나방",
       "emoji": "🦋",
       "atk": 4,
       "hp": 2,
@@ -154,10 +165,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에픽"
     },
     {
-      "name": "뿌리잠식충",
+      "name": "땅벌레",
       "emoji": "🪱",
       "atk": 3,
       "hp": 6,
@@ -167,10 +179,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "빛등껍질 거북",
+      "name": "거북",
       "emoji": "🐢",
       "atk": 4,
       "hp": 4,
@@ -180,10 +193,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "청류방울 정령",
+      "name": "물 요정",
       "emoji": "💗",
       "atk": 3,
       "hp": 3,
@@ -193,10 +207,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "잎고치 잠복충",
+      "name": "고치 벌레",
       "emoji": "🥚",
       "atk": 4,
       "hp": 5,
@@ -206,10 +221,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에픽"
     },
     {
-      "name": "서리송곳니 사냥개",
+      "name": "곰",
       "emoji": "🐻‍❄️",
       "atk": 3,
       "hp": 7,
@@ -219,80 +235,227 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에인션트"
     }
   ],
   "abilities": {
-    "흑패 광대": {
-      "title": "흑패 광대",
-      "skillName": "운명 교환",
-      "text": "전투 시작 시 상대의 공격력과 남은 체력을 바꿉니다."
+    "말벌": {
+      "title": "말벌",
+      "skillName": "돌풍",
+      "text": "수속성 몬스터 상대할 때 스피드 + 1",
+      "effect": "elementSpeedBonus",
+      "targetElement": "수속성",
+      "amount": 1
     },
-    "모래가시충": {
-      "title": "모래가시충",
-      "skillName": "가시 반격",
-      "text": "전투에서 일반 공격 피해를 받으면 받은 피해만큼 상대에게 되돌려줍니다."
-    },
-    "물방울 정령": {
-      "title": "물방울 정령",
-      "skillName": "물방울 회복",
-      "text": "전투 후 살아 있다면 입힌 피해만큼 체력을 회복합니다."
-    },
-    "빛등껍질 거북": {
-      "title": "빛등껍질 거북",
-      "skillName": "수호의 손길",
-      "text": "전투 시작 시 자기 손패의 카드들을 각각 3 회복합니다."
-    },
-    "그늘도둑벌레": {
-      "title": "그늘도둑벌레",
-      "skillName": "선제 기습",
-      "text": "상대보다 빠르면 속도 차이만큼 일반 공격 피해가 증가합니다."
-    },
-    "잿불부족 전사": {
-      "title": "잿불부족 전사",
-      "skillName": "대장 지휘",
-      "text": "출전해 싸울 때마다 자신과 아군 손패의 공격력 +1. 누적되며 이번 전투가 끝날 때 사라집니다."
-    },
-    "바위등 수호상": {
-      "title": "바위등 수호상",
+    "돌 골렘": {
+      "title": "돌 골렘",
       "skillName": "전투 준비",
-      "text": "전투 시작 시 자신의 체력을 최대 체력까지 1 회복합니다."
+      "text": "전투 시작 시 자신의 체력을 1 회복합니다.",
+      "effect": "preparation",
+      "amount": 1
+    },
+    "고블린": {
+      "title": "고블린",
+      "skillName": "선제 기습",
+      "text": "상대보다 빠르면 속도 차이만큼 공격 피해가 증가합니다.",
+      "effect": "speedAmbush"
+    },
+    "새끼 용": {
+      "title": "새끼 용",
+      "skillName": "상성 간파",
+      "text": "성속성 몬스터 상대할 때 피해 + 1",
+      "effect": "elementDamageBonus",
+      "targetElement": "성속성",
+      "amount": 1
+    },
+    "전갈": {
+      "title": "전갈",
+      "skillName": "반격",
+      "text": "일반 공격으로 받은 피해를 상대에게 그대로 되돌립니다.",
+      "effect": "reflect"
+    },
+    "늑대": {
+      "title": "늑대",
+      "skillName": "버팀",
+      "text": "풍속성 몬스터에게 받는 피해 - 1",
+      "effect": "elementDamageReduction",
+      "sourceElement": "풍속성",
+      "amount": 1
+    },
+    "물 정령": {
+      "title": "물 정령",
+      "skillName": "체력 흡수",
+      "text": "전투 후 살아 있다면 입힌 피해만큼 체력을 회복합니다.",
+      "effect": "damageRecovery"
+    },
+    "도깨비": {
+      "title": "도깨비",
+      "skillName": "돌풍",
+      "text": "성속성 몬스터 상대할 때 스피드 + 1",
+      "effect": "elementSpeedBonus",
+      "targetElement": "성속성",
+      "amount": 1
+    },
+    "오크": {
+      "title": "오크",
+      "skillName": "전투 지휘",
+      "text": "출전해 싸울 때마다 자신과 아군 손패의 공격력 +1.",
+      "effect": "commander",
+      "amount": 1
+    },
+    "광대": {
+      "title": "광대",
+      "skillName": "운명 교환",
+      "text": "전투 시작 시 상대의 공격력과 남은 체력을 바꿉니다.",
+      "effect": "jokerSwap"
+    },
+    "나방": {
+      "title": "나방",
+      "skillName": "상성 간파",
+      "text": "수속성 몬스터 상대할 때 피해 + 1",
+      "effect": "elementDamageBonus",
+      "targetElement": "수속성",
+      "amount": 1
+    },
+    "거북": {
+      "title": "거북",
+      "skillName": "수호의 손길",
+      "text": "전투 시작 시 자기 손패의 카드들을 각각 3 회복합니다.",
+      "effect": "handHeal",
+      "amount": 3
+    },
+    "물 요정": {
+      "title": "물 요정",
+      "skillName": "상성 간파",
+      "text": "화속성 몬스터 상대할 때 피해 + 1",
+      "effect": "elementDamageBonus",
+      "targetElement": "화속성",
+      "amount": 1
+    },
+    "고치 벌레": {
+      "title": "고치 벌레",
+      "skillName": "버팀",
+      "text": "풍속성 몬스터에게 받는 피해 - 1",
+      "effect": "elementDamageReduction",
+      "sourceElement": "풍속성",
+      "amount": 1
+    },
+    "곰": {
+      "title": "곰",
+      "skillName": "거대화",
+      "text": "화속성 몬스터 상대할 때 공격력/체력 + 1",
+      "effect": "elementStatBonus",
+      "targetElement": "화속성",
+      "amount": 1
     },
     "바위 슬라임": {
       "title": "바위 슬라임",
       "skillName": "느려져라",
       "text": "전투 시작 시 적의 속도를 1 낮춥니다.",
-      "effect": "enemySpeedSlow"
-    },
-    "덤불뿔": {
-      "title": "덤불뿔",
-      "skillName": "덤불 틈 질주",
-      "text": "상대보다 빠르면 속도 차이만큼 일반 공격 피해가 증가합니다.",
-      "effect": "speedAmbush"
-    },
-    "돌가시 수호자": {
-      "title": "돌가시 수호자",
-      "skillName": "돌가시 반사",
-      "text": "일반 공격으로 받은 피해를 상대에게 그대로 되돌립니다.",
-      "effect": "reflect"
-    },
-    "밤안개 정령": {
-      "title": "밤안개 정령",
-      "skillName": "반딧불 회복",
-      "text": "전투에서 살아남으면 입힌 피해만큼 체력을 회복합니다.",
-      "effect": "damageRecovery"
-    },
-    "달늪개구리": {
-      "title": "달늪개구리",
-      "skillName": "연못 숨고르기",
-      "text": "전투 시작 시 자신의 체력을 1 회복합니다.",
-      "effect": "preparation"
+      "effect": "enemySpeedSlow",
+      "amount": 1
     },
     "암반 슬라임": {
       "title": "암반 슬라임",
       "skillName": "느려져라!",
-      "text": "암반 슬라임에게 피해를 준 몬스터의 속도를 2 낮춥니다. 속도는 0 아래로 내려가지 않습니다.",
-      "effect": "slowAttackerOnHit"
+      "text": "전투 시작 시 적의 속도를 2 낮춥니다.",
+      "effect": "enemySpeedSlow",
+      "amount": 2
+    },
+    "멧돼지": {
+      "title": "멧돼지",
+      "skillName": "선제 기습",
+      "text": "상대보다 빠르면 속도 차이만큼 공격 피해가 증가합니다.",
+      "effect": "speedAmbush"
+    },
+    "돌 수호자": {
+      "title": "돌 수호자",
+      "skillName": "버팀",
+      "text": "풍속성 몬스터에게 받는 피해 - 1",
+      "effect": "elementDamageReduction",
+      "sourceElement": "풍속성",
+      "amount": 1
+    },
+    "안개 정령": {
+      "title": "안개 정령",
+      "skillName": "체력 흡수",
+      "text": "전투에서 살아남으면 입힌 피해만큼 체력을 회복합니다.",
+      "effect": "damageRecovery"
+    },
+    "연못 개구리": {
+      "title": "연못 개구리",
+      "skillName": "전투 준비",
+      "text": "전투 시작 시 자신의 체력을 1 회복합니다.",
+      "effect": "preparation",
+      "amount": 1
+    },
+    "토끼": {
+      "title": "토끼",
+      "skillName": "스피디",
+      "text": "전투 시작 시 스피드 + 1",
+      "effect": "speedBonus",
+      "amount": 1
+    },
+    "박쥐": {
+      "title": "박쥐",
+      "skillName": "흐려짐",
+      "text": "전투 시 파괴되면 카드를 한장 뽑습니다.",
+      "effect": "drawOnDefeat",
+      "amount": 1
+    },
+    "고슴도치": {
+      "title": "고슴도치",
+      "skillName": "반격",
+      "text": "일반 공격으로 받은 피해를 상대에게 그대로 되돌립니다.",
+      "effect": "reflect"
+    },
+    "가시 멧돼지": {
+      "title": "가시 멧돼지",
+      "skillName": "선제 기습",
+      "text": "상대보다 빠르면 속도 차이만큼 공격 피해가 증가합니다.",
+      "effect": "speedAmbush"
+    },
+    "바위 골렘": {
+      "title": "바위 골렘",
+      "skillName": "버팀",
+      "text": "풍속성 몬스터에게 받는 피해 - 2",
+      "effect": "elementDamageReduction",
+      "sourceElement": "풍속성",
+      "amount": 2
+    },
+    "달 정령": {
+      "title": "달 정령",
+      "skillName": "체력 흡수",
+      "text": "전투에서 살아남으면 입힌 피해만큼 체력을 회복합니다.",
+      "effect": "damageRecovery"
+    },
+    "늪 개구리": {
+      "title": "늪 개구리",
+      "skillName": "전투 준비",
+      "text": "전투 시작 시 자신의 체력을 2 회복합니다.",
+      "effect": "preparation",
+      "amount": 2
+    },
+    "큰 토끼": {
+      "title": "큰 토끼",
+      "skillName": "스피디",
+      "text": "전투 시작 시 스피드 + 1",
+      "effect": "speedBonus",
+      "amount": 1
+    },
+    "유령 박쥐": {
+      "title": "유령 박쥐",
+      "skillName": "흐려짐",
+      "text": "전투 시 파괴되면 카드를 한장 뽑습니다.",
+      "effect": "drawOnDefeat",
+      "amount": 1
+    },
+    "숲 고슴도치": {
+      "title": "숲 고슴도치",
+      "skillName": "반격",
+      "text": "일반 공격으로 받은 피해를 상대에게 그대로 되돌립니다.",
+      "effect": "reflect"
     }
   },
   "tutorialMonsters": {
@@ -308,7 +471,8 @@
         "canEvolve": true,
         "evolutionItem": null,
         "evolvesInto": "암반 슬라임",
-        "tier": null
+        "tier": null,
+        "rarity": null
       }
     ],
     "obstacles": [
@@ -322,12 +486,13 @@
         "maxLevel": 10,
         "canEvolve": false,
         "evolutionItem": null,
-        "evolvesInto": null
+        "evolvesInto": null,
+        "rarity": null
       }
     ],
     "wild": [
       {
-        "name": "덤불뿔",
+        "name": "멧돼지",
         "emoji": "🌿",
         "atk": 1,
         "hp": 1,
@@ -335,12 +500,13 @@
         "element": "지속성",
         "maxLevel": 4,
         "canEvolve": true,
-        "evolutionItem": "vexthorn_briar_core",
-        "evolvesInto": "가시군주 베스",
-        "tier": 1
+        "evolutionItem": "가시덤불 심장",
+        "evolvesInto": "가시 멧돼지",
+        "tier": 1,
+        "rarity": "노멀"
       },
       {
-        "name": "돌가시 수호자",
+        "name": "돌 수호자",
         "emoji": "🪨",
         "atk": 1,
         "hp": 3,
@@ -348,12 +514,13 @@
         "element": "지속성",
         "maxLevel": 4,
         "canEvolve": true,
-        "evolutionItem": "brumblek_iron_burr",
-        "evolvesInto": "브램블록",
-        "tier": 1
+        "evolutionItem": "철가시 씨앗",
+        "evolvesInto": "바위 골렘",
+        "tier": 1,
+        "rarity": "노멀"
       },
       {
-        "name": "밤안개 정령",
+        "name": "안개 정령",
         "emoji": "✨",
         "atk": 1,
         "hp": 1,
@@ -361,12 +528,13 @@
         "element": "성속성",
         "maxLevel": 4,
         "canEvolve": true,
-        "evolutionItem": "nyxwisp_moon_ash",
-        "evolvesInto": "녹스루미",
-        "tier": 1
+        "evolutionItem": "달빛 재",
+        "evolvesInto": "달 정령",
+        "tier": 1,
+        "rarity": "노멀"
       },
       {
-        "name": "달늪개구리",
+        "name": "연못 개구리",
         "emoji": "🐸",
         "atk": 1,
         "hp": 3,
@@ -374,12 +542,13 @@
         "element": "수속성",
         "maxLevel": 4,
         "canEvolve": true,
-        "evolutionItem": "mirellune_moonreed",
-        "evolvesInto": "월소택 미렐",
-        "tier": 1
+        "evolutionItem": "달빛 갈대",
+        "evolvesInto": "늪 개구리",
+        "tier": 1,
+        "rarity": "노멀"
       },
       {
-        "name": "엉겅퀴 폴짝이",
+        "name": "토끼",
         "emoji": "🐇",
         "atk": 1,
         "hp": 3,
@@ -387,12 +556,13 @@
         "element": "지속성",
         "maxLevel": 4,
         "canEvolve": true,
-        "evolutionItem": "thistlebop_sunseed",
-        "evolvesInto": "엉겅퀸 점퍼",
-        "tier": 1
+        "evolutionItem": "햇살 씨앗",
+        "evolvesInto": "큰 토끼",
+        "tier": 1,
+        "rarity": "노멀"
       },
       {
-        "name": "황혼등불",
+        "name": "박쥐",
         "emoji": "🦇",
         "atk": 2,
         "hp": 3,
@@ -400,12 +570,13 @@
         "element": "암속성",
         "maxLevel": 4,
         "canEvolve": true,
-        "evolutionItem": "gloamlet_dusk_lantern",
-        "evolvesInto": "황혼등 글로움",
-        "tier": 1
+        "evolutionItem": "황혼 등불",
+        "evolvesInto": "유령 박쥐",
+        "tier": 1,
+        "rarity": "노멀"
       },
       {
-        "name": "고사리 숲꼬마",
+        "name": "고슴도치",
         "emoji": "🦔",
         "atk": 1,
         "hp": 5,
@@ -413,12 +584,13 @@
         "element": "지속성",
         "maxLevel": 4,
         "canEvolve": true,
-        "evolutionItem": "fernoggle_fern_crown",
-        "evolvesInto": "양치숲 노글",
-        "tier": 1
+        "evolutionItem": "고사리 왕관",
+        "evolvesInto": "숲 고슴도치",
+        "tier": 1,
+        "rarity": "노멀"
       },
       {
-        "name": "수정깃 새",
+        "name": "산새",
         "emoji": "🦉",
         "atk": 2,
         "hp": 4,
@@ -426,9 +598,10 @@
         "element": "풍속성",
         "maxLevel": 4,
         "canEvolve": true,
-        "evolutionItem": "quillum_prism_quill",
-        "evolvesInto": "수정깃 퀼럼",
-        "tier": 1
+        "evolutionItem": "프리즘 깃",
+        "evolvesInto": "큰 부엉이",
+        "tier": 1,
+        "rarity": "노멀"
       }
     ]
   },
@@ -444,10 +617,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": null
+      "tier": null,
+      "rarity": "에인션트"
     },
     {
-      "name": "가시군주 베스",
+      "name": "가시 멧돼지",
       "emoji": "🌵",
       "atk": 4,
       "hp": 4,
@@ -457,10 +631,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에픽"
     },
     {
-      "name": "브램블록",
+      "name": "바위 골렘",
       "emoji": "🪨",
       "atk": 3,
       "hp": 7,
@@ -470,10 +645,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에픽"
     },
     {
-      "name": "녹스루미",
+      "name": "달 정령",
       "emoji": "🌙",
       "atk": 3,
       "hp": 3,
@@ -483,10 +659,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "월소택 미렐",
+      "name": "늪 개구리",
       "emoji": "🌿",
       "atk": 4,
       "hp": 6,
@@ -496,10 +673,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에인션트"
     },
     {
-      "name": "엉겅퀸 점퍼",
+      "name": "큰 토끼",
       "emoji": "🌼",
       "atk": 2,
       "hp": 4,
@@ -509,10 +687,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "황혼등 글로움",
+      "name": "유령 박쥐",
       "emoji": "🏮",
       "atk": 4,
       "hp": 4,
@@ -522,10 +701,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "레어"
     },
     {
-      "name": "양치숲 노글",
+      "name": "숲 고슴도치",
       "emoji": "🌿",
       "atk": 3,
       "hp": 7,
@@ -535,10 +715,11 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에픽"
     },
     {
-      "name": "수정깃 퀼럼",
+      "name": "큰 부엉이",
       "emoji": "🪶",
       "atk": 4,
       "hp": 5,
@@ -548,7 +729,8 @@
       "canEvolve": false,
       "evolutionItem": null,
       "evolvesInto": null,
-      "tier": 2
+      "tier": 2,
+      "rarity": "에인션트"
     }
   ]
 }
