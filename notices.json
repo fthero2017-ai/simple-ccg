@@ -206,7 +206,7 @@
   "tutorialCandidateDuelVictory": {
     "title": "결투 승리",
     "pages": [
-      "상대가 데려온 몬스터 {{monsterCount}}마리를 모두 물리쳤습니다. 후보는 패배를 인정하고 길을 비켜줍니다."
+      "상대가 데려온 몬스터 {{monsterCount}}마리를 모두 물리쳤습니다. 후보는 패배를 인정하고 길을 비켜줍니다.{{levelText}}"
     ]
   },
   "tutorialDuelistPoolIncomplete": {
