@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "title": "듀얼리스트 길드",
+  "welcome": "왕궁에 등록된 듀얼리스트라면 누구나 이용할 수 있는 길드야. 의뢰를 맡고, 동료의 성장과 탐험 기록을 정리해보자.",
+  "characters": [
+    {
+      "id": "registrar",
+      "name": "모네",
+      "emoji": "📜",
+      "title": "길드 접수원",
+      "intro": "길드에 온 걸 환영해. 연구원과 탐사대원이 의뢰를 맡고 있고, 지도 제작자와 훈련 담당자에게서는 유용한 정보를 얻을 수 있어.",
+      "service": "questBoard"
+    },
+    {
+      "id": "researcher",
+      "name": "유리안",
+      "emoji": "🔬",
+      "title": "몬스터 연구원",
+      "intro": "몬스터의 성장은 수치만으로 다 설명되지 않아. 한계까지 성장한 동료를 직접 관찰하면 진화의 실마리를 얻을 수 있지.",
+      "questIds": ["show-max-level-tutorial-monster"]
+    },
+    {
+      "id": "scout",
+      "name": "단우",
+      "emoji": "🧭",
+      "title": "탐사대원 · 재료 담당",
+      "intro": "탐험에서 얻은 평범한 물건도 잘 조합하면 진화 재료의 바탕이 돼. 필요한 재료를 가져오면 동료에게 맞는 촉매를 만들어줄게.",
+      "questIds": ["craft-evolution-material"]
+    },
+    {
+      "id": "cartographer",
+      "name": "세린",
+      "emoji": "🗺️",
+      "title": "지도 제작자",
+      "intro": "각 지역의 지형과 보급품을 기록하고 있어. 출발 전에 어느 지역에서 무엇을 찾을 수 있는지 확인해봐.",
+      "service": "regionGuide",
+      "guideTitle": "지역별 탐사 기록"
+    },
+    {
+      "id": "trainer",
+      "name": "하온",
+      "emoji": "⚔️",
+      "title": "훈련 담당 듀얼리스트",
+      "intro": "강한 카드만 모으는 것보다 동료의 속도와 능력을 이해하는 게 중요해. 짧은 훈련 메모를 골라 읽어봐.",
+      "service": "tactics",
+      "lessons": [
+        {
+          "title": "선공을 정하는 기준",
+          "text": "속도가 높은 몬스터가 먼저 공격해. 공격력이 조금 낮더라도 먼저 쓰러뜨리면 피해를 줄일 수 있어."
+        },
+        {
+          "title": "체력은 다음 대결까지",
+          "text": "전투에서 살아남은 동료는 다음 상대와도 이어서 싸울 수 있어. 체력이 높은 동료를 언제 출전시킬지 생각해보자."
+        },
+        {
+          "title": "능력 설명 확인하기",
+          "text": "속성에 따라 발동하는 능력과 특정 행동에 반응하는 능력이 있어. 전투 전에 카드의 능력 설명을 눌러 확인해두면 좋아."
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "show-max-level-tutorial-monster",
+      "characterId": "researcher",
+      "title": "성장의 끝에서",
+      "description": "최대 레벨에 도달한 진화 가능 튜토리얼 몬스터 한 종을 연구원에게 보여줘.",
+      "type": "showMaxLevelTutorialMonster",
+      "prerequisiteQuestIds": [],
+      "reward": {
+        "type": "selectedCardEvolutionItem",
+        "amount": 1
+      },
+      "availableText": "진화 가능한 튜토리얼 동료 중 한 마리가 최대 레벨에 도달하면 보여줘. 그 동료에게 필요한 진화 재료를 연구 지원품으로 줄게.",
+      "activeText": "최대 레벨에 도달한 진화 가능 튜토리얼 동료를 골라 연구원에게 보여줘.",
+      "completedText": "{{monster}}의 성장을 확인했어. 약속한 진화 재료 {{item}}을 줄게. 진화의 숲에서 동료의 새로운 모습을 확인해봐."
+    },
+    {
+      "id": "craft-evolution-material",
+      "characterId": "scout",
+      "title": "탐사 보급품의 재활용",
+      "description": "달콤한 열매 1개와 반짝이는 돌 1개를 가져오면, 아직 재료를 받지 않은 튜토리얼 동료 한 종의 진화 촉매를 만들어줄게.",
+      "type": "craftSelectedEvolutionItem",
+      "repeatable": true,
+      "prerequisiteQuestIds": ["show-max-level-tutorial-monster"],
+      "ingredients": [
+        {
+          "itemId": "달콤한 열매",
+          "amount": 1
+        },
+        {
+          "itemId": "반짝이는 돌",
+          "amount": 1
+        }
+      ],
+      "reward": {
+        "type": "selectedCardEvolutionItem",
+        "amount": 1
+      },
+      "availableText": "첫 연구가 끝났어. 변방에서 열매와 반짝이는 돌을 각각 하나씩 모아오면, 아직 진화 재료를 받지 않은 튜토리얼 동료에게 맞춰 촉매를 만들어줄게.",
+      "activeText": "열매 1개와 반짝이는 돌 1개를 가져와. 재료를 받지 않은 진화 가능 튜토리얼 동료를 선택하면 그 동료의 진화 촉매를 만들어줄게.",
+      "completedText": "{{monster}}에게 맞는 촉매 {{item}}을 만들었어. 재료를 아껴 쓰면 다른 동료의 진화도 준비할 수 있어."
+    }
+  ],
+  "services": {
+    "regionGuideIntro": "탐사대가 확인한 지역별 아이템 획득 기록이야. 아이템은 표시된 맵의 아이템 칸에서 찾을 수 있어.",
+    "tacticsIntro": "훈련장에서 자주 나오는 질문을 모아둔 메모야. 원할 때 다시 읽어도 돼.",
+    "questBoardIntro": "각 담당자에게서 의뢰를 받거나 진행 상황을 확인할 수 있어. 완료 보고는 의뢰를 맡은 사람에게 해줘."
+  }
+}
