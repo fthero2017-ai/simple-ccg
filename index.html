@@ -1395,7 +1395,7 @@
     tutorialMode:false, tutorialStage:0, tutorialMapId:0, tutorialCompleted:false, tutorialSpeechOpen:false, tutorialAfterSpeech:null, tutorialDialogueLines:[], tutorialDialogueIndex:0, activeNotice:null,
     tutorialPlainStartingCount:0, tutorialPlainVisitedOutside:false, tutorialPlainWildNames:[],
     homeTownMode:false, hasVisitedHome:false,
-    guildProgress:{acceptedQuestIds:[],completedQuestIds:[],claimedEvolutionCardIds:[]},
+    guildProgress:{acceptedQuestIds:[],completedQuestIds:[],claimedEvolutionCardIds:[],rank:"미등록",battleWins:{},bossMapNumbers:[]},
     playerName:"여행자", lifePoints:3, lifeRecoveryAt:null
   };
 
@@ -1454,7 +1454,7 @@
   }
 
   function emptyGuildProgress() {
-    return {acceptedQuestIds:[],completedQuestIds:[],claimedEvolutionCardIds:[]};
+    return {acceptedQuestIds:[],completedQuestIds:[],claimedEvolutionCardIds:[],rank:"미등록",battleWins:{},bossMapNumbers:[]};
   }
 
   function normalizeGuildProgress(progress) {
@@ -1463,7 +1463,10 @@
     return {
       acceptedQuestIds:uniqueStrings(progress?.acceptedQuestIds).filter(id=>validQuestIds.has(id)),
       completedQuestIds:uniqueStrings(progress?.completedQuestIds).filter(id=>validQuestIds.has(id)),
-      claimedEvolutionCardIds:uniqueStrings(progress?.claimedEvolutionCardIds)
+      claimedEvolutionCardIds:uniqueStrings(progress?.claimedEvolutionCardIds),
+      rank:["미등록","견습","정식"].includes(progress?.rank)?progress.rank:"미등록",
+      battleWins:Object.fromEntries(Object.entries(progress?.battleWins||{}).filter(([key,value])=>/^\d+$/.test(key)&&Number.isInteger(value)&&value>=0).map(([key,value])=>[key,value])),
+      bossMapNumbers:Array.isArray(progress?.bossMapNumbers)?[...new Set(progress.bossMapNumbers.filter(value=>Number.isInteger(value)&&value>=5))]:[]
     };
   }
 
@@ -1938,7 +1941,9 @@
       }
       const itemEntries=Object.entries(stage.itemDrops||{});
       const itemCount=itemEntries.reduce((sum,[,count])=>sum+(Number.isInteger(count)&&count>0?count:0),0);
-      if (itemCount!==counts.item || itemEntries.some(([id,count])=>!ITEM_DATA.some(item=>item.id===id) || !Number.isInteger(count) || count<1)) {
+      if (Array.isArray(stage.fieldEvents)) {
+        if (stage.fieldEvents.length!==counts.item || stage.fieldEvents.some(event=>!event.id||!event.title||!event.story||!ITEM_DATA.some(item=>item.id===event.reward?.itemId)||!Number.isInteger(event.reward?.amount)||event.reward.amount<1||!Number.isFinite(event.reward?.gold)||event.condition?.type!=="battleWins"||!Number.isInteger(event.condition.amount)||event.condition.amount<1)) throw new Error(`${stage.name}의 fieldEvents 설정이 타일 수 또는 보상과 맞지 않습니다.`);
+      } else if (itemCount!==counts.item || itemEntries.some(([id,count])=>!ITEM_DATA.some(item=>item.id===id) || !Number.isInteger(count) || count<1)) {
         throw new Error(`${stage.name}의 itemDrops는 아이템 칸 수와 일치해야 하며 등록된 아이템만 사용해야 합니다.`);
       }
       const monsters=stage.monsters;
@@ -1974,11 +1979,11 @@
     if (characterIds.size!==GUILD_DATA.characters.length || GUILD_DATA.characters.some(character=>!character.id || !character.name || !character.title)) {
       throw new Error("guild.json의 인물 ID가 중복되었거나 이름/직책이 없습니다.");
     }
-    if (questIds.size!==GUILD_DATA.quests.length || GUILD_DATA.quests.some(quest=>!quest.id || !characterIds.has(quest.characterId) || !["showMaxLevelTutorialMonster","craftSelectedEvolutionItem"].includes(quest.type))) {
+    if (questIds.size!==GUILD_DATA.quests.length || GUILD_DATA.quests.some(quest=>!quest.id || !characterIds.has(quest.characterId) || !["showMaxLevelTutorialMonster","craftSelectedEvolutionItem","recordBattles","clearMapBossAndBattles"].includes(quest.type))) {
       throw new Error("guild.json의 의뢰 ID, 담당자 또는 의뢰 종류가 올바르지 않습니다.");
     }
     for (const quest of GUILD_DATA.quests) {
-      if ((quest.prerequisiteQuestIds||[]).some(id=>!questIds.has(id)) || quest.reward?.type!=="selectedCardEvolutionItem" || quest.reward.amount!==1) {
+      if ((quest.prerequisiteQuestIds||[]).some(id=>!questIds.has(id)) || !quest.reward?.type || ((quest.type==="showMaxLevelTutorialMonster"||quest.type==="craftSelectedEvolutionItem")&&(quest.reward.type!=="selectedCardEvolutionItem"||quest.reward.amount!==1)) || ((quest.type==="recordBattles"||quest.type==="clearMapBossAndBattles")&&(!quest.reward.rank||!Number.isInteger(quest.requiredBattles)||quest.requiredBattles<1))) {
         throw new Error(`${quest.id}의 선행 의뢰 또는 보상이 올바르지 않습니다.`);
       }
       for (const ingredient of quest.ingredients||[]) {
@@ -2019,8 +2024,12 @@
         remaining.slice(cursor,cursor+count).forEach(cell=>cell.event=event);
         cursor+=count;
       }
-      const itemQueue=shuffle(Object.entries(stage.itemDrops).flatMap(([id,count])=>Array(count).fill(id)));
-      shuffle(cells.filter(cell=>cell.event==="item")).forEach((cell,index)=>{cell.itemId=itemQueue[index];});
+      if (Array.isArray(stage.fieldEvents)) {
+        shuffle(cells.filter(cell=>cell.event==="item")).forEach((cell,index)=>{cell.event="field-event";cell.fieldEvent=stage.fieldEvents[index];});
+      } else {
+        const itemQueue=shuffle(Object.entries(stage.itemDrops).flatMap(([id,count])=>Array(count).fill(id)));
+        shuffle(cells.filter(cell=>cell.event==="item")).forEach((cell,index)=>{cell.itemId=itemQueue[index];});
+      }
       const wildPool=stage.monsters.wild;
       cells.filter(cell=>cell.event==="wild").forEach(cell=>{
         const spec=wildPool[Math.floor(Math.random()*wildPool.length)];
@@ -2144,13 +2153,13 @@
         "tutorial-rock":"🪨", "tutorial-foe":"⚔️", "tutorial-plain-mob":"⚔️",
         "tutorial-wild":"🤝", "wild":"🤝", "tutorial-nothing":"🌿", "nothing":"🌿",
         "tutorial-royal-castle":"🏰", "boss":"👑", "camp":"🏕️", "tutorial-duelist":"🧔",
-        "tutorial-candidate-duel":"🧔", "mob":"⚔️", "tutorial-evolution-lake":"🌳"
+        "tutorial-candidate-duel":"🧔", "mob":"⚔️", "tutorial-evolution-lake":"🌳", "field-event":"📜"
       };
       const completedKinds = {
         "tutorial-rock":"mob", "tutorial-foe":"mob", "tutorial-plain-mob":"mob",
         "tutorial-wild":"wild", "wild":"wild", "tutorial-nothing":"nothing", "nothing":"nothing",
         "tutorial-royal-castle":"boss", "boss":"boss", "camp":"camp", "tutorial-duelist":"mob",
-        "tutorial-candidate-duel":"mob", "mob":"mob", "tutorial-evolution-lake":"other"
+        "tutorial-candidate-duel":"mob", "mob":"mob", "tutorial-evolution-lake":"other", "field-event":"item"
       };
       return { icon:completedIcons[cell.event] || "✨", title:"탐험 완료", kind:completedKinds[cell.event] || "other" };
     }
@@ -2178,6 +2187,7 @@
     if (cell.event === "camp") return { icon:"🏕️", title:cell.resultText || "진지", kind:"camp" };
     if (cell.event === "mob") return { icon:"⚔️", title:cell.resultText || "몬스터 무리", kind:"mob" };
     if (cell.event === "wild") return { icon:cell.cleared ? "🤝" : "🐾", title:cell.resultText || "야생 조우", kind:"wild" };
+    if (cell.event === "field-event") return {icon:cell.cleared?"✅":"📜",title:cell.fieldEvent?.title||"현장 사건",kind:"item"};
     if (cell.event === "item") return { icon:"🎒", title:cell.resultText || "아이템 발견", kind:"item" };
     if (cell.event === "nothing") return { icon:"🌿", title:"평온한 숲", kind:"nothing" };
     return { icon:"✨", title:cell.resultText || "탐험 지점", kind:"other" };
@@ -2480,9 +2490,9 @@
     const ability=ABILITIES[card.name];
     if (ability) appendHomeDetailSection(detail,`특수 능력 · ${ability.skillName}`,ability.text);
     else appendHomeDetailSection(detail,"특수 능력","특수 능력은 없어. 기본 능력치로 싸우는 동료야.");
+    if (template.detailedDescription?.trim()) appendHomeDetailSection(detail,"상세 설명",template.detailedDescription);
 
-    const flavor=TUTORIAL_DIALOGUES.homeMonsters?.[card.name]?.text;
-    appendHomeDetailSection(detail,"플레이버",flavor?flavor.replaceAll("{{name}}",card.name).replaceAll("{{level}}",formatLevelLabel(card)):`${card.name}은(는) 아직 별도의 설정 기록이 없어. 앞으로 이곳에 동료의 배경과 성격을 담은 이야기를 추가할 수 있어.`);
+    appendHomeDetailSection(detail,"몬스터 설정",template.flavorText?.trim()||`${card.name}의 설정이 아직 등록되지 않았어.`);
 
     const evolutionSource=template.canEvolve&&template.evolvesInto?template:homeMonsterTemplates().find(entry=>entry.evolvesInto===card.name);
     if (!evolutionSource) appendHomeDetailSection(detail,"진화 정보","현재 등록된 진화 정보가 없어.");
@@ -2705,6 +2715,7 @@
       cell.cleared=true; drawMap(); return;
     }
     if (cell.event === "item" || cell.event === "tutorial-item") { collectFieldItem(cell); return; }
+    if (cell.event === "field-event") { triggerFieldEvent(cell); return; }
     if (cell.event === "nothing") {
       cell.cleared = true;
       cell.explorationComplete = true;
@@ -2969,6 +2980,29 @@
   function returnFromWildGift() {
     state.wildGiftContext=null;
     showMap();
+  }
+
+  function triggerFieldEvent(cell) {
+    const event=cell.fieldEvent;
+    if (!event || cell.cleared) return;
+    const progress=normalizeGuildProgress(state.guildProgress);
+    const wins=progress.battleWins[String(state.mapNumber)]||0;
+    const needed=event.condition?.amount||1;
+    const remaining=Math.max(0,needed-wins);
+    const content=makeGuildContent();
+    content.appendChild(makeGuildSection(event.title,event.story));
+    content.appendChild(makeGuildSection(remaining?"해결 조건":"사건 해결",remaining?`이 지역에서 몬스터 무리를 ${remaining}회 더 물리쳐야 해. (현재 ${wins}/${needed})`:"필요한 전투 기록을 갖췄어. 보상을 챙겨갈 수 있어."));
+    const actions=[guildButton("지도를 계속 탐험",closeModal)];
+    if (!remaining) actions.unshift(guildButton("사건 해결하고 보상 받기",()=>{
+      const item=ITEM_DATA.find(entry=>entry.id===event.reward.itemId);
+      if (!item) return;
+      state.itemInventory[item.id]=(state.itemInventory[item.id]||0)+event.reward.amount;
+      state.gold+=Math.max(0,Math.floor(event.reward.gold||0));
+      cell.cleared=true;cell.explorationComplete=true;cell.resultText=`${item.emoji} ${item.name} ×${event.reward.amount}`;
+      updateItemInventory();updateGoldUI();drawMap();saveGameState();closeModal();
+      showNotice("fieldEventResolved",{title:event.title,item:item.name,amount:event.reward.amount,gold:event.reward.gold||0},showMap);
+    }));
+    setGuildPanel(event.title,remaining?"사건의 단서를 찾았어. 조건을 채운 뒤 다시 들러봐.":event.completeText,content,actions);
   }
 
   function collectFieldItem(cell) {
@@ -4436,9 +4470,69 @@
     return before-after;
   }
 
-  function hasAbilityEffect(card,effect,legacyName) {
+  function getActiveBattleAbility(card) {
     const ability=ABILITIES[card?.name];
-    return ability?.effect===effect || (!ability && card?.name===legacyName);
+    if (!ability) return null;
+    const opponent=card===state.stagedPlayer ? state.stagedEnemy
+      : card===state.stagedEnemy ? state.stagedPlayer : null;
+    if (opponent && ABILITIES[opponent.name]?.effect==="abilityNullifier") return null;
+    return ability;
+  }
+
+  function hasAbilityEffect(card,effect,legacyName) {
+    const ability=getActiveBattleAbility(card);
+    return ability?.effect===effect || (!ABILITIES[card?.name] && card?.name===legacyName);
+  }
+
+  function activateAbilityNullifier(card, opponent, messages) {
+    if (getActiveBattleAbility(card)?.effect!=="abilityNullifier") return;
+    const opponentAbility=ABILITIES[opponent?.name];
+    announceAbility(card,opponentAbility
+      ? `${opponent.name}의 특수능력을 이번 1대1 전투 동안 무효화합니다.`
+      : `${opponent.name}은(는) 특수능력이 없어 봉인 효과가 적용되지 않습니다.`,messages);
+  }
+
+  function replaceStagedOpponentCard(owner, opponent, messages) {
+    if (getActiveBattleAbility(owner)?.effect!=="opponentCardReroll") return opponent;
+    let candidates=[];
+    if (owner===state.stagedPlayer) {
+      candidates=state.enemyCards.filter(card=>card!==opponent && card.currentHp>0);
+      if (state.mvpCard && state.mvpCard!==opponent && state.mvpCard.currentHp>0) candidates.push(state.mvpCard);
+    } else {
+      candidates=state.playerHand.filter(card=>card!==opponent && card.currentHp>0);
+    }
+    if (!candidates.length) {
+      announceAbility(owner,"상대의 대기 카드가 없어 교체하지 못했습니다.",messages);
+      return opponent;
+    }
+    const replacement=candidates[Math.floor(Math.random()*candidates.length)];
+    if (owner===state.stagedPlayer) {
+      const currentIndex=state.enemyCards.indexOf(opponent);
+      const replacementIndex=state.enemyCards.indexOf(replacement);
+      if (currentIndex>=0 && replacementIndex>=0) {
+        state.enemyCards[currentIndex]=replacement;
+        state.enemyCards[replacementIndex]=opponent;
+      } else if (currentIndex>=0 && state.mvpCard===replacement) {
+        state.enemyCards[currentIndex]=replacement;
+        state.mvpCard=opponent;
+        replacement.isMvp=false;
+        opponent.isMvp=true;
+      } else if (state.mvpCard===opponent && replacementIndex>=0) {
+        state.enemyCards[replacementIndex]=opponent;
+        state.mvpCard=replacement;
+        replacement.isMvp=true;
+        opponent.isMvp=false;
+      }
+      state.stagedEnemy=replacement;
+    } else {
+      const handIndex=state.playerHand.indexOf(replacement);
+      if (handIndex>=0) state.playerHand[handIndex]=opponent;
+      state.stagedPlayer=replacement;
+    }
+    replacement.revealed=true;
+    replacement.abilityNotice="";
+    announceAbility(owner,`상대가 세운 ${opponent.name}을(를) 대기 카드 ${replacement.name}(으)로 교체했습니다.`,messages);
+    return replacement;
   }
 
   function announceAbility(card, detail, messages) {
@@ -4451,7 +4545,7 @@
   }
 
   function activatePermeter(card, side, messages) {
-    const ability=ABILITIES[card.name];
+    const ability=getActiveBattleAbility(card);
     if (ability?.effect!=="handHeal") return;
     const hand = side === "player"
       ? state.playerHand
@@ -4490,7 +4584,7 @@
       : [...state.enemyCards, ...(state.mvpCard ? [state.mvpCard] : [])];
     // 적의 손패 목록에는 출전 카드도 남아 있으므로, 자신을 중복 집계하지 않습니다.
     const waiting = hand.filter(other => other !== card && other.currentHp > 0);
-    const ability=ABILITIES[card.name];
+    const ability=getActiveBattleAbility(card);
     const amount=ability?.amount||1;
     [card, ...waiting].forEach(other => {
       state.commandAttack.set(other, (state.commandAttack.get(other) || 0) + amount);
@@ -4501,7 +4595,7 @@
 
   function activatePreparation(card, messages) {
     if (!hasAbilityEffect(card,"preparation","바위등 수호상")) return;
-    const amount=ABILITIES[card.name]?.amount||1;
+    const amount=getActiveBattleAbility(card)?.amount||1;
     const heal = Math.min(amount, getCombatMaxHp(card) - card.currentHp);
     if (heal > 0) card.currentHp += heal;
     announceAbility(card, heal > 0 ? `자신의 체력을 ${heal} 회복했습니다.` : "이미 최대 체력입니다.", messages);
@@ -4509,21 +4603,21 @@
 
   function activateEnemySpeedSlow(card, opponent, messages) {
     if (!hasAbilityEffect(card,"enemySpeedSlow","바위 슬라임")) return;
-    const amount=ABILITIES[card.name]?.amount||1;
+    const amount=getActiveBattleAbility(card)?.amount||1;
     const reduced=adjustCombatSpeed(opponent,-amount);
     announceAbility(card,reduced>0?`전투 시작 시 적의 속도를 ${reduced} 낮춥니다.`:"적의 속도가 이미 0이라 더 낮아지지 않습니다.",messages);
   }
 
   function activateSlowAttackerOnDamage(target, attacker, damage, attackerArea, messages) {
     if (damage<=0 || !hasAbilityEffect(target,"slowAttackerOnHit","암반 슬라임")) return;
-    const amount=ABILITIES[target.name]?.amount||2;
+    const amount=getActiveBattleAbility(target)?.amount||2;
     const reduced=adjustCombatSpeed(attacker,-amount);
     announceAbility(target,reduced>0?`${attacker.name}에게 피해를 받아, 피해를 준 몬스터의 속도를 ${reduced} 낮춥니다.`:`${attacker.name}의 속도가 이미 0이라 더 낮아지지 않습니다.`,messages);
     refreshCardArea(attackerArea,attacker);
   }
 
   function activateBattleStartStats(card, opponent, messages) {
-    const ability=ABILITIES[card.name];
+    const ability=getActiveBattleAbility(card);
     if (!ability) return;
     if (ability.effect==="speedBonus") {
       const amount=ability.amount||1;
@@ -4548,13 +4642,13 @@
 
   function calculateCombatDamage(attacker,target,baseDamage,messages,normalAttack=true) {
     let bonus=0;
-    const attackAbility=ABILITIES[attacker.name];
+    const attackAbility=getActiveBattleAbility(attacker);
     if (normalAttack && attackAbility?.effect==="elementDamageBonus" && target.element===attackAbility.targetElement) {
       bonus=attackAbility.amount||1;
       announceAbility(attacker,`${target.element} 몬스터를 상대해 공격 피해 +${bonus}.`,messages);
     }
     let reduction=0;
-    const guardAbility=ABILITIES[target.name];
+    const guardAbility=getActiveBattleAbility(target);
     if (guardAbility?.effect==="elementDamageReduction" && attacker.element===guardAbility.sourceElement) {
       reduction=guardAbility.amount||1;
       announceAbility(target,`${attacker.element} 몬스터에게 받는 피해 -${reduction}.`,messages);
@@ -4565,17 +4659,27 @@
   async function battle() {
     if (state.phase !== "ready" || !state.stagedPlayer || !state.stagedEnemy) return;
     const gameId = state.gameId;
-    const player = state.stagedPlayer, enemy = state.stagedEnemy;
-    const lastMatch = { player, enemy };
-    const messages = [`${player.name} VS ${enemy.name}`];
+    let player = state.stagedPlayer, enemy = state.stagedEnemy;
+    const originalPlayer = player, originalEnemy = enemy;
+    const messages = [];
     state.phase = "battle";
+    player.abilityNotice = "";
+    enemy.abilityNotice = "";
+    enemy=replaceStagedOpponentCard(originalPlayer,enemy,messages);
+    if (state.stagedEnemy===originalEnemy) {
+      player=replaceStagedOpponentCard(originalEnemy,player,messages);
+    }
+    player=state.stagedPlayer;
+    enemy=state.stagedEnemy;
+    const lastMatch = { player, enemy };
+    messages.unshift(`${player.name} VS ${enemy.name}`);
     state.stagedPlayerIndex = null;
     $("battleButton").disabled = true;
     $("mapButton").disabled = true;
     $("playerStatus").textContent = "출전 중";
     $("actionLabel").textContent = "전투 중";
-    player.abilityNotice = "";
-    enemy.abilityNotice = "";
+    activateAbilityNullifier(player,enemy,messages);
+    activateAbilityNullifier(enemy,player,messages);
     activatePermeter(player, "player", messages);
     activatePermeter(enemy, "enemy", messages);
     activateJoker(player, enemy, messages);
@@ -4909,6 +5013,7 @@
     $("mapButton").disabled = true;
 
     if (state.eventType === "mob") {
+      const progress=normalizeGuildProgress(state.guildProgress);const key=String(state.mapNumber);progress.battleWins[key]=(progress.battleWins[key]||0)+1;state.guildProgress=progress;
       cell.resultText = `${state.encounterNames[0] || "몬스터"} 전투`;
     } else if (state.eventType === "camp") {
       cell.resultText = "진지 전투";
@@ -4923,6 +5028,7 @@
     }
 
     if (state.eventType === "boss") {
+      const progress=normalizeGuildProgress(state.guildProgress);if(!progress.bossMapNumbers.includes(state.mapNumber))progress.bossMapNumbers.push(state.mapNumber);state.guildProgress=progress;
       $("winnerText").textContent = "맵 보스 격파!";
       showMapAdvanceChoice();
     } else if (state.eventType === "tutorial-castle-exam") {
@@ -5518,6 +5624,7 @@
       const card=makeGuildSection(`${character?.emoji||"📜"} ${quest.title}`,quest.description,"guild-quest-card");
       card.appendChild(Object.assign(document.createElement("p"),{className:"guild-quest-status",textContent:"진행 중"}));
       card.appendChild(makeGuildSection("다음 단계",quest.activeText,"guild-section"));
+      if(["recordBattles","clearMapBossAndBattles"].includes(quest.type))card.appendChild(makeGuildSection("현재 기록",guildMilestoneStatus(quest,progress)));
       if (quest.type==="showMaxLevelTutorialMonster") {
         const candidates=getGuildEligibleCards();
         card.appendChild(makeGuildSection("보고 가능한 동료",candidates.length?`${candidates.length}종 준비됨 · ${candidates.map(monster=>monster.name).join(" · ")}`:"아직 조건을 갖춘 동료가 없어. 진화 가능한 튜토리얼 몬스터를 최대 레벨까지 성장시켜줘."));
@@ -5539,6 +5646,7 @@
     const content=makeGuildContent();
     content.appendChild(makeGuildSection(`${character.emoji||""} ${character.name} · ${character.title}`,character.intro));
     const actions=[guildButton("길드 첫 화면",openGuild)];
+    if (character.followup) content.appendChild(makeGuildSection("이어서",character.followup));
     if (character.service==="questBoard") {
       content.appendChild(makeGuildSection("의뢰 게시판",GUILD_DATA.services.questBoardIntro));
       for (const quest of GUILD_DATA.quests) {
@@ -5561,12 +5669,19 @@
     if (character.service==="regionGuide") {
       content.appendChild(makeGuildSection(character.guideTitle||"지역별 탐사 기록",GUILD_DATA.services.regionGuideIntro));
       for (const stage of ADVENTURE_MAPS.stages) {
-        const drops=Object.entries(stage.itemDrops||{}).map(([id,count])=>{
+        const drops=Array.isArray(stage.fieldEvents)?stage.fieldEvents.map(event=>{
+          const item=ITEM_DATA.find(entry=>entry.id===event.reward?.itemId);
+          return `${event.title}: ${item?.emoji||"📦"} ${item?.name||event.reward?.itemId} ×${event.reward?.amount||1}`;
+        }).join(" · "):Object.entries(stage.itemDrops||{}).map(([id,count])=>{
           const item=ITEM_DATA.find(entry=>entry.id===id);
           return `${item?.emoji||"📦"} ${id} ×${count}`;
-        }).join(" · ")||"기록된 아이템 없음";
-        content.appendChild(makeGuildSection(`제${stage.mapNumber}지역 · ${stage.name}`,`맵 크기 ${stage.width}×${stage.height}\n아이템 칸에서 찾을 수 있는 물건: ${drops}`,"guild-region-card"));
+        }).join(" · ")||"기록된 보상 없음";
+        content.appendChild(makeGuildSection(`제${stage.mapNumber}지역 · ${stage.name}`,`맵 크기 ${stage.width}×${stage.height}\n현장 사건과 보상: ${drops}`,"guild-region-card"));
       }
+    }
+    if (character.questIds?.length && character.id==="trainer") {
+      content.appendChild(makeGuildSection("현재 모험가 등급",normalizeGuildProgress(state.guildProgress).rank));
+      content.appendChild(makeGuildSection("등급 심사",GUILD_DATA.services.rankIntro||"전투 기록을 쌓아 승급에 도전해."));
     }
     if (character.service==="tactics") {
       content.appendChild(makeGuildSection("훈련 메모",GUILD_DATA.services.tacticsIntro));
@@ -5580,6 +5695,18 @@
     const tutorialNames=new Set(TUTORIAL_MONSTERS.wild.filter(base=>base.canEvolve&&base.evolutionItem).map(base=>base.name));
     return state.collection.filter(card=>tutorialNames.has(card.name) && card.canEvolve && card.evolutionItem &&
       card.level>=getMonsterMaxLevel(card) && !progress.claimedEvolutionCardIds.includes(card.id));
+  }
+
+  function guildMilestoneStatus(quest,progress=normalizeGuildProgress(state.guildProgress)) {
+    const wins=progress.battleWins[String(quest.mapNumber)]||0;
+    if(quest.type==="recordBattles")return `제${quest.mapNumber}지역 전투 ${Math.min(wins,quest.requiredBattles)}/${quest.requiredBattles}`;
+    if(quest.type==="clearMapBossAndBattles")return `제${quest.bossMapNumber}지역 보스 ${progress.bossMapNumbers.includes(quest.bossMapNumber)?"격파":"미격파"} · 제${quest.mapNumber}지역 전투 ${Math.min(wins,quest.requiredBattles)}/${quest.requiredBattles}`;
+    return "";
+  }
+  function guildMilestoneComplete(quest,progress=normalizeGuildProgress(state.guildProgress)) {
+    if(quest.type==="recordBattles")return (progress.battleWins[String(quest.mapNumber)]||0)>=quest.requiredBattles;
+    if(quest.type==="clearMapBossAndBattles")return progress.bossMapNumbers.includes(quest.bossMapNumber)&&(progress.battleWins[String(quest.mapNumber)]||0)>=quest.requiredBattles;
+    return false;
   }
 
   function openGuildQuest(questId,feedback="") {
@@ -5597,6 +5724,10 @@
     let actions=[guildButton("담당자에게 돌아가기",()=>openGuildCharacter(character.id))];
     if (active) {
       content.appendChild(makeGuildSection("진행 방법",quest.activeText,"guild-section"));
+      if(["recordBattles","clearMapBossAndBattles"].includes(quest.type)){
+        const done=guildMilestoneComplete(quest,progress);content.appendChild(makeGuildSection("현재 기록",guildMilestoneStatus(quest,progress)));
+        if(done) actions.unshift(guildButton("기록 보고하고 승급하기",()=>completeGuildMilestone(quest,character)));
+      }
       if (quest.type==="craftSelectedEvolutionItem") {
         const costs=(quest.ingredients||[]).map(ingredient=>{
           const item=ITEM_DATA.find(entry=>entry.id===ingredient.itemId);
@@ -5604,31 +5735,44 @@
         }).join(" · ");
         content.appendChild(makeGuildSection("필요한 재료",costs||"재료 없음"));
       }
-      const candidates=getGuildEligibleCards();
-      if (!candidates.length) content.appendChild(makeGuildSection("제출할 동료가 없어", "최대 레벨에 도달한 진화 가능 튜토리얼 동료 중 아직 길드 재료를 받지 않은 카드를 준비해줘."));
-      else {
-        const list=document.createElement("div"); list.className="guild-character-list";
-        for (const card of candidates) {
-          const button=document.createElement("button"); button.type="button"; button.className="guild-character-button";
-          const name=document.createElement("strong"); name.textContent=`${card.emoji||""} ${card.name}`;
-          const level=document.createElement("small"); level.textContent=`Lv.${card.level} · 보상 재료: ${card.evolutionItem}`;
-          button.append(name,level);
-          button.addEventListener("click",()=>completeGuildQuest(quest,character,card));
-          list.appendChild(button);
+      if(["showMaxLevelTutorialMonster","craftSelectedEvolutionItem"].includes(quest.type)) {
+        const candidates=getGuildEligibleCards();
+        if (!candidates.length) content.appendChild(makeGuildSection("제출할 동료가 없어", "최대 레벨에 도달한 진화 가능 튜토리얼 동료 중 아직 길드 재료를 받지 않은 카드를 준비해줘."));
+        else {
+          const list=document.createElement("div"); list.className="guild-character-list";
+          for (const card of candidates) {
+            const button=document.createElement("button"); button.type="button"; button.className="guild-character-button";
+            const name=document.createElement("strong"); name.textContent=`${card.emoji||""} ${card.name}`;
+            const level=document.createElement("small"); level.textContent=`Lv.${card.level} · 보상 재료: ${card.evolutionItem}`;
+            button.append(name,level);
+            button.addEventListener("click",()=>completeGuildQuest(quest,character,card));
+            list.appendChild(button);
+          }
+          content.appendChild(list);
         }
-        content.appendChild(list);
       }
     } else if (!completed && prerequisitesMet) {
       content.appendChild(makeGuildSection("의뢰 안내",quest.availableText,"guild-section"));
       actions.unshift(guildButton("의뢰 맡기",()=>{
         state.guildProgress=normalizeGuildProgress(state.guildProgress);
         if (!state.guildProgress.acceptedQuestIds.includes(quest.id)) state.guildProgress.acceptedQuestIds.push(quest.id);
-        saveGameState(); updateQuestButton(); openGuildQuest(quest.id,"의뢰를 맡았어. 조건을 갖춘 동료를 선택해 보고해줘.");
+        saveGameState(); updateQuestButton(); openGuildQuest(quest.id,["recordBattles","clearMapBossAndBattles"].includes(quest.type)?"의뢰를 맡았어. 필요한 전투 기록을 모은 뒤 하온에게 보고해줘.":"의뢰를 맡았어. 조건을 갖춘 동료를 선택해 보고해줘.");
       }));
     } else if (completed) {
       content.appendChild(makeGuildSection("의뢰 완료",quest.completedText.replace(/{{monster}}/g,"동료").replace(/{{item}}/g,"진화 재료")));
     }
     setGuildPanel(`${character?.emoji||"📜"} ${quest.title}`,feedback||quest.availableText,content,actions);
+  }
+
+  function completeGuildMilestone(quest,character) {
+    const progress=normalizeGuildProgress(state.guildProgress);
+    if(!progress.acceptedQuestIds.includes(quest.id)||!guildMilestoneComplete(quest,progress))return;
+    progress.acceptedQuestIds=progress.acceptedQuestIds.filter(id=>id!==quest.id);
+    if(!progress.completedQuestIds.includes(quest.id))progress.completedQuestIds.push(quest.id);
+    const ranks=["미등록","견습","정식"];
+    if(ranks.indexOf(quest.rankReward)>ranks.indexOf(progress.rank))progress.rank=quest.rankReward;
+    state.guildProgress=progress;saveGameState();updateQuestButton();
+    openGuildCharacter(character.id,quest.completedText);
   }
 
   function completeGuildQuest(quest,character,card) {

@@ -12,7 +12,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에픽"
+      "rarity": "에픽",
+      "detailedDescription": "전투 시작 시 상대가 수속성 몬스터라면 이 몬스터의 스피드가 1 증가합니다. 증가한 스피드는 해당 조우가 끝날 때까지 누적되어 유지됩니다.",
+      "flavorText": "햇볕이 잘 드는 꽃밭을 오가며 계절마다 가장 먼저 피는 꽃을 기억한다. 꽃가루 길을 따라가면 길 잃은 동물도 집으로 돌아올 수 있다고 믿는다."
     },
     {
       "name": "바위등 수호상",
@@ -26,7 +28,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "각 대결이 시작될 때 현재 체력을 1 회복합니다. 회복 후 체력이 최대 체력을 넘을 수는 없으며, 이미 최대 체력이라면 추가 회복이 발생하지 않습니다.",
+      "flavorText": "오래된 산길의 바위에 이끼와 광물이 겹겹이 쌓여 깨어난 수호상이다. 등에 새겨진 무늬는 이 산을 지나간 여러 세대의 발자국을 닮았다."
     },
     {
       "name": "그늘도둑벌레",
@@ -40,7 +44,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에인션트"
+      "rarity": "에인션트",
+      "detailedDescription": "일반 공격 시 이 몬스터의 스피드가 상대보다 높으면, 스피드 차이만큼 공격 피해가 증가합니다. 스피드가 같거나 낮으면 추가 피해가 없습니다.",
+      "flavorText": "반짝이는 것을 모으는 버릇 때문에 그늘도둑벌레라 불리지만, 모은 조각은 어두운 굴을 비추는 길표로 쓴다. 낯선 보물을 발견하면 먼저 냄새를 맡고 안전한지 살핀다."
     },
     {
       "name": "심연비늘룡",
@@ -54,7 +60,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에픽"
+      "rarity": "에픽",
+      "detailedDescription": "상대가 성속성 몬스터일 때 일반 공격으로 입히는 피해가 1 증가합니다. 다른 속성의 몬스터를 상대할 때는 추가 피해가 적용되지 않습니다.",
+      "flavorText": "깊은 협곡의 바람이 닿지 않는 틈에서 자란 작은 용이다. 비늘에는 별빛이 닿지 않는 곳의 푸른 어둠이 은은하게 비치며, 높은 곳의 소리를 누구보다 잘 듣는다."
     },
     {
       "name": "모래가시충",
@@ -68,7 +76,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "일반 공격으로 실제 피해를 받으면, 받은 피해량만큼 공격자에게 피해를 돌려줍니다. 피해를 받지 않았다면 발동하지 않으며, 반사 피해에는 일반 공격 보너스가 다시 적용되지 않습니다.",
+      "flavorText": "메마른 들판의 모래 아래에서 낮을 보내고 선선한 밤에만 모습을 드러낸다. 등껍질의 가시는 마른풀 사이로 들어오는 바람을 읽는 감각기관이기도 하다."
     },
     {
       "name": "솔숲늑대",
@@ -82,7 +92,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에픽"
+      "rarity": "에픽",
+      "detailedDescription": "상대가 풍속성 몬스터일 때 이 몬스터가 받는 피해가 1 감소합니다. 피해량은 0 미만으로 낮아지지 않습니다.",
+      "flavorText": "솔향이 짙은 숲의 가장자리를 조용히 순찰하는 늑대다. 무리를 떠나 혼자 걷는 일이 많지만, 위험을 알아차리면 반드시 동료가 있는 곳으로 돌아온다."
     },
     {
       "name": "새싹애벌레",
@@ -96,7 +108,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "",
+      "flavorText": "비가 내린 뒤 흙 속에서 깨어나 어린잎을 먹고 자란다. 지나간 자리에는 작은 싹이 돋아나 숲의 빈 곳을 천천히 초록으로 채운다."
     },
     {
       "name": "물방울 정령",
@@ -110,7 +124,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "각 대결이 끝날 때 이 몬스터가 생존해 있으면, 해당 대결에서 상대에게 실제로 입힌 피해의 총량만큼 체력을 회복합니다. 회복량은 최대 체력을 넘지 않습니다.",
+      "flavorText": "맑은 샘이 햇빛을 받아 반짝일 때 태어나는 작은 정령이다. 주변의 감정을 물결처럼 느끼며, 마음이 어지러운 이 곁에서는 잔잔한 빛을 띤다."
     },
     {
       "name": "밤껍질 알깨비",
@@ -124,7 +140,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에픽"
+      "rarity": "에픽",
+      "detailedDescription": "전투 시작 시 상대가 성속성 몬스터라면 이 몬스터의 스피드가 1 증가합니다. 조건을 만족하는 대결이 시작될 때마다 보너스가 적용되며, 증가한 스피드는 해당 조우가 끝날 때까지 누적됩니다.",
+      "flavorText": "밤에만 희미한 빛을 내는 알껍질에 오래된 기운이 깃들어 움직이기 시작했다. 아직 껍질 밖 세상을 잘 모르지만, 먼 곳에서 들려오는 소리를 꿈처럼 기억한다."
     },
     {
       "name": "잿불부족 전사",
@@ -138,7 +156,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "이 몬스터가 출전해 대결을 시작할 때마다 자신과 손패에 남아 있는 생존 아군의 공격력이 각각 1 증가합니다. 증가량은 같은 조우가 끝날 때까지 누적됩니다.",
+      "flavorText": "꺼지지 않는 불씨를 지키는 작은 부족에서 자랐다. 전투 경험은 많지 않아도 함께 움직이는 법을 중시하며, 동료의 기세가 꺾이지 않도록 곁을 지킨다."
     },
     {
       "name": "흑패 광대",
@@ -152,7 +172,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "대결 시작 시 상대 몬스터의 공격력과 현재 남은 체력의 수치를 서로 바꿉니다. 교환된 체력 수치는 최대 체력으로도 적용되며, 변경 사항은 해당 대결 동안 유지됩니다.",
+      "flavorText": "버려진 카드와 오래된 장난감이 쌓인 골목에서 나타났다는 수수께끼의 광대다. 사람들의 예상을 빗나가는 일을 좋아하지만, 약속과 동료애만큼은 장난으로 여기지 않는다."
     },
     {
       "name": "바람비단나방",
@@ -166,7 +188,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에픽"
+      "rarity": "에픽",
+      "detailedDescription": "상대가 수속성 몬스터일 때 일반 공격으로 입히는 피해가 1 증가합니다. 다른 속성의 몬스터를 상대할 때는 추가 피해가 적용되지 않습니다.",
+      "flavorText": "날개가 비단처럼 빛나는 나방으로, 바람에 실려 온 꽃향기를 따라 먼 거리를 여행한다. 날갯짓은 조용하지만 그 뒤에 남는 가루가 길 잃은 이에게 방향을 알려준다."
     },
     {
       "name": "뿌리잠식충",
@@ -180,7 +204,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "",
+      "flavorText": "땅속 깊이 뻗은 뿌리 사이를 누비며 숲의 오래된 기억을 모은다. 겉으로는 느긋해 보여도 땅의 울림이 달라지면 누구보다 먼저 변화를 알아챈다."
     },
     {
       "name": "빛등껍질 거북",
@@ -194,7 +220,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "대결 시작 시 손패에 남아 있는 아군 카드들의 체력을 각각 최대 3 회복합니다. 각 카드는 자신의 최대 체력을 넘어서 회복할 수 없습니다.",
+      "flavorText": "등껍질 안쪽에 낮 동안 모은 빛을 저장하는 거북이다. 해가 진 뒤에는 그 빛을 나누어 길을 밝히고, 서두르는 이들에게 천천히 가도 괜찮다는 것을 몸으로 보여준다."
     },
     {
       "name": "청류방울 정령",
@@ -208,7 +236,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "상대가 화속성 몬스터일 때 일반 공격으로 입히는 피해가 1 증가합니다. 다른 속성의 몬스터를 상대할 때는 추가 피해가 적용되지 않습니다.",
+      "flavorText": "바위 사이를 흐르는 맑은 개울에서 태어나 물길의 작은 변화도 놓치지 않는다. 물 위에 남은 흔적을 읽는 재주가 있어 숲의 숨은 샛길을 찾아내곤 한다."
     },
     {
       "name": "잎고치 잠복충",
@@ -222,7 +252,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에픽"
+      "rarity": "에픽",
+      "detailedDescription": "상대가 풍속성 몬스터일 때 이 몬스터가 받는 피해가 1 감소합니다. 피해량은 0 미만으로 낮아지지 않습니다.",
+      "flavorText": "넓은 잎을 엮어 만든 고치 속에서 조용히 주변을 살피며 때를 기다린다. 계절이 바뀌는 기척을 감지하면 가장 먼저 고치 밖으로 나와 새 길을 탐색한다."
     },
     {
       "name": "서리송곳니 사냥개",
@@ -236,14 +268,48 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에인션트"
+      "rarity": "에인션트",
+      "detailedDescription": "상대가 화속성 몬스터라면 이 몬스터의 공격력과 최대 체력이 각각 1 증가하고, 현재 체력도 1 회복됩니다. 증가한 능력치는 해당 조우가 끝날 때까지 누적됩니다.",
+      "flavorText": "첫서리가 내리는 북쪽 숲에서 무리를 지키며 자란 사냥개다. 눈 위에 남은 아주 희미한 흔적도 찾아내며, 추위 속에서 지친 동료 곁을 떠나지 않는다."
+    },
+    {
+      "name": "패운의 환영사",
+      "emoji": "🎴",
+      "atk": 3,
+      "hp": 4,
+      "spd": 2,
+      "element": "암속성",
+      "maxLevel": 10,
+      "canEvolve": false,
+      "evolutionItem": null,
+      "evolvesInto": null,
+      "tier": 2,
+      "rarity": "에인션트",
+      "detailedDescription": "전투 시작 시 상대가 세운 카드 대신 상대의 손패나 대기 중인 카드에서 생존한 카드 1장을 무작위로 선택해 출전시킵니다. 교체할 대기 카드가 없으면 효과가 발동하지 않습니다.",
+      "flavorText": "낡은 점괘패를 들고 나타나는 떠돌이 환영사다. 미래를 단정하기보다 가능성이 여러 갈래로 갈라지는 순간을 즐기며, 자신도 예상하지 못한 길을 택하곤 한다."
+    },
+    {
+      "name": "무음의 봉인령",
+      "emoji": "🔕",
+      "atk": 3,
+      "hp": 4,
+      "spd": 2,
+      "element": "성속성",
+      "maxLevel": 10,
+      "canEvolve": false,
+      "evolutionItem": null,
+      "evolvesInto": null,
+      "tier": 2,
+      "rarity": "에인션트",
+      "detailedDescription": "대결 시작 시 상대 몬스터의 특수능력을 해당 1대1 대결 동안 무효화합니다. 상대의 기본 능력치와 일반 공격에는 영향을 주지 않으며, 상대에게 특수능력이 없으면 효과가 적용되지 않습니다.",
+      "flavorText": "오래된 유적의 문장을 지키도록 만들어진 작은 봉인 정령이다. 위험한 기운이 깨어나면 주변의 소리를 잠재워 그 힘이 퍼지는 것을 막고, 임무가 끝나면 다시 고요 속으로 돌아간다."
     }
   ],
   "abilities": {
     "송곳침벌": {
       "title": "송곳침벌",
       "skillName": "돌풍",
-      "text": "수속성 몬스터 상대할 때 스피드 + 1",
+      "text": "수속성 상대 시 스피드 + 1.",
       "effect": "elementSpeedBonus",
       "targetElement": "수속성",
       "amount": 1
@@ -251,20 +317,20 @@
     "바위등 수호상": {
       "title": "바위등 수호상",
       "skillName": "전투 준비",
-      "text": "전투 시작 시 자신의 체력을 1 회복합니다.",
+      "text": "전투 시작 시 체력 1 회복.",
       "effect": "preparation",
       "amount": 1
     },
     "그늘도둑벌레": {
       "title": "그늘도둑벌레",
       "skillName": "선제 기습",
-      "text": "상대보다 빠르면 속도 차이만큼 공격 피해가 증가합니다.",
+      "text": "스피드 우위만큼 일반 공격 피해 증가.",
       "effect": "speedAmbush"
     },
     "심연비늘룡": {
       "title": "심연비늘룡",
       "skillName": "상성 간파",
-      "text": "성속성 몬스터 상대할 때 피해 + 1",
+      "text": "성속성 상대 시 피해 + 1.",
       "effect": "elementDamageBonus",
       "targetElement": "성속성",
       "amount": 1
@@ -272,13 +338,13 @@
     "모래가시충": {
       "title": "모래가시충",
       "skillName": "반격",
-      "text": "일반 공격으로 받은 피해를 상대에게 그대로 되돌립니다.",
+      "text": "일반 공격으로 받은 피해 반사.",
       "effect": "reflect"
     },
     "솔숲늑대": {
       "title": "솔숲늑대",
       "skillName": "버팀",
-      "text": "풍속성 몬스터에게 받는 피해 - 1",
+      "text": "풍속성에게 받는 피해 - 1.",
       "effect": "elementDamageReduction",
       "sourceElement": "풍속성",
       "amount": 1
@@ -286,13 +352,13 @@
     "물방울 정령": {
       "title": "물방울 정령",
       "skillName": "체력 흡수",
-      "text": "전투 후 살아 있다면 입힌 피해만큼 체력을 회복합니다.",
+      "text": "전투 후 생존 시, 입힌 피해만큼 체력 회복.",
       "effect": "damageRecovery"
     },
     "밤껍질 알깨비": {
       "title": "밤껍질 알깨비",
       "skillName": "돌풍",
-      "text": "성속성 몬스터 상대할 때 스피드 + 1",
+      "text": "성속성 상대 시 스피드 + 1.",
       "effect": "elementSpeedBonus",
       "targetElement": "성속성",
       "amount": 1
@@ -300,20 +366,20 @@
     "잿불부족 전사": {
       "title": "잿불부족 전사",
       "skillName": "전투 지휘",
-      "text": "출전해 싸울 때마다 자신과 아군 손패의 공격력 +1.",
+      "text": "출전 시 자신과 손패 아군 공격력 + 1.",
       "effect": "commander",
       "amount": 1
     },
     "흑패 광대": {
       "title": "흑패 광대",
       "skillName": "운명 교환",
-      "text": "전투 시작 시 상대의 공격력과 남은 체력을 바꿉니다.",
+      "text": "전투 시작 시 상대 공격력과 남은 체력 교환.",
       "effect": "jokerSwap"
     },
     "바람비단나방": {
       "title": "바람비단나방",
       "skillName": "상성 간파",
-      "text": "수속성 몬스터 상대할 때 피해 + 1",
+      "text": "수속성 상대 시 피해 + 1.",
       "effect": "elementDamageBonus",
       "targetElement": "수속성",
       "amount": 1
@@ -321,14 +387,14 @@
     "빛등껍질 거북": {
       "title": "빛등껍질 거북",
       "skillName": "수호의 손길",
-      "text": "전투 시작 시 자기 손패의 카드들을 각각 3 회복합니다.",
+      "text": "전투 시작 시 손패 아군 체력 3 회복.",
       "effect": "handHeal",
       "amount": 3
     },
     "청류방울 정령": {
       "title": "청류방울 정령",
       "skillName": "상성 간파",
-      "text": "화속성 몬스터 상대할 때 피해 + 1",
+      "text": "화속성 상대 시 피해 + 1.",
       "effect": "elementDamageBonus",
       "targetElement": "화속성",
       "amount": 1
@@ -336,7 +402,7 @@
     "잎고치 잠복충": {
       "title": "잎고치 잠복충",
       "skillName": "버팀",
-      "text": "풍속성 몬스터에게 받는 피해 - 1",
+      "text": "풍속성에게 받는 피해 - 1.",
       "effect": "elementDamageReduction",
       "sourceElement": "풍속성",
       "amount": 1
@@ -344,7 +410,7 @@
     "서리송곳니 사냥개": {
       "title": "서리송곳니 사냥개",
       "skillName": "거대화",
-      "text": "화속성 몬스터 상대할 때 공격력/체력 + 1",
+      "text": "화속성 상대 시 공격력·체력 + 1.",
       "effect": "elementStatBonus",
       "targetElement": "화속성",
       "amount": 1
@@ -352,27 +418,27 @@
     "바위 슬라임": {
       "title": "바위 슬라임",
       "skillName": "느려져라",
-      "text": "전투 시작 시 적의 속도를 1 낮춥니다.",
+      "text": "전투 시작 시 적 스피드 - 1.",
       "effect": "enemySpeedSlow",
       "amount": 1
     },
     "암반 슬라임": {
       "title": "암반 슬라임",
       "skillName": "느려져라!",
-      "text": "전투 시작 시 적의 속도를 2 낮춥니다.",
+      "text": "전투 시작 시 적 스피드 - 2.",
       "effect": "enemySpeedSlow",
       "amount": 2
     },
     "덤불뿔": {
       "title": "덤불뿔",
       "skillName": "선제 기습",
-      "text": "상대보다 빠르면 속도 차이만큼 공격 피해가 증가합니다.",
+      "text": "스피드 우위만큼 일반 공격 피해 증가.",
       "effect": "speedAmbush"
     },
     "돌가시 수호자": {
       "title": "돌가시 수호자",
       "skillName": "버팀",
-      "text": "풍속성 몬스터에게 받는 피해 - 1",
+      "text": "풍속성에게 받는 피해 - 1.",
       "effect": "elementDamageReduction",
       "sourceElement": "풍속성",
       "amount": 1
@@ -380,46 +446,46 @@
     "밤안개 정령": {
       "title": "밤안개 정령",
       "skillName": "체력 흡수",
-      "text": "전투에서 살아남으면 입힌 피해만큼 체력을 회복합니다.",
+      "text": "전투 후 생존 시, 입힌 피해만큼 체력 회복.",
       "effect": "damageRecovery"
     },
     "달늪개구리": {
       "title": "달늪개구리",
       "skillName": "전투 준비",
-      "text": "전투 시작 시 자신의 체력을 1 회복합니다.",
+      "text": "전투 시작 시 체력 1 회복.",
       "effect": "preparation",
       "amount": 1
     },
     "엉겅퀴 폴짝이": {
       "title": "엉겅퀴 폴짝이",
       "skillName": "스피디",
-      "text": "전투 시작 시 스피드 + 1",
+      "text": "전투 시작 시 스피드 + 1.",
       "effect": "speedBonus",
       "amount": 1
     },
     "황혼등불": {
       "title": "황혼등불",
       "skillName": "흐려짐",
-      "text": "전투 시 파괴되면 카드를 한장 뽑습니다.",
+      "text": "전투에서 쓰러질 때 카드 1장 뽑기.",
       "effect": "drawOnDefeat",
       "amount": 1
     },
     "고사리 숲꼬마": {
       "title": "고사리 숲꼬마",
       "skillName": "반격",
-      "text": "일반 공격으로 받은 피해를 상대에게 그대로 되돌립니다.",
+      "text": "일반 공격으로 받은 피해 반사.",
       "effect": "reflect"
     },
     "가시군주 베스": {
       "title": "가시군주 베스",
       "skillName": "선제 기습",
-      "text": "상대보다 빠르면 속도 차이만큼 공격 피해가 증가합니다.",
+      "text": "스피드 우위만큼 일반 공격 피해 증가.",
       "effect": "speedAmbush"
     },
     "브램블록": {
       "title": "브램블록",
       "skillName": "버팀",
-      "text": "풍속성 몬스터에게 받는 피해 - 2",
+      "text": "풍속성에게 받는 피해 - 2.",
       "effect": "elementDamageReduction",
       "sourceElement": "풍속성",
       "amount": 2
@@ -427,35 +493,47 @@
     "녹스루미": {
       "title": "녹스루미",
       "skillName": "체력 흡수",
-      "text": "전투에서 살아남으면 입힌 피해만큼 체력을 회복합니다.",
+      "text": "전투 후 생존 시, 입힌 피해만큼 체력 회복.",
       "effect": "damageRecovery"
     },
     "월소택 미렐": {
       "title": "월소택 미렐",
       "skillName": "전투 준비",
-      "text": "전투 시작 시 자신의 체력을 2 회복합니다.",
+      "text": "전투 시작 시 체력 2 회복.",
       "effect": "preparation",
       "amount": 2
     },
     "엉겅퀸 점퍼": {
       "title": "엉겅퀸 점퍼",
       "skillName": "스피디",
-      "text": "전투 시작 시 스피드 + 1",
+      "text": "전투 시작 시 스피드 + 1.",
       "effect": "speedBonus",
       "amount": 1
     },
     "황혼등 글로움": {
       "title": "황혼등 글로움",
       "skillName": "흐려짐",
-      "text": "전투 시 파괴되면 카드를 한장 뽑습니다.",
+      "text": "전투에서 쓰러질 때 카드 1장 뽑기.",
       "effect": "drawOnDefeat",
       "amount": 1
     },
     "양치숲 노글": {
       "title": "양치숲 노글",
       "skillName": "반격",
-      "text": "일반 공격으로 받은 피해를 상대에게 그대로 되돌립니다.",
+      "text": "일반 공격으로 받은 피해 반사.",
       "effect": "reflect"
+    },
+    "패운의 환영사": {
+      "title": "패운의 환영사",
+      "skillName": "패 뒤집기",
+      "text": "전투 시작 시 대기 카드가 있으면 상대 카드 무작위 교체.",
+      "effect": "opponentCardReroll"
+    },
+    "무음의 봉인령": {
+      "title": "무음의 봉인령",
+      "skillName": "능력 봉인",
+      "text": "전투 시작 시 상대 특수능력 봉인.",
+      "effect": "abilityNullifier"
     }
   },
   "tutorialMonsters": {
@@ -472,7 +550,9 @@
         "evolutionItem": null,
         "evolvesInto": "암반 슬라임",
         "tier": null,
-        "rarity": null
+        "rarity": null,
+        "detailedDescription": "전투 시작 시 상대 몬스터의 스피드를 1 낮춥니다. 스피드는 0보다 낮아지지 않으며, 낮아진 수치는 해당 조우 동안 유지됩니다.",
+        "flavorText": "동굴 깊은 곳의 따뜻한 암반에서 태어난 작은 슬라임이다. 낯선 이를 경계하기보다 먼저 곁을 맴돌며, 한번 동료로 받아들인 존재 앞에서는 용감하게 길을 막아선다."
       }
     ],
     "obstacles": [
@@ -487,7 +567,9 @@
         "canEvolve": false,
         "evolutionItem": null,
         "evolvesInto": null,
-        "rarity": null
+        "rarity": null,
+        "detailedDescription": "",
+        "flavorText": "오랜 세월 동굴 입구를 막고 있던 커다란 바위다. 빗물과 발자국에 깎인 표면에는 이곳을 지나간 모험가들의 흔적이 희미하게 남아 있다."
       }
     ],
     "wild": [
@@ -503,7 +585,9 @@
         "evolutionItem": "가시덤불 심장",
         "evolvesInto": "가시군주 베스",
         "tier": 1,
-        "rarity": "노멀"
+        "rarity": "노멀",
+        "detailedDescription": "일반 공격 시 이 몬스터의 스피드가 상대보다 높으면, 스피드 차이만큼 공격 피해가 증가합니다. 스피드가 같거나 낮으면 추가 피해가 없습니다.",
+        "flavorText": "가시덤불 사이에서 열매를 찾아 먹는 작은 뿔짐승이다. 소란스러운 곳에서는 몸을 숨기지만, 익숙해지면 앞장서서 안전한 풀숲길을 찾아낸다."
       },
       {
         "name": "돌가시 수호자",
@@ -517,7 +601,9 @@
         "evolutionItem": "철가시 씨앗",
         "evolvesInto": "브램블록",
         "tier": 1,
-        "rarity": "노멀"
+        "rarity": "노멀",
+        "detailedDescription": "상대가 풍속성 몬스터일 때 이 몬스터가 받는 피해가 1 감소합니다. 피해량은 0 미만으로 낮아지지 않습니다.",
+        "flavorText": "평원과 숲이 맞닿은 경계에서 자라난 가시 달린 수호자다. 작은 생명체들이 쉬어갈 그늘을 지키며, 위협이 다가오면 단단한 몸으로 길을 막는다."
       },
       {
         "name": "밤안개 정령",
@@ -531,7 +617,9 @@
         "evolutionItem": "달빛 재",
         "evolvesInto": "녹스루미",
         "tier": 1,
-        "rarity": "노멀"
+        "rarity": "노멀",
+        "detailedDescription": "각 대결이 끝날 때 이 몬스터가 생존해 있으면, 해당 대결에서 상대에게 실제로 입힌 피해의 총량만큼 체력을 회복합니다. 회복량은 최대 체력을 넘지 않습니다.",
+        "flavorText": "해 질 무렵 풀잎 사이에 내려앉은 안개가 모여 태어난 정령이다. 밤길에 흩어진 작은 빛을 모아 두었다가, 길을 잃은 여행자 주변에 조용히 띄워준다."
       },
       {
         "name": "달늪개구리",
@@ -545,7 +633,9 @@
         "evolutionItem": "달빛 갈대",
         "evolvesInto": "월소택 미렐",
         "tier": 1,
-        "rarity": "노멀"
+        "rarity": "노멀",
+        "detailedDescription": "각 대결이 시작될 때 현재 체력을 1 회복합니다. 회복 후 체력이 최대 체력을 넘을 수는 없으며, 이미 최대 체력이라면 추가 회복이 발생하지 않습니다.",
+        "flavorText": "달빛이 고인 늪에서 노래를 익힌 개구리다. 물결의 높낮이로 날씨와 주변의 움직임을 읽으며, 비가 오기 전이면 갈대 사이에서 낮은 울음소리를 낸다."
       },
       {
         "name": "엉겅퀴 폴짝이",
@@ -559,7 +649,9 @@
         "evolutionItem": "햇살 씨앗",
         "evolvesInto": "엉겅퀸 점퍼",
         "tier": 1,
-        "rarity": "노멀"
+        "rarity": "노멀",
+        "detailedDescription": "각 대결이 시작될 때 스피드가 1 증가합니다. 증가한 스피드는 해당 조우가 끝날 때까지 누적되어 유지됩니다.",
+        "flavorText": "엉겅퀴밭에 사는 작고 재빠른 초식동물이다. 위험을 느끼면 가시덤불 위를 연달아 뛰어넘어 사라지고, 안전해지면 처음 있던 자리로 돌아와 주변을 살핀다."
       },
       {
         "name": "황혼등불",
@@ -573,7 +665,9 @@
         "evolutionItem": "황혼 등불",
         "evolvesInto": "황혼등 글로움",
         "tier": 1,
-        "rarity": "노멀"
+        "rarity": "노멀",
+        "detailedDescription": "이 몬스터가 전투에서 쓰러지면 카드 1장을 뽑습니다. 덱에 남은 카드가 없으면 카드를 뽑을 수 없습니다.",
+        "flavorText": "해가 지고 난 뒤 숲길에 하나둘 켜지는 신비한 등불이다. 몸속에 모은 희미한 불빛으로 어두운 곳을 밝히며, 여러 개가 모이면 작은 행렬을 이루어 밤길을 안내한다."
       },
       {
         "name": "고사리 숲꼬마",
@@ -587,7 +681,9 @@
         "evolutionItem": "고사리 왕관",
         "evolvesInto": "양치숲 노글",
         "tier": 1,
-        "rarity": "노멀"
+        "rarity": "노멀",
+        "detailedDescription": "일반 공격으로 실제 피해를 받으면, 받은 피해량만큼 공격자에게 피해를 돌려줍니다. 피해를 받지 않았다면 발동하지 않으며, 반사 피해에는 일반 공격 보너스가 다시 적용되지 않습니다.",
+        "flavorText": "고사리 잎 아래에 굴을 파고 사는 작고 부지런한 숲짐승이다. 몸을 둥글게 말면 가시가 방패처럼 펼쳐져, 어린 새싹과 숲속 보금자리를 지켜낸다."
       },
       {
         "name": "수정깃 새",
@@ -601,7 +697,9 @@
         "evolutionItem": "프리즘 깃",
         "evolvesInto": "수정깃 퀼럼",
         "tier": 1,
-        "rarity": "노멀"
+        "rarity": "노멀",
+        "detailedDescription": "",
+        "flavorText": "깃털 끝이 수정처럼 빛나는 야행성 새다. 바람을 타고 높은 곳을 돌며 지형을 살피고, 발견한 안전한 길을 짧은 울음으로 무리에게 전한다."
       }
     ]
   },
@@ -618,7 +716,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": null,
-      "rarity": "에인션트"
+      "rarity": "에인션트",
+      "detailedDescription": "전투 시작 시 상대 몬스터의 스피드를 2 낮춥니다. 스피드는 0보다 낮아지지 않으며, 낮아진 수치는 해당 조우 동안 유지됩니다.",
+      "flavorText": "바위 슬라임이 여러 모험을 거치며 암반의 기운을 받아 단단해진 모습이다. 예전보다 묵직해졌지만 동료를 지키려는 마음은 그대로여서, 위험 앞에서는 먼저 나선다."
     },
     {
       "name": "가시군주 베스",
@@ -632,7 +732,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에픽"
+      "rarity": "에픽",
+      "detailedDescription": "일반 공격 시 이 몬스터의 스피드가 상대보다 높으면, 스피드 차이만큼 공격 피해가 증가합니다. 스피드가 같거나 낮으면 추가 피해가 없습니다.",
+      "flavorText": "덤불뿔이 숲의 가시와 오랜 경험을 받아들여 성장한 모습이다. 무작정 가시를 세우지 않고, 지켜야 할 이가 있을 때에만 길목을 막아선다."
     },
     {
       "name": "브램블록",
@@ -646,7 +748,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에픽"
+      "rarity": "에픽",
+      "detailedDescription": "상대가 풍속성 몬스터일 때 이 몬스터가 받는 피해가 2 감소합니다. 피해량은 0 미만으로 낮아지지 않습니다.",
+      "flavorText": "돌가시 수호자가 깊은 숲의 나무뿌리와 바위의 힘을 두른 거대한 수호체다. 천천히 움직이지만 한번 자리를 잡으면 숲의 경계를 쉽게 내주지 않는다."
     },
     {
       "name": "녹스루미",
@@ -660,7 +764,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "각 대결이 끝날 때 이 몬스터가 생존해 있으면, 해당 대결에서 상대에게 실제로 입힌 피해의 총량만큼 체력을 회복합니다. 회복량은 최대 체력을 넘지 않습니다.",
+      "flavorText": "밤안개 정령이 달빛과 어둠의 기운을 품고 성장한 모습이다. 어둠을 두려워하지 않고 밤마다 길에 남은 생명의 흔적을 찾아 희미한 빛으로 되살린다."
     },
     {
       "name": "월소택 미렐",
@@ -674,7 +780,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에인션트"
+      "rarity": "에인션트",
+      "detailedDescription": "각 대결이 시작될 때 현재 체력을 2 회복합니다. 회복 후 체력이 최대 체력을 넘을 수는 없으며, 이미 최대 체력이라면 추가 회복이 발생하지 않습니다.",
+      "flavorText": "달늪개구리가 오래된 습지의 물결과 교감해 성장한 정령 사냥꾼이다. 늪을 해치는 기척을 먼저 알아차리고, 고요한 물빛으로 동료가 다시 일어설 힘을 보탠다."
     },
     {
       "name": "엉겅퀸 점퍼",
@@ -688,7 +796,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "각 대결이 시작될 때 스피드가 1 증가합니다. 증가한 스피드는 해당 조우가 끝날 때까지 누적되어 유지됩니다.",
+      "flavorText": "엉겅퀴 폴짝이가 긴 여행 끝에 도약의 요령을 터득한 모습이다. 가시밭과 바위틈을 가볍게 넘나들며, 누구보다 먼저 앞길의 위험을 살핀다."
     },
     {
       "name": "황혼등 글로움",
@@ -702,7 +812,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "레어"
+      "rarity": "레어",
+      "detailedDescription": "이 몬스터가 전투에서 쓰러지면 카드 1장을 뽑습니다. 덱에 남은 카드가 없으면 카드를 뽑을 수 없습니다.",
+      "flavorText": "황혼등불이 밤의 빛을 충분히 모아 더욱 선명해진 모습이다. 혼자 밝게 빛나기보다 작은 불빛을 주변에 나누어, 어두운 곳에서도 무리가 흩어지지 않게 한다."
     },
     {
       "name": "양치숲 노글",
@@ -716,7 +828,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에픽"
+      "rarity": "에픽",
+      "detailedDescription": "일반 공격으로 실제 피해를 받으면, 받은 피해량만큼 공격자에게 피해를 돌려줍니다. 피해를 받지 않았다면 발동하지 않으며, 반사 피해에는 일반 공격 보너스가 다시 적용되지 않습니다.",
+      "flavorText": "고사리 숲꼬마가 양치식물의 무성한 숲에서 단단히 성장한 모습이다. 두꺼운 잎과 가시를 방패처럼 펼쳐 어린 생명들이 자랄 자리를 지켜낸다."
     },
     {
       "name": "수정깃 퀼럼",
@@ -730,7 +844,9 @@
       "evolutionItem": null,
       "evolvesInto": null,
       "tier": 2,
-      "rarity": "에인션트"
+      "rarity": "에인션트",
+      "detailedDescription": "",
+      "flavorText": "수정깃 새가 바람과 빛을 오래 받아 깃털을 다듬은 모습이다. 날개에 맺힌 빛으로 멀리 있는 길을 비추며, 여행자들이 함께 나아갈 방향을 찾아준다."
     }
   ]
 }

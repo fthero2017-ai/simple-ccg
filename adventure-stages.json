@@ -17,11 +17,6 @@
         "camp": 1,
         "boss": 1
       },
-      "itemDrops": {
-        "달콤한 열매": 3,
-        "반짝이는 돌": 2,
-        "붕대": 2
-      },
       "monsters": {
         "wild": [
           {
@@ -107,7 +102,114 @@
           }
         }
       },
-      "battleGoldReward": 15
+      "battleGoldReward": 15,
+      "fieldEvents": [
+        {
+          "id": "bee-nest",
+          "title": "벌 둥지의 소동",
+          "story": "부러진 가지 사이에서 벌 떼가 둥지를 지키고 있어. 둥지 아래 떨어진 꿀주머니를 꺼내려면 벌들을 먼저 진정시켜야 해.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "달콤한 열매",
+            "amount": 1,
+            "gold": 8
+          },
+          "completeText": "벌 둥지의 소동 사건을 해결했어. 보상으로 달콤한 열매 1개와 8G를 얻었어."
+        },
+        {
+          "id": "old-waystone",
+          "title": "낡은 표석",
+          "story": "이끼 낀 표석에는 옛 탐사대의 표식이 남아 있어. 주변의 몬스터를 한 무리 정리하면 표식 아래 숨겨 둔 보급품을 찾을 수 있을 것 같아.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "반짝이는 돌",
+            "amount": 1,
+            "gold": 8
+          },
+          "completeText": "낡은 표석 사건을 해결했어. 보상으로 반짝이는 돌 1개와 8G를 얻었어."
+        },
+        {
+          "id": "watch-post",
+          "title": "무너진 초소",
+          "story": "초소의 경보종이 바람에 흔들리며 울리고 있어. 근처의 위협을 물리치면 초소 안의 붕대를 챙길 수 있겠어.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "붕대",
+            "amount": 1,
+            "gold": 8
+          },
+          "completeText": "무너진 초소 사건을 해결했어. 보상으로 붕대 1개와 8G를 얻었어."
+        },
+        {
+          "id": "thorn-cache",
+          "title": "가시덤불 보급함",
+          "story": "가시 사이에 작은 나무 상자가 끼어 있어. 상자를 열려면 주변을 배회하는 적을 먼저 물리쳐야 해.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "달콤한 열매",
+            "amount": 1,
+            "gold": 8
+          },
+          "completeText": "가시덤불 보급함 사건을 해결했어. 보상으로 달콤한 열매 1개와 8G를 얻었어."
+        },
+        {
+          "id": "broken-sign",
+          "title": "부러진 길잡이 표지",
+          "story": "표지판 조각에 누군가 남긴 탐사 표식이 있어. 몬스터 한 무리를 지나쳐 길을 확인하면 바닥의 반짝이는 돌을 발견할 수 있어.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "반짝이는 돌",
+            "amount": 1,
+            "gold": 8
+          },
+          "completeText": "부러진 길잡이 표지 사건을 해결했어. 보상으로 반짝이는 돌 1개와 8G를 얻었어."
+        },
+        {
+          "id": "lost-bandage",
+          "title": "버려진 야영지",
+          "story": "급히 떠난 야영지에 약품 주머니가 남아 있어. 근처를 지키는 몬스터를 물리치고 가져가자.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "붕대",
+            "amount": 1,
+            "gold": 8
+          },
+          "completeText": "버려진 야영지 사건을 해결했어. 보상으로 붕대 1개와 8G를 얻었어."
+        },
+        {
+          "id": "scout-trail",
+          "title": "탐사대의 흔적",
+          "story": "나무껍질에 새겨진 화살표가 오래된 샘터를 가리켜. 이 지역에서 전투를 마치고 돌아오면 샘가의 열매를 챙길 수 있을 거야.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "달콤한 열매",
+            "amount": 1,
+            "gold": 8
+          },
+          "completeText": "탐사대의 흔적 사건을 해결했어. 보상으로 달콤한 열매 1개와 8G를 얻었어."
+        }
+      ]
     },
     {
       "mapNumber": 6,
@@ -124,11 +226,6 @@
         "mob": 9,
         "camp": 2,
         "boss": 1
-      },
-      "itemDrops": {
-        "달콤한 열매": 2,
-        "붕대": 1,
-        "반짝이는 돌": 1
       },
       "monsters": {
         "wild": [
@@ -215,7 +312,69 @@
           }
         }
       },
-      "battleGoldReward": 20
+      "battleGoldReward": 20,
+      "fieldEvents": [
+        {
+          "id": "thorn-path",
+          "title": "가시길 열기",
+          "story": "좁은 길을 가시덤불이 막고 있어. 이 지역의 몬스터를 물리치면 안전한 통로가 열리고 열매를 얻을 수 있어.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "달콤한 열매",
+            "amount": 1,
+            "gold": 10
+          },
+          "completeText": "가시길 열기 사건을 해결했어. 보상으로 달콤한 열매 1개와 10G를 얻었어."
+        },
+        {
+          "id": "outpost-crate",
+          "title": "전초기지 보급함",
+          "story": "버려진 전초기지의 상자에서 붕대 냄새가 나. 주변의 경계병을 물리치고 보급품을 챙기자.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "붕대",
+            "amount": 1,
+            "gold": 10
+          },
+          "completeText": "전초기지 보급함 사건을 해결했어. 보상으로 붕대 1개와 10G를 얻었어."
+        },
+        {
+          "id": "boundary-stone",
+          "title": "경계석",
+          "story": "돌에 새겨진 문양은 오래된 길드 표식이야. 지역의 적을 한 무리 정리하면 표식 안쪽의 반짝이는 돌이 드러날 거야.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "반짝이는 돌",
+            "amount": 1,
+            "gold": 10
+          },
+          "completeText": "경계석 사건을 해결했어. 보상으로 반짝이는 돌 1개와 10G를 얻었어."
+        },
+        {
+          "id": "snared-pack",
+          "title": "걸린 탐사 배낭",
+          "story": "배낭이 가시덩굴에 걸려 있어. 주변을 정리하고 꺼내면 누군가 남겨 둔 열매를 찾을 수 있어.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "달콤한 열매",
+            "amount": 1,
+            "gold": 10
+          },
+          "completeText": "걸린 탐사 배낭 사건을 해결했어. 보상으로 달콤한 열매 1개와 10G를 얻었어."
+        }
+      ]
     },
     {
       "mapNumber": 7,
@@ -232,12 +391,6 @@
         "mob": 8,
         "camp": 2,
         "boss": 1
-      },
-      "itemDrops": {
-        "달콤한 열매": 1,
-        "붕대": 1,
-        "반짝이는 돌": 1,
-        "달빛 갈대": 1
       },
       "monsters": {
         "wild": [
@@ -328,7 +481,69 @@
           }
         }
       },
-      "battleGoldReward": 25
+      "battleGoldReward": 25,
+      "fieldEvents": [
+        {
+          "id": "mist-lantern",
+          "title": "안개 등불",
+          "story": "꺼진 등불이 늪 안개 속에서 희미하게 흔들려. 이 지역의 몬스터를 물리치면 남은 기름과 붕대를 챙길 수 있겠어.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "붕대",
+            "amount": 1,
+            "gold": 12
+          },
+          "completeText": "안개 등불 사건을 해결했어. 보상으로 붕대 1개와 12G를 얻었어."
+        },
+        {
+          "id": "reed-spirit",
+          "title": "갈대밭의 속삭임",
+          "story": "달빛 갈대 사이에서 작은 정령의 목소리가 들려. 이 늪의 위협을 한 번 물리치고 오면 갈대 한 줄기를 선물해준대.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "달빛 갈대",
+            "amount": 1,
+            "gold": 12
+          },
+          "completeText": "갈대밭의 속삭임 사건을 해결했어. 보상으로 달빛 갈대 1개와 12G를 얻었어."
+        },
+        {
+          "id": "moon-mark",
+          "title": "달빛 표식",
+          "story": "물가의 바위에 은빛 표식이 번져 있어. 늪지의 무리를 물리치면 표식 아래 잠긴 반짝이는 돌을 꺼낼 수 있어.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "반짝이는 돌",
+            "amount": 1,
+            "gold": 12
+          },
+          "completeText": "달빛 표식 사건을 해결했어. 보상으로 반짝이는 돌 1개와 12G를 얻었어."
+        },
+        {
+          "id": "lost-basket",
+          "title": "물에 잠긴 바구니",
+          "story": "바구니 안에 먹을 만한 열매가 남아 있어. 근처의 몬스터를 물리쳐 안전을 확인한 뒤 가져가자.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "달콤한 열매",
+            "amount": 1,
+            "gold": 12
+          },
+          "completeText": "물에 잠긴 바구니 사건을 해결했어. 보상으로 달콤한 열매 1개와 12G를 얻었어."
+        }
+      ]
     },
     {
       "mapNumber": 8,
@@ -345,11 +560,6 @@
         "mob": 9,
         "camp": 2,
         "boss": 1
-      },
-      "itemDrops": {
-        "붕대": 1,
-        "반짝이는 돌": 1,
-        "프리즘 깃": 1
       },
       "monsters": {
         "wild": [
@@ -444,7 +654,54 @@
           }
         }
       },
-      "battleGoldReward": 30
+      "battleGoldReward": 30,
+      "fieldEvents": [
+        {
+          "id": "tangled-signal",
+          "title": "엉킨 신호깃",
+          "story": "절벽의 신호깃이 바람에 엉켜 있어. 고원 몬스터를 물리치면 깃을 풀고 프리즘 깃 하나를 찾을 수 있어.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "프리즘 깃",
+            "amount": 1,
+            "gold": 15
+          },
+          "completeText": "엉킨 신호깃 사건을 해결했어. 보상으로 프리즘 깃 1개와 15G를 얻었어."
+        },
+        {
+          "id": "cliff-signal",
+          "title": "절벽의 응답 신호",
+          "story": "맞은편 절벽에서 약한 빛이 반짝여. 이 지역의 적을 한 무리 물리치면 응답 신호를 보내고 붕대를 받을 수 있어.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "붕대",
+            "amount": 1,
+            "gold": 15
+          },
+          "completeText": "절벽의 응답 신호 사건을 해결했어. 보상으로 붕대 1개와 15G를 얻었어."
+        },
+        {
+          "id": "prism-mend",
+          "title": "프리즘 깃 수리",
+          "story": "부서진 수정 표지가 빛을 잃어가고 있어. 몬스터를 물리치고 표면을 닦으면 반짝이는 돌을 얻을 수 있어.",
+          "condition": {
+            "type": "battleWins",
+            "amount": 1
+          },
+          "reward": {
+            "itemId": "반짝이는 돌",
+            "amount": 1,
+            "gold": 15
+          },
+          "completeText": "프리즘 깃 수리 사건을 해결했어. 보상으로 반짝이는 돌 1개와 15G를 얻었어."
+        }
+      ]
     }
   ],
   "defaultBattleGoldReward": 10,

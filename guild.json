@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "듀얼리스트 길드",
-  "welcome": "왕궁에 등록된 듀얼리스트라면 누구나 이용할 수 있는 길드야. 의뢰를 맡고, 동료의 성장과 탐험 기록을 정리해보자.",
+  "welcome": "길드는 변방의 위협을 조사하고 모험가의 성장을 기록해. 하온에게 장기 조사 의뢰와 모험가 등급 심사를 받고, 연구원과 탐사대원의 의뢰로 동료의 진화를 준비하자.",
   "characters": [
     {
       "id": "registrar",
@@ -17,7 +17,9 @@
       "emoji": "🔬",
       "title": "몬스터 연구원",
       "intro": "몬스터의 성장은 수치만으로 다 설명되지 않아. 한계까지 성장한 동료를 직접 관찰하면 진화의 실마리를 얻을 수 있지.",
-      "questIds": ["show-max-level-tutorial-monster"]
+      "questIds": [
+        "show-max-level-tutorial-monster"
+      ]
     },
     {
       "id": "scout",
@@ -25,7 +27,9 @@
       "emoji": "🧭",
       "title": "탐사대원 · 재료 담당",
       "intro": "탐험에서 얻은 평범한 물건도 잘 조합하면 진화 재료의 바탕이 돼. 필요한 재료를 가져오면 동료에게 맞는 촉매를 만들어줄게.",
-      "questIds": ["craft-evolution-material"]
+      "questIds": [
+        "craft-evolution-material"
+      ]
     },
     {
       "id": "cartographer",
@@ -40,8 +44,9 @@
       "id": "trainer",
       "name": "하온",
       "emoji": "⚔️",
-      "title": "훈련 담당 듀얼리스트",
+      "title": "모험가 등급 심사관 · 훈련 담당",
       "intro": "강한 카드만 모으는 것보다 동료의 속도와 능력을 이해하는 게 중요해. 짧은 훈련 메모를 골라 읽어봐.",
+      "followup": "그리고 길드에선 네가 변방에서 쌓은 기록도 살피고 있어. 전투 경험과 보스 격파 기록을 증명하면 모험가 등급을 올릴 수 있으니, 준비되면 내게 도전해.",
       "service": "tactics",
       "lessons": [
         {
@@ -56,6 +61,10 @@
           "title": "능력 설명 확인하기",
           "text": "속성에 따라 발동하는 능력과 특정 행동에 반응하는 능력이 있어. 전투 전에 카드의 능력 설명을 눌러 확인해두면 좋아."
         }
+      ],
+      "questIds": [
+        "frontier-record",
+        "official-rank"
       ]
     }
   ],
@@ -82,7 +91,9 @@
       "description": "달콤한 열매 1개와 반짝이는 돌 1개를 가져오면, 아직 재료를 받지 않은 튜토리얼 동료 한 종의 진화 촉매를 만들어줄게.",
       "type": "craftSelectedEvolutionItem",
       "repeatable": true,
-      "prerequisiteQuestIds": ["show-max-level-tutorial-monster"],
+      "prerequisiteQuestIds": [
+        "show-max-level-tutorial-monster"
+      ],
       "ingredients": [
         {
           "itemId": "달콤한 열매",
@@ -100,11 +111,51 @@
       "availableText": "첫 연구가 끝났어. 변방에서 열매와 반짝이는 돌을 각각 하나씩 모아오면, 아직 진화 재료를 받지 않은 튜토리얼 동료에게 맞춰 촉매를 만들어줄게.",
       "activeText": "열매 1개와 반짝이는 돌 1개를 가져와. 재료를 받지 않은 진화 가능 튜토리얼 동료를 선택하면 그 동료의 진화 촉매를 만들어줄게.",
       "completedText": "{{monster}}에게 맞는 촉매 {{item}}을 만들었어. 재료를 아껴 쓰면 다른 동료의 진화도 준비할 수 있어."
+    },
+    {
+      "id": "frontier-record",
+      "characterId": "trainer",
+      "title": "변방의 첫 기록",
+      "description": "아르누리 변방에서 일반 몬스터 무리 3개를 물리치고 견습 모험가 등급에 도전해.",
+      "type": "recordBattles",
+      "mapNumber": 5,
+      "requiredBattles": 3,
+      "rankReward": "견습",
+      "prerequisiteQuestIds": [],
+      "reward": {
+        "type": "adventurerRank",
+        "rank": "견습"
+      },
+      "availableText": "변방에서 세 무리와 겨뤄 기록을 남겨줘. 전투 기록을 확인한 뒤 견습 등급을 수여할게.",
+      "activeText": "아르누리 변방(제5지역)에서 몬스터 무리 3개를 물리치고 하온에게 보고해.",
+      "completedText": "변방에서 쌓은 기록을 인정할게. 이제 너는 견습 모험가야."
+    },
+    {
+      "id": "official-rank",
+      "characterId": "trainer",
+      "title": "정식 모험가 심사",
+      "description": "아르누리 변방의 보스를 격파하고, 가시덤불 숲길에서 몬스터 무리 3개를 물리쳐 정식 등급에 도전해.",
+      "type": "clearMapBossAndBattles",
+      "mapNumber": 6,
+      "requiredBattles": 3,
+      "bossMapNumber": 5,
+      "rankReward": "정식",
+      "prerequisiteQuestIds": [
+        "frontier-record"
+      ],
+      "reward": {
+        "type": "adventurerRank",
+        "rank": "정식"
+      },
+      "availableText": "제5지역의 보스를 쓰러뜨리고 제6지역에서 세 무리를 물리쳐. 그 기록을 바탕으로 정식 모험가 심사를 진행할게.",
+      "activeText": "제5지역 보스 격파 기록과 제6지역 전투 3회 기록을 모두 갖춘 뒤 하온에게 보고해.",
+      "completedText": "보스전과 숲길의 기록을 확인했어. 정식 모험가로 인정할게."
     }
   ],
   "services": {
-    "regionGuideIntro": "탐사대가 확인한 지역별 아이템 획득 기록이야. 아이템은 표시된 맵의 아이템 칸에서 찾을 수 있어.",
+    "regionGuideIntro": "지역별 현장 사건과 보상을 기록한 안내야. 아이템 칸에 들어가 사건을 살피고, 필요한 조건을 채운 뒤 다시 찾아가 보상을 받아.",
     "tacticsIntro": "훈련장에서 자주 나오는 질문을 모아둔 메모야. 원할 때 다시 읽어도 돼.",
-    "questBoardIntro": "각 담당자에게서 의뢰를 받거나 진행 상황을 확인할 수 있어. 완료 보고는 의뢰를 맡은 사람에게 해줘."
+    "questBoardIntro": "각 담당자에게서 의뢰를 받거나 진행 상황을 확인할 수 있어. 완료 보고는 의뢰를 맡은 사람에게 해줘.",
+    "rankIntro": "현재 등급과 심사 진행 상황이야. 장기 의뢰는 필요한 전투 기록을 모은 뒤 하온에게 보고하면 승급할 수 있어."
   }
 }
