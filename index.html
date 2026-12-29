@@ -37,6 +37,8 @@
     .next-map-cta { background:#f5d48d; color:#312411; border:1px solid #ffe7b0; }
     .next-map-cta:hover:not(:disabled) { background:#ffe4a6; }
     .next-map-cta:disabled { color:#f1f5f9; }
+    .region-select-button { background:#1e4d4f; border:1px solid #6ee7b7; }
+    .region-select-button:hover:not(:disabled) { background:#286466; }
     .map-stay-button { background:#334155; }
     .map-stay-button:hover:not(:disabled) { background:#475569; }
     .status { padding: 9px 12px; }
@@ -1145,6 +1147,7 @@
     <button type="button" class="status owned-count-button" id="ownedCardsButton" aria-label="보유 몬스터 목록 열기">보유 몬스터: <strong id="ownedCount">10</strong>장<span id="ownedGrowthBadge" class="owned-growth-badge hidden" aria-hidden="true">UP</span></button>
     <button type="button" class="status quest-journal-button" id="questJournalButton" aria-label="퀘스트 일지 열기">📜 퀘스트<span id="questCountBadge" class="quest-count-badge hidden" aria-hidden="true">0</span></button>
     <div class="status">아이템: <strong id="itemInventoryText">없음</strong></div>
+    <button type="button" id="regionSelectButton" class="region-select-button hidden">🗺️ 지역 선택</button>
     <button type="button" id="nextMapButton" class="next-map-cta hidden">다음 맵으로 진행</button>
     <span id="saveStatus" class="save-status" role="status" aria-live="polite">자동 저장 준비 중</span>
     <button id="restartButton">처음부터</button>
@@ -1269,6 +1272,7 @@
   let WILD_ENCOUNTERS = { items:[], monsters:{} };
   let ADVENTURE_MAPS = { schemaVersion:1, defaultBattleGoldReward:10, shop:{items:[],cards:[]}, stages:[] };
   let GUILD_DATA = { schemaVersion:1, characters:[], quests:[], services:{} };
+  let DUELIST_DATA = { schemaVersion:1, duelists:[] };
   let ITEM_DATA = [];
 
   const GRID_W = 5, GRID_H = 4, CELL_COUNT = GRID_W * GRID_H;
@@ -1377,12 +1381,13 @@
   const HAND_LIMIT = 6;
 
   const SAVE_KEY = "arnuri-card-explorer-full-save";
-  const SAVE_VERSION = 2;
+  const SAVE_VERSION = 3;
   let isRestoringSave = false;
   let saveFailureShown = false;
   let encounterCombatModifiers = new WeakMap();
   const state = {
     collection: [], deckIds: new Set(), itemInventory:{}, gold:0, lastBattleGoldReward:0, shopCardSequence:0, mapNumber: 1, cells:[],
+    adventureMapStates:{}, completedStoryEventIds:[],
     wildGiftHintsSeen: new Set(),
     currentCell: START_CELL, encounterReturnCell:null, mapSnapshot: [], encounterSnapshot: [], mobEncounterCount:0,
     mapAvatarCell:null, mapMoving:false, mapMoveToken:0, mapRetreat:null, mapPathPreview:[],
@@ -1435,7 +1440,26 @@
     return record;
   }
 
+  function currentAdventureMapSnapshot() {
+    const stage=getAdventureMapConfig();
+    if (!state.tutorialCompleted || state.tutorialMode || state.homeTownMode || !stage ||
+        !Array.isArray(state.cells) || state.cells.length!==stage.width*stage.height) return null;
+    return {
+      cells:JSON.parse(JSON.stringify(state.cells)), currentCell:state.currentCell,
+      mapSnapshot:JSON.parse(JSON.stringify(state.mapSnapshot)), mobEncounterCount:state.mobEncounterCount
+    };
+  }
+
+  function storeCurrentAdventureMapState() {
+    const snapshot=currentAdventureMapSnapshot();
+    if (!snapshot) return false;
+    state.adventureMapStates=state.adventureMapStates||{};
+    state.adventureMapStates[String(state.mapNumber)]=snapshot;
+    return true;
+  }
+
   function makeSaveRecord() {
+    storeCurrentAdventureMapState();
     return {
       version:SAVE_VERSION, savedAt:Date.now(),
       collection:state.collection.map(saveCardRecord), deckIds:[...state.deckIds],
@@ -1447,6 +1471,8 @@
       tutorialPlainVisitedOutside:state.tutorialPlainVisitedOutside,
       tutorialPlainWildNames:[...state.tutorialPlainWildNames],
       homeTownMode:state.homeTownMode, hasVisitedHome:state.hasVisitedHome,
+      adventureMapStates:JSON.parse(JSON.stringify(state.adventureMapStates||{})),
+      completedStoryEventIds:[...new Set(state.completedStoryEventIds||[])],
       guildProgress:normalizeGuildProgress(state.guildProgress),
       playerName:state.playerName, lifePoints:state.lifePoints, lifeRecoveryAt:state.lifeRecoveryAt,
       deckEditorUnlocked:state.deckEditorUnlocked, wildGiftHintsSeen:[...state.wildGiftHintsSeen]
@@ -1471,7 +1497,7 @@
   }
 
   function isValidSave(data) {
-    if (!data || ![1,SAVE_VERSION].includes(data.version) || !Array.isArray(data.collection) || !data.collection.length ||
+    if (!data || ![1,2,SAVE_VERSION].includes(data.version) || !Array.isArray(data.collection) || !data.collection.length ||
         !Array.isArray(data.deckIds) || !Array.isArray(data.cells) || !data.cells.length ||
         !Number.isInteger(data.currentCell) || data.currentCell<0 || data.currentCell>=data.cells.length ||
         !Number.isInteger(data.mapNumber) || data.mapNumber<1 || !data.itemInventory || typeof data.itemInventory!=="object" ||
@@ -1481,6 +1507,33 @@
           Number.isFinite(card.maxHp) && Number.isFinite(card.spd) && Number.isFinite(card.currentHp)) ||
         !data.cells.every((cell,index)=>cell && cell.id===index && typeof cell.cleared==="boolean" && typeof cell.revealed==="boolean")) return false;
     return true;
+  }
+
+  function normalizeAdventureMapStates(value) {
+    const result={};
+    if (!value || typeof value!=="object" || Array.isArray(value)) return result;
+    for (const [key,snapshot] of Object.entries(value)) {
+      const mapNumber=Number(key), stage=getAdventureMapConfig(mapNumber);
+      if (!stage || !snapshot || !Array.isArray(snapshot.cells) || snapshot.cells.length!==stage.width*stage.height ||
+          !Number.isInteger(snapshot.currentCell) || snapshot.currentCell<0 || snapshot.currentCell>=snapshot.cells.length ||
+          !snapshot.cells.every((cell,index)=>cell && cell.id===index && typeof cell.cleared==="boolean" && typeof cell.revealed==="boolean")) continue;
+      result[String(mapNumber)]={
+        cells:snapshot.cells, currentCell:snapshot.currentCell,
+        mapSnapshot:Array.isArray(snapshot.mapSnapshot)?snapshot.mapSnapshot:[],
+        mobEncounterCount:Math.max(0,Math.floor(Number(snapshot.mobEncounterCount)||0))
+      };
+    }
+    return result;
+  }
+
+  function applyFixedStoryEventsToCells(cells,stage) {
+    for (const event of Array.isArray(stage?.fixedStoryEvents)?stage.fixedStoryEvents:[]) {
+      const cell=cells[event.cell];
+      if (!cell || cell.fixedStoryEventId===event.id) continue;
+      if (cell.event!=="story") cell.storyUnderlay=JSON.parse(JSON.stringify(cell));
+      cell.fixedStoryEventId=event.id;
+      cell.event="story";
+    }
   }
 
   const LEGACY_ITEM_ID_MAP={
@@ -1514,6 +1567,7 @@
         .reduce((text,[from,to]) => text.split(from).join(to), value);
     };
     data.cells = updateCell(data.cells || []);
+    if (data.adventureMapStates && typeof data.adventureMapStates==="object") data.adventureMapStates=updateCell(data.adventureMapStates);
   }
 
   function loadSavedGame() {
@@ -1542,6 +1596,8 @@
       state.gold=Math.max(0,Math.floor(Number(data.gold)||0));
       state.mapNumber=data.mapNumber; state.cells=data.cells; state.currentCell=data.currentCell;
       state.mapSnapshot=data.mapSnapshot; state.mobEncounterCount=Math.max(0,Math.floor(data.mobEncounterCount||0));
+      state.adventureMapStates=normalizeAdventureMapStates(data.adventureMapStates);
+      state.completedStoryEventIds=Array.isArray(data.completedStoryEventIds)?[...new Set(data.completedStoryEventIds.filter(id=>typeof id==="string"))]:[];
       state.tutorialMode=Boolean(data.tutorialMode); state.tutorialStage=Math.max(0,Math.floor(data.tutorialStage||0)); state.tutorialMapId=Math.max(0,Math.floor(data.tutorialMapId||0));
       state.tutorialCompleted=Boolean(data.tutorialCompleted); state.tutorialPlainStartingCount=Math.max(0,Math.floor(data.tutorialPlainStartingCount||0));
       state.tutorialPlainVisitedOutside=Boolean(data.tutorialPlainVisitedOutside); state.tutorialPlainWildNames=Array.isArray(data.tutorialPlainWildNames)?data.tutorialPlainWildNames:[];
@@ -1550,8 +1606,30 @@
         state.cells.push({id:7,revealed:false,cleared:false,event:"town-shop",failed:false,resultText:"",mobRoster:null});
       }
       state.guildProgress=normalizeGuildProgress(data.guildProgress);
-      if (state.tutorialCompleted && !state.homeTownMode && state.mapNumber===5 && state.cells[getMapStartCell()]) {
-        state.cells[getMapStartCell()].event="frontier-town-return";
+      for (const [mapKey,snapshot] of Object.entries(state.adventureMapStates)) {
+        const stage=getAdventureMapConfig(Number(mapKey));
+        if (stage) applyFixedStoryEventsToCells(snapshot.cells,stage);
+      }
+      const loadedStage=state.tutorialCompleted && !state.homeTownMode ? getAdventureMapConfig(state.mapNumber) : null;
+      if (loadedStage) {
+        const mapKey=String(state.mapNumber);
+        if (!Array.isArray(state.cells) || state.cells.length!==loadedStage.width*loadedStage.height) {
+          const saved=state.adventureMapStates[mapKey];
+          if (saved) {
+            state.cells=JSON.parse(JSON.stringify(saved.cells));
+            state.currentCell=saved.currentCell;
+            state.mapSnapshot=JSON.parse(JSON.stringify(saved.mapSnapshot));
+            state.mobEncounterCount=saved.mobEncounterCount;
+          } else {
+            createMap();
+          }
+        }
+        if (state.mapNumber===5 && state.cells[getMapStartCell()]) state.cells[getMapStartCell()].event="frontier-town-return";
+        applyFixedStoryEventsToCells(state.cells,loadedStage);
+        state.adventureMapStates[mapKey]={
+          cells:JSON.parse(JSON.stringify(state.cells)),currentCell:state.currentCell,
+          mapSnapshot:JSON.parse(JSON.stringify(state.mapSnapshot)),mobEncounterCount:state.mobEncounterCount
+        };
       }
       state.playerName=typeof data.playerName==="string" && data.playerName.trim()?data.playerName.trim().slice(0,24):"여행자";
       state.lifePoints=data.version>=2 && Number.isInteger(data.lifePoints)?Math.max(0,Math.min(3,data.lifePoints)):3;
@@ -1702,6 +1780,7 @@
     state.tutorialCompleted = false;
     state.homeTownMode = false; state.hasVisitedHome = false;
     state.guildProgress=emptyGuildProgress();
+    state.adventureMapStates={}; state.completedStoryEventIds=[];
     state.playerName="여행자"; state.lifePoints=3; state.lifeRecoveryAt=null; updateLifePointUI();
     state.currentCell = START_CELL;
     state.encounterReturnCell = null;
@@ -1751,9 +1830,9 @@
   }
 
   function showTutorialDialogue(dialogueId, {onClose=null}={}) {
-    const lines=TUTORIAL_DIALOGUES[dialogueId];
+    const lines=Array.isArray(dialogueId)?dialogueId:TUTORIAL_DIALOGUES[dialogueId];
     if (!Array.isArray(lines) || !lines.length) {
-      console.error(`dialogues.json에 대사가 없습니다: ${dialogueId}`);
+      console.error("대사 데이터가 없거나 올바르지 않습니다.",dialogueId);
       if (typeof onClose === "function") onClose();
       return;
     }
@@ -1906,6 +1985,10 @@
     return [...CARD_DATA,...EVENT_MONSTERS].find(monster=>monster.name===name) || null;
   }
 
+  function findFrontierDuelist(id) {
+    return DUELIST_DATA.duelists.find(duelist=>duelist.id===id) || null;
+  }
+
   function createAdventureEnemy(spec,isBoss=false) {
     const data=findAdventureMonsterData(spec?.name);
     if (!data) throw new Error(`adventure-stages.json의 몬스터를 찾을 수 없습니다: ${spec?.name}`);
@@ -1932,12 +2015,33 @@
       }
       usedNumbers.add(stage.mapNumber);
       const counts=stage.tileCounts;
-      const keys=["start","wild","item","mob","camp","boss"];
-      if (!counts || keys.some(key=>!Number.isInteger(counts[key]) || counts[key]<0) ||
-          counts.start!==1 || counts.boss!==1 || keys.reduce((sum,key)=>sum+counts[key],0)!==stage.width*stage.height ||
+      const keys=["start","wild","item","mob","camp","boss","story"];
+      const storyCount=Number.isInteger(counts?.story)?counts.story:0;
+      const storyEvents=Array.isArray(stage.fixedStoryEvents)?stage.fixedStoryEvents:[];
+      const normalizedCounts={...counts,story:storyCount};
+      const storyCells=new Set(storyEvents.map(event=>event.cell));
+      const storyIds=new Set(storyEvents.map(event=>event.id));
+      const duelistIds=new Set(DUELIST_DATA.duelists.map(duelist=>duelist.id));
+      const duelistDataValid=DUELIST_DATA.schemaVersion===1 && duelistIds.size===DUELIST_DATA.duelists.length &&
+        storyEvents.filter(event=>event.duelistId).every(event=>{
+          const duelist=findFrontierDuelist(event.duelistId);
+          const validLines=lines=>Array.isArray(lines) && lines.length>0 && lines.every(line=>line && typeof line.speaker==="string" && typeof line.text==="string");
+          return duelist && typeof duelist.name==="string" && duelist.name && typeof duelist.title==="string" &&
+            validLines(duelist.firstEncounter) && validLines(duelist.afterPriorDuel) && validLines(duelist.victory) &&
+            Array.isArray(duelist.opponents) && duelist.opponents.length>0 && duelist.opponents.every(spec=>{
+          const monster=findAdventureMonsterData(spec?.name);
+          return monster && Number.isInteger(spec.level) && spec.level>=1 && spec.level<=getMonsterMaxLevel(monster);
+            });
+        });
+      if (!counts || keys.some(key=>!Number.isInteger(normalizedCounts[key]) || normalizedCounts[key]<0) ||
+          counts.start!==1 || counts.boss!==1 || keys.reduce((sum,key)=>sum+normalizedCounts[key],0)!==stage.width*stage.height ||
           !Number.isInteger(stage.startCell) || stage.startCell<0 || stage.startCell>=stage.width*stage.height ||
-          !Number.isInteger(stage.bossCell) || stage.bossCell<0 || stage.bossCell>=stage.width*stage.height || stage.startCell===stage.bossCell) {
-        throw new Error(`${stage.name}의 타일 수 또는 시작/보스 칸 설정이 맵 크기와 맞지 않습니다.`);
+          !Number.isInteger(stage.bossCell) || stage.bossCell<0 || stage.bossCell>=stage.width*stage.height || stage.startCell===stage.bossCell ||
+          storyEvents.length!==storyCount || storyCells.size!==storyEvents.length || storyIds.size!==storyEvents.length || !duelistDataValid ||
+          storyEvents.some(event=>!event.id || !event.title ||
+            (event.duelistId ? !duelistIds.has(event.duelistId) : (!event.dialogueKey || !Array.isArray(TUTORIAL_DIALOGUES[event.dialogueKey]))) ||
+            !Number.isInteger(event.cell) || event.cell<0 || event.cell>=stage.width*stage.height || event.cell===stage.startCell || event.cell===stage.bossCell)) {
+        throw new Error(`${stage.name}의 타일 수, 고정 이야기 칸 또는 시작/보스 칸 설정이 맵 크기와 맞지 않습니다.`);
       }
       const itemEntries=Object.entries(stage.itemDrops||{});
       const itemCount=itemEntries.reduce((sum,[,count])=>sum+(Number.isInteger(count)&&count>0?count:0),0);
@@ -2017,7 +2121,15 @@
     }
     cells[bossId].event="boss";
     if (stage) {
-      const remaining=shuffle(candidates.filter(id=>id!==bossId)).map(id=>cells[id]);
+      const storyEvents=Array.isArray(stage.fixedStoryEvents)?stage.fixedStoryEvents:[];
+      for (const story of storyEvents) {
+        const cell=cells[story.cell];
+        const alreadySeen=(state.completedStoryEventIds||[]).includes(story.id);
+        cell.event="story"; cell.fixedStoryEventId=story.id;
+        if (alreadySeen) { cell.cleared=true; cell.explorationComplete=true; cell.resultText=story.title; }
+      }
+      const storyCells=new Set(storyEvents.map(event=>event.cell));
+      const remaining=shuffle(candidates.filter(id=>id!==bossId && !storyCells.has(id))).map(id=>cells[id]);
       let cursor=0;
       for (const event of ["wild","item","mob","camp"]) {
         const count=stage.tileCounts[event];
@@ -2148,18 +2260,23 @@
       if (cell.event==="town-arrival") return {icon:"🏘️",title:"마을 입구",kind:"start"};
       return {icon:"🛤️",title:"마을 길",kind:"nothing"};
     }
+    if (cell.event==="story") {
+      const story= getAdventureMapConfig()?.fixedStoryEvents?.find(event=>event.id===cell.fixedStoryEventId);
+      const seen=(state.completedStoryEventIds||[]).includes(cell.fixedStoryEventId);
+      return {icon:seen?"🗿":"📖",title:story?.title||"이야기 흔적",kind:"story"};
+    }
     if (cell.explorationComplete) {
       const completedIcons = {
         "tutorial-rock":"🪨", "tutorial-foe":"⚔️", "tutorial-plain-mob":"⚔️",
         "tutorial-wild":"🤝", "wild":"🤝", "tutorial-nothing":"🌿", "nothing":"🌿",
         "tutorial-royal-castle":"🏰", "boss":"👑", "camp":"🏕️", "tutorial-duelist":"🧔",
-        "tutorial-candidate-duel":"🧔", "mob":"⚔️", "tutorial-evolution-lake":"🌳", "field-event":"📜"
+        "tutorial-candidate-duel":"🧔", "mob":"⚔️", "tutorial-evolution-lake":"🌳", "field-event":"📜", "story":"🗿"
       };
       const completedKinds = {
         "tutorial-rock":"mob", "tutorial-foe":"mob", "tutorial-plain-mob":"mob",
         "tutorial-wild":"wild", "wild":"wild", "tutorial-nothing":"nothing", "nothing":"nothing",
         "tutorial-royal-castle":"boss", "boss":"boss", "camp":"camp", "tutorial-duelist":"mob",
-        "tutorial-candidate-duel":"mob", "mob":"mob", "tutorial-evolution-lake":"other", "field-event":"item"
+        "tutorial-candidate-duel":"mob", "mob":"mob", "tutorial-evolution-lake":"other", "field-event":"item", "story":"story"
       };
       return { icon:completedIcons[cell.event] || "✨", title:"탐험 완료", kind:completedKinds[cell.event] || "other" };
     }
@@ -2235,6 +2352,7 @@
       mapElement.style.removeProperty("aspect-ratio");
     }
     $("homeShortcutButton").classList.toggle("hidden",!state.tutorialCompleted);
+    $("regionSelectButton")?.classList.toggle("hidden",state.phase!=="map" || state.tutorialMode || state.homeTownMode || !state.tutorialCompleted || !getAdventureMapConfig());
     $("mapHeading").textContent=state.homeTownMode?"마을 · 상점과 길드, 내 집":state.tutorialMode?(state.tutorialMapId===2?"튜토리얼 2단계 · 마을":state.tutorialMapId===3?"튜토리얼 3단계 · 평원":state.tutorialMapId===4?"튜토리얼 4단계 · 왕성으로 가는 길":"튜토리얼 1단계 · 동굴"):"탐험 지도 · 아르누리 변방";
     $("mapIntro").textContent=state.homeTownMode?"마을길 중앙에서 왼쪽에는 듀얼리스트 길드, 오른쪽에는 내 집이 있어. 오른쪽 아래 상점에서 골드로 아이템과 카드를 살 수 있고, 위쪽 길 끝에서 아르누리 변방으로 출발할 수 있어.":state.tutorialMode?(state.tutorialMapId===2?"마을에서 위쪽으로 이어지는 다섯 칸 길입니다. 2번째 칸에서 낯선 남성과 결투를 치른 뒤 평원으로 향하세요.":state.tutorialMapId===3?"남쪽 중앙의 마을에서 출발해 아이템을 모으고, 선호하는 선물을 건네 평원 동료 7종을 모으세요. 이미 만난 동료까지 합쳐 8종을 모으면 마을로 돌아오세요.":state.tutorialMapId===4?"왕궁 후보들이 기다리는 길을 따라 북쪽 왕성까지 올라가세요.":state.tutorialStage===2?"동굴을 빠져나와 마을로 향하는 길입니다.":"동굴 바닥에서 위쪽 출구를 향해 한 칸씩 올라가세요."):"출발 거점에서 미지의 땅을 탐험하세요. 안개 속의 장소는 발을 들여놓을 때 비로소 모습을 드러냅니다.";
     if (customMap) {
@@ -2384,6 +2502,8 @@
       ? "청록색 번호가 이동 경로야. 경로 끝 칸을 한 번 더 터치하면 따라가고, 미해결 이벤트가 있는 칸에서는 멈춰. 다른 칸을 터치하면 경로를 다시 선택해."
       : "인접한 칸은 한 번 터치해 이동해. 2칸 이상 떨어진 곳을 터치하면 최단 경로를 보여주고, 같은 칸을 다시 터치하면 따라가. 완료한 칸은 지나가지만 미해결 이벤트 칸에서는 멈춰.";
     updateNextMapButton();
+    const regionButton=$("regionSelectButton");
+    if (regionButton) regionButton.disabled=state.mapMoving || state.phase!=="map";
     saveGameState();
     return avatarMotion;
   }
@@ -2398,18 +2518,122 @@
     button.disabled = state.mapMoving;
   }
 
+  function adventureMapIsCleared(mapNumber) {
+    return normalizeGuildProgress(state.guildProgress).bossMapNumbers.includes(Number(mapNumber));
+  }
+
+  function maxUnlockedAdventureMapNumber() {
+    const numbers=[5];
+    if (getAdventureMapConfig(state.mapNumber)) numbers.push(state.mapNumber);
+    for (const key of Object.keys(state.adventureMapStates||{})) if (getAdventureMapConfig(Number(key))) numbers.push(Number(key));
+    for (const cleared of state.guildProgress?.bossMapNumbers||[]) numbers.push(Number(cleared)+1);
+    return Math.min(Math.max(...numbers),Math.max(...ADVENTURE_MAPS.stages.map(stage=>stage.mapNumber),5));
+  }
+
+  function restoreAdventureMapSnapshot(mapNumber,snapshot) {
+    const stage=getAdventureMapConfig(mapNumber);
+    if (!stage || !snapshot) return false;
+    state.mapNumber=mapNumber; state.tutorialMode=false; state.tutorialStage=0; state.tutorialMapId=0; state.homeTownMode=false;
+    state.cells=JSON.parse(JSON.stringify(snapshot.cells));
+    applyFixedStoryEventsToCells(state.cells,stage);
+    state.currentCell=state.cells[snapshot.currentCell]?snapshot.currentCell:stage.startCell;
+    state.mapSnapshot=JSON.parse(JSON.stringify(snapshot.mapSnapshot||[]));
+    state.mobEncounterCount=Math.max(0,Math.floor(Number(snapshot.mobEncounterCount)||0));
+    state.encounterReturnCell=null; state.mapAvatarCell=null; state.mapRetreat=null; state.mapPathPreview=[]; state.mapMoving=false; state.mapMoveToken++;
+    state.eventType=null; state.bossPhase=0;
+    return true;
+  }
+
+  function reshuffleCompletedAdventureMap(mapNumber,snapshot) {
+    const stage=getAdventureMapConfig(mapNumber);
+    if (!restoreAdventureMapSnapshot(mapNumber,snapshot)) return false;
+    const cells=state.cells;
+    const encounterCells=cells.filter(cell=>cell.event==="mob" || cell.event==="wild");
+    const newTypes=shuffle(encounterCells.map(cell=>cell.event));
+    encounterCells.forEach((cell,index)=>{
+      const previousWildName=cell.wildMonsterName;
+      cell.event=newTypes[index]; cell.cleared=false; cell.explorationComplete=false; cell.failed=false;
+      cell.resultText=""; cell.mobRoster=null;
+      if (cell.event==="wild") {
+        const pool=stage.monsters.wild;
+        const alternatives=pool.filter(spec=>spec.name!==previousWildName);
+        const candidates=alternatives.length?alternatives:pool;
+        const spec=candidates[Math.floor(Math.random()*candidates.length)];
+        cell.wildMonsterName=spec.name; cell.wildMonsterLevel=spec.level;
+      } else {
+        delete cell.wildMonsterName; delete cell.wildMonsterLevel;
+      }
+    });
+    const start=cells[stage.startCell];
+    if (start) { start.revealed=true; start.cleared=true; start.isMapStart=true; }
+    state.currentCell=stage.startCell; state.mobEncounterCount=0;
+    state.mapSnapshot=state.collection.map(card=>({id:card.id,level:card.level,atk:card.atk,maxHp:card.maxHp,hp:card.maxHp,spd:card.spd,currentHp:card.currentHp}));
+    return true;
+  }
+
+  function enterAdventureMap(mapNumber,{allowNext=false}={}) {
+    const stage=getAdventureMapConfig(mapNumber);
+    if (!stage || (!allowNext && mapNumber>maxUnlockedAdventureMapNumber())) return false;
+    storeCurrentAdventureMapState();
+    const completed=adventureMapIsCleared(mapNumber);
+    const saved=state.adventureMapStates?.[String(mapNumber)];
+    state.mapNumber=mapNumber; state.tutorialMode=false; state.tutorialStage=0; state.tutorialMapId=0; state.homeTownMode=false;
+    state.tutorialSpeechOpen=false; state.tutorialAfterSpeech=null; $("tutorialSpeech").classList.add("hidden");
+    if (saved) {
+      if (completed) reshuffleCompletedAdventureMap(mapNumber,saved);
+      else restoreAdventureMapSnapshot(mapNumber,saved);
+    } else {
+      createMap();
+      if (completed) {
+        const boss=state.cells.find(cell=>cell.event==="boss");
+        if (boss) { boss.cleared=true; boss.explorationComplete=true; boss.resultText="기록된 보스 격파"; }
+        const fresh=currentAdventureMapSnapshot();
+        if (fresh) reshuffleCompletedAdventureMap(mapNumber,fresh);
+      }
+    }
+    showMap(); saveGameState();
+    window.scrollTo({top:0,behavior:"instant"});
+    return true;
+  }
+
+  function showAdventureRegionSelector() {
+    if (state.phase!=="map" || state.tutorialMode || state.homeTownMode || !getAdventureMapConfig()) return;
+    storeCurrentAdventureMapState(); saveGameState();
+    const content=makeGuildContent();
+    const list=document.createElement("div"); list.className="guild-character-list";
+    const unlocked=maxUnlockedAdventureMapNumber();
+    ADVENTURE_MAPS.stages.filter(stage=>stage.mapNumber<=unlocked).forEach(stage=>{
+      const cleared=adventureMapIsCleared(stage.mapNumber);
+      const progress=state.adventureMapStates?.[String(stage.mapNumber)];
+      const status=cleared?"클리어 · 전투/야생 재도전":progress?"진행 중 · 저장 상태 복구":"새 지역";
+      const button=document.createElement("button"); button.type="button"; button.className="guild-character-button";
+      button.innerHTML="";
+      const name=document.createElement("strong"); name.textContent=`${stage.mapNumber}장 · ${stage.name}`;
+      const detail=document.createElement("small"); detail.textContent=status;
+      button.append(name,detail);
+      button.addEventListener("click",()=>{ closeModal(); enterAdventureMap(stage.mapNumber); });
+      list.appendChild(button);
+    });
+    content.appendChild(list);
+    setGuildPanel("지역 선택","해금된 지역을 선택해 돌아갈 수 있어. 클리어 전 지역은 저장된 위치와 타일을 복구하고, 클리어한 지역은 전투·야생 칸만 다시 배치해.",content,[guildButton("닫기",closeModal)]);
+  }
+
   function advanceToNextMap() {
     const choosingAfterVictory = state.phase === "result" && state.eventType === "boss";
     if ((state.phase !== "map" && !choosingAfterVictory) || state.mapMoving ||
         !hasDefeatedMapBoss() || $("modal").classList.contains("open")) return;
     clearAbilityToasts();
     state.gameId++;
-    state.mapNumber++;
-    state.eventType = null;
-    state.bossPhase = 0;
-    createMap();
-    showMap();
-    window.scrollTo({ top:0, behavior:"instant" });
+    storeCurrentAdventureMapState();
+    const nextMap=state.mapNumber+1;
+    state.eventType=null; state.bossPhase=0;
+    if (getAdventureMapConfig(nextMap)) {
+      enterAdventureMap(nextMap,{allowNext:true});
+      return;
+    }
+    state.mapNumber=nextMap;
+    createMap(); showMap();
+    window.scrollTo({top:0,behavior:"instant"});
   }
 
   function showMap(options) {
@@ -2581,8 +2805,14 @@
     state.mapMoving = false;
     updateNextMapButton();
     const revisitEvent = (!pathStep || pathTarget) && (cell.event === "tutorial-evolution-lake" || cell.event === "town-home" || cell.event === "town-guild" || cell.event === "town-shop" || cell.event === "frontier-town-return");
-    if (firstVisit || cell.failed || revisitEvent) {
+    if (firstVisit || cell.failed || revisitEvent || hasPendingFixedStory(cell)) {
+      // drawMap() above ran while mapMoving was true, so refresh disabled cell
+      // buttons after the animation before an event opens a modal.
+      drawMap();
       triggerCell(cell);
+      // Stop at any event encountered mid-route, even when it resolves
+      // immediately (such as collecting an item and marking the cell cleared).
+      if (pathStep && !pathTarget && cell.event) return false;
       return !(Boolean(cell.event) && (!cell.cleared || cell.failed));
     } else if (state.tutorialMode && state.tutorialMapId===3 && id===TUTORIAL_PLAIN_START && state.tutorialPlainVisitedOutside) {
       state.tutorialPlainVisitedOutside=false;
@@ -2667,6 +2897,7 @@
     returnButton.type="button";
     returnButton.textContent="마을로 돌아가기";
     returnButton.addEventListener("click",()=>{
+      storeCurrentAdventureMapState();
       closeModal();
       initializePlayerTownMap();
       state.currentCell=0;
@@ -2685,8 +2916,46 @@
     $("modal").setAttribute("aria-hidden","false");
   }
 
+  function hasPendingFixedStory(cell) {
+    return Boolean(cell?.fixedStoryEventId && !(state.completedStoryEventIds||[]).includes(cell.fixedStoryEventId));
+  }
+
+  function resolveFixedStoryCell(cell) {
+    if (cell.storyUnderlay) {
+      const underlay=cell.storyUnderlay, fixedStoryEventId=cell.fixedStoryEventId, revealed=cell.revealed;
+      for (const key of Object.keys(cell)) delete cell[key];
+      Object.assign(cell,underlay,{revealed,fixedStoryEventId,storyEventComplete:true});
+    } else {
+      cell.cleared=true; cell.explorationComplete=true; cell.failed=false;
+    }
+  }
+
+  function triggerFixedStoryEvent(cell) {
+    const story=getAdventureMapConfig()?.fixedStoryEvents?.find(event=>event.id===cell.fixedStoryEventId);
+    if (!story) { console.error(`adventure-stages.json에 고정 이야기 설정이 없습니다: ${cell.fixedStoryEventId}`); return; }
+    if (!hasPendingFixedStory(cell)) {
+      if (!cell.storyUnderlay) { cell.cleared=true; cell.explorationComplete=true; }
+      return;
+    }
+    if (story.duelistId) {
+      const duelist=findFrontierDuelist(story.duelistId);
+      if (!duelist) { console.error(`duelists.json에 인물 설정이 없습니다: ${story.duelistId}`); return; }
+      const alreadyMetDuelist=(state.completedStoryEventIds||[]).some(id=>id.startsWith("arnuri-duelist-"));
+      const lines=alreadyMetDuelist ? duelist.afterPriorDuel : duelist.firstEncounter;
+      showTutorialDialogue(lines,{onClose:()=>startFrontierDuel(cell,story,duelist)});
+      return;
+    }
+    showTutorialDialogue(story.dialogueKey,{onClose:()=>{
+      state.completedStoryEventIds=[...new Set([...(state.completedStoryEventIds||[]),story.id])];
+      resolveFixedStoryCell(cell);
+      if (!cell.storyEventComplete) cell.resultText=story.title;
+      showMap(); saveGameState();
+    }});
+  }
+
   function triggerCell(cell) {
     cell.failed = false;
+    if (cell.event==="story") { triggerFixedStoryEvent(cell); return; }
     if (cell.event==="town-home") {
       state.hasVisitedHome=true; cell.cleared=true; cell.resultText="동료들의 쉼터";
       drawMap(); showHome(); return;
@@ -2708,8 +2977,7 @@
         showNotice("homeVisitFirst",{},showMap); return;
       }
       cell.cleared=true; cell.explorationComplete=true;
-      state.homeTownMode=false; state.mapNumber=5; state.mobEncounterCount=0;
-      createMap(); showMap(); return;
+      enterAdventureMap(5); return;
     }
     if (cell.event==="town-arrival" || cell.event==="town-path") {
       cell.cleared=true; drawMap(); return;
@@ -2823,6 +3091,19 @@
     setEnemyCard();
   }
 
+  function startFrontierDuel(cell,story,duelist) {
+    const opponents=Array.isArray(duelist?.opponents)?duelist.opponents:[];
+    if (!opponents.length || opponents.some(spec=>!findAdventureMonsterData(spec.name))) {
+      console.error(`아르누리 변방 결투 데이터가 올바르지 않습니다: ${story?.id||"(ID 없음)"}`);
+      showMap(); return;
+    }
+    if (!beginEncounter(`아르누리 변방 · ${story.title} · ${duelist.name}`,"frontier-duelist")) return;
+    state.enemyCards=opponents.map(spec=>createAdventureEnemy(spec));
+    state.mvpCard=null; state.bossPhase=0; state.encounterNames=state.enemyCards.map(card=>card.name);
+    logElement.textContent=`${duelist.name}의 몬스터 ${state.enemyCards.length}마리가 차례로 나옵니다.`;
+    setEnemyCard();
+  }
+
   function startCastleExam(cell) {
     const uniquePool=[...new Map((TUTORIAL_MONSTERS.wild||[])
       .filter(data=>data?.name).map(data=>[data.name,data])).values()];
@@ -2859,7 +3140,10 @@
       showNotice(isRock?"tutorialRockPoolEmptyBattle":"tutorialWildPoolEmptyBattle",{},showMap);
       return;
     }
-    const data=isRock?pool.find(card=>card.name==="바위"):pool[Math.floor(Math.random()*pool.length)];
+    // The first post-recruit tutorial duel is deliberately fixed so its difficulty is predictable.
+    const data=isRock
+      ? pool.find(card=>card.name==="바위")
+      : pool.find(card=>card.name==="덤불뿔");
     if(!data) {
       showNotice(isRock?"tutorialRockPoolEmptyBattle":"tutorialWildPoolEmptyBattle",{},showMap);
       return;
@@ -4881,12 +5165,7 @@
     state.phase = "round-end";
     render();
 
-    if (state.playerHand.length === 0 && !keepPlayerInBattle) {
-      loseEncounter(lastMatch);
-      return;
-    }
-
-    if (enemyDead && !playerDead && player.level < getMonsterMaxLevel(player)) {
+    if (enemyDead && player.level < getMonsterMaxLevel(player)) {
       // 카드 뽑기 애니메이션이 끝난 뒤 1초 후 레벨업 창을 엽니다.
       if (drewCard) {
         await delay(1000);
@@ -4894,6 +5173,11 @@
       }
 
       openStatChoiceModal(player, () => continueAfterBattle(gameId, lastMatch));
+      return;
+    }
+
+    if (state.playerHand.length === 0 && !keepPlayerInBattle) {
+      loseEncounter(lastMatch);
       return;
     }
 
@@ -5021,6 +5305,11 @@
       cell.resultText = "왕궁 등록 시험 통과";
     } else if (state.eventType === "tutorial-candidate-duel") {
       markTutorialDuelResolved(cell);
+    } else if (state.eventType === "frontier-duelist") {
+      const story=getAdventureMapConfig()?.fixedStoryEvents?.find(event=>event.id===cell.fixedStoryEventId);
+      resolveFixedStoryCell(cell);
+      cell.resultText=`${findFrontierDuelist(story?.duelistId)?.name||"듀얼리스트"}와의 결투`;
+      state.completedStoryEventIds=[...new Set([...(state.completedStoryEventIds||[]),cell.fixedStoryEventId])];
     } else if (state.eventType === "boss") {
       cell.resultText = `${state.finalBossData?.name || "보스"} 전투`;
     } else {
@@ -5040,6 +5329,11 @@
     } else if (state.eventType === "tutorial-candidate-duel") {
       $("winnerText").textContent = "결투에서 승리했습니다!";
       showBattleResult("tutorialCandidateDuelVictory",{candidateName:cell.duelistName,monsterCount:cell.duelistMonsterCount},true,showMap);
+    } else if (state.eventType === "frontier-duelist") {
+      const story=getAdventureMapConfig()?.fixedStoryEvents?.find(event=>event.id===cell.fixedStoryEventId);
+      $("winnerText").textContent = "듀얼리스트와의 결투에서 승리했습니다!";
+      const duelist=findFrontierDuelist(story?.duelistId);
+      showBattleResult("battleVictory",{},true,()=>{showMap();showTutorialDialogue(duelist?.victory||[],{onClose:saveGameState});});
     } else if (state.eventType === "camp") {
       showBattleResult("campDefenseVictory",{},true,()=>openCampSetup(true));
     } else if (state.eventType === "tutorial" && cell.event === "tutorial-rock") {
@@ -5807,6 +6101,7 @@
   $("homeShortcutButton").addEventListener("click",showHome);
   $("leaveHomeButton").addEventListener("click",leaveHome);
   $("nextMapButton").addEventListener("click", advanceToNextMap);
+  $("regionSelectButton").addEventListener("click", showAdventureRegionSelector);
   $("retryButton").addEventListener("click", retryCurrentCell);
   $("ownedCardsButton").addEventListener("click",openOwnedMonsterList);
   $("questJournalButton").addEventListener("click",openQuestJournal);
@@ -5837,13 +6132,14 @@
 
   async function loadCardData() {
     try {
-      const [response, dialogueResponse, noticesResponse, wildResponse, stageResponse, guildResponse] = await Promise.all([
+      const [response, dialogueResponse, noticesResponse, wildResponse, stageResponse, guildResponse, duelistResponse] = await Promise.all([
         fetch("./cards.json", { cache: "no-cache" }),
         fetch("./dialogues.json", { cache: "no-cache" }),
         fetch("./notices.json", { cache: "no-cache" }),
         fetch("./wild-encounters.json", { cache: "no-cache" }),
         fetch("./adventure-stages.json", { cache: "no-cache" }),
-        fetch("./guild.json", { cache: "no-cache" })
+        fetch("./guild.json", { cache: "no-cache" }),
+        fetch("./duelists.json", { cache: "no-cache" })
       ]);
       if (!response.ok) throw new Error(`cards.json 로드 실패 (HTTP ${response.status})`);
       const data = await response.json();
@@ -5872,21 +6168,24 @@
       ADVENTURE_MAPS=await stageResponse.json();
       if (!guildResponse.ok) throw new Error(`guild.json 로드 실패 (HTTP ${guildResponse.status})`);
       GUILD_DATA=await guildResponse.json();
+      if (!duelistResponse.ok) throw new Error(`duelists.json 로드 실패 (HTTP ${duelistResponse.status})`);
+      DUELIST_DATA=await duelistResponse.json();
+      if (DUELIST_DATA?.schemaVersion!==1 || !Array.isArray(DUELIST_DATA.duelists)) throw new Error("duelists.json 형식이 올바르지 않습니다.");
       validateAdventureMapData();
       validateGuildData();
       if (!loadSavedGame()) startNewGame();
       else {
         showMap();
         const current=state.cells[state.currentCell];
-        if (current && current.revealed && !current.cleared && current.event && state.tutorialSpeechOpen===false) {
-          setTimeout(()=>{ if (state.phase==="map" && !current.cleared) triggerCell(current); },0);
+        if (current && (hasPendingFixedStory(current) || (current.revealed && !current.cleared && current.event)) && state.tutorialSpeechOpen===false) {
+          setTimeout(()=>{ if (state.phase==="map" && (hasPendingFixedStory(current) || !current.cleared)) triggerCell(current); },0);
         }
       }
       updateLifePointUI();
       setInterval(updateLifePointUI,1000);
     } catch (error) {
       console.error(error);
-      document.body.innerHTML = `<main style="max-width:760px;margin:40px auto;padding:20px;font:16px/1.6 sans-serif;color:#fff;background:#172033;border-radius:12px"><h1>카드 데이터 로드 실패</h1><p>${String(error.message || error)}</p><p>index.html, cards.json, dialogues.json, notices.json, wild-encounters.json, adventure-stages.json, guild.json을 같은 폴더에 두고 로컬 웹 서버로 실행해 주세요. 예: <code>python3 -m http.server 8000</code> 실행 후 <code>http://localhost:8000</code> 접속</p></main>`;
+      document.body.innerHTML = `<main style="max-width:760px;margin:40px auto;padding:20px;font:16px/1.6 sans-serif;color:#fff;background:#172033;border-radius:12px"><h1>카드 데이터 로드 실패</h1><p>${String(error.message || error)}</p><p>index.html, cards.json, dialogues.json, notices.json, wild-encounters.json, adventure-stages.json, guild.json, duelists.json을 같은 폴더에 두고 로컬 웹 서버로 실행해 주세요. 예: <code>python3 -m http.server 8000</code> 실행 후 <code>http://localhost:8000</code> 접속</p></main>`;
     }
   }
   loadCardData();
