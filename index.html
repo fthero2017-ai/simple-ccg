@@ -1203,6 +1203,167 @@
       .stat-choice-icon { font-size:27px; }
       .modal-help { font-size:13px; }
     }
+    /* Mobile Single-Viewport Compact Mode (320px~430px, keeps desktop intact) */
+    @media (max-width:650px), (max-width:950px) and (hover:none) and (pointer:coarse) {
+      .game:has(#battleScreen:not(.hidden)) {
+        width: 100%;
+        padding: 4px 6px 8px;
+      }
+      /* Hide non-essential global status pills during battle to reclaim vertical space */
+      .game:has(#battleScreen:not(.hidden)) .topbar {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 4px;
+        margin-bottom: 4px;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      .game:has(#battleScreen:not(.hidden)) .topbar::-webkit-scrollbar { display: none; }
+      .game:has(#battleScreen:not(.hidden)) .topbar > .status:not(.life-status):not(.gold-status),
+      .game:has(#battleScreen:not(.hidden)) #saveStatus,
+      .game:has(#battleScreen:not(.hidden)) #restartButton {
+        display: none !important;
+      }
+      .game:has(#battleScreen:not(.hidden)) .topbar .status,
+      .game:has(#battleScreen:not(.hidden)) .topbar button {
+        flex: 0 0 auto;
+        padding: 3px 6px;
+        min-height: 26px;
+        font-size: 10px;
+        white-space: nowrap;
+      }
+
+      /* Turn battleScreen into a tight flex column that fits inside ~100dvh */
+      #battleScreen {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        --stage-art: clamp(56px, 14dvh, 84px);
+        --hand-art: clamp(32px, 6.5dvh, 46px);
+        --enemy-art: clamp(28px, 5.5dvh, 40px);
+        --hand-gap: 3px;
+      }
+      #battleScreen .panel {
+        padding: 4px 6px;
+        margin-bottom: 0;
+        border-radius: 8px;
+      }
+      .battle-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        flex-wrap: nowrap;
+      }
+      #stageTitle {
+        flex: 1 1 auto;
+        font-size: 11px;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .battle-top button {
+        min-height: 26px;
+        padding: 2px 7px;
+        font-size: 10px;
+      }
+
+      /* Enemy hand: super compact strip */
+      .enemy-hand-panel h2 {
+        font-size: 11px;
+        padding-bottom: 2px;
+      }
+      #enemyHand {
+        min-height: calc(var(--enemy-art) + 34px);
+      }
+      #enemyHand > .enemy-card-back {
+        min-height: calc(var(--enemy-art) + 34px);
+      }
+
+      /* Main battle field: place Enemy & Player side-by-side! Saves ~200px+ vertically */
+      .battle-field {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: 4px;
+        margin-bottom: 0;
+      }
+      .battle-field .side:first-child { grid-column: 1; grid-row: 1; min-width: 0; padding: 4px; }
+      .battle-field .side:last-child  { grid-column: 2; grid-row: 1; min-width: 0; padding: 4px; }
+      .battle-field .center-action {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 4px 8px;
+      }
+      .side-title {
+        font-size: 11px;
+        margin-bottom: 2px;
+        min-height: 16px;
+      }
+      .side-title span {
+        font-size: 9px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 70%;
+      }
+      .current-card-area {
+        min-height: calc(var(--stage-art) + 64px);
+      }
+      .current-card-area .battle-card-slot { width: 100%; max-width: 148px; }
+      .current-card-area .card-name { min-height: 18px; font-size: 11px; padding: 2px 2px 0; }
+      .current-card-area .card-meta { min-height: 13px; font-size: 9px; padding: 0 2px 1px; }
+      .current-card-area .stats { min-height: 30px; padding: 0 3px 2px; }
+      .current-card-area .stat-emoji { font-size: 14px; }
+      .current-card-area .stat-value { font-size: 10px; }
+      .current-card-area .empty { padding: 6px 4px; font-size: 10px; line-height: 1.25; }
+      .staged-player-card::after { padding: 2px; font-size: 9px; }
+
+      /* Center action bar: hide verbose legend on small screens */
+      .center-action .combat-legend { display: none; }
+      #actionLabel {
+        flex: 1 1 auto;
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.25;
+        text-align: left;
+      }
+      .center-action button {
+        flex: 0 0 auto;
+        min-height: 36px;
+        padding: 4px 14px;
+        font-size: 12px;
+      }
+
+      /* Player hand: tight & immediately tappable */
+      .player-hand-panel h2 { font-size: 11px; }
+      .deck-button { min-height: 24px; padding: 2px 6px; font-size: 10px; }
+      #battleScreen :is(#playerHand, #enemyHand) .card-name {
+        min-height: 18px;
+        font-size: clamp(7px, 2vw, 9.5px);
+      }
+      #battleScreen :is(#playerHand, #enemyHand) .stats {
+        min-height: 22px;
+      }
+
+      /* Winner banner & compact battle log */
+      .winner { margin: 2px 0; font-size: 13px; }
+      #battleLog {
+        min-height: 0;
+        max-height: 54px;
+        overflow-y: auto;
+        padding: 4px 6px;
+        font-size: 10px;
+        line-height: 1.3;
+      }
+    }
+
   </style>
   <style id="embedded-arnuri-art">
     :root {
@@ -2520,7 +2681,7 @@
       if (cell.event === "tutorial-town-start") return {icon:"👴",title:"마을 · 할아버지",kind:"start"};
       if (cell.event === "tutorial-town-exit") return {icon:"🌾",title:"평원으로 가는 길",kind:"wild"};
       if (cell.event === "tutorial-candidate-duel") return {icon:"🧔",title:`주변 일 담당 듀얼리스트 ${cell.duelistName}`,kind:"mob"};
-      if (cell.event === "tutorial-duelist") return {icon:"🧔",title:"낯선 남성",kind:"mob"};
+      if (cell.event === "tutorial-duelist") return {icon:"🧔",title:"낯선 남성",kind:"other"};
       if (cell.event === "tutorial-duelist-left") return {icon:"💨",title:"남성이 떠난 자리",kind:"nothing"};
       if (cell.event === "tutorial-village" || cell.event === "tutorial-castle-start") return {icon:"🏘️",title:cell.event==="tutorial-village"?"마을":"마을 출발",kind:"start"};
       if (cell.event === "plains-town-gate") return {icon:"🏘️",title:"마을로 돌아가는 길",kind:"start"};
@@ -3393,12 +3554,19 @@
   function startTutorialDuel(cell) {
     if (state.tutorialMapId===2 && cell.event==="tutorial-duelist") {
       const pool=CARD_DATA.filter(card=>!["바위","바위 슬라임"].includes(card.name));
-      const opponents=shuffle(pool).slice(0,3);
+      const opponents=shuffle(pool).slice(0,5);
+      if (opponents.length<5) {
+        showNotice("tutorialDuelistPoolIncomplete",{candidateName:"낯선 남성",total:5},showMap);
+        return;
+      }
       if (!beginEncounter("튜토리얼 · 낯선 남성과의 결투","tutorial-duelist")) return;
-      state.enemyCards=opponents.map((data,index)=>makeCard(data,3+Math.floor(Math.random()*2),true,{id:`tutorial-duelist-${index}-${data.name}`}));
-      state.mvpCard=null; state.bossPhase=0; state.encounterNames=state.enemyCards.map(card=>card.name);
-      logElement.textContent="낯선 남성은 레벨 3~4의 몬스터 세 마리를 데리고 있습니다. 몬스터들이 차례로 몰려옵니다.";
-      setEnemyCard();
+      const rivalDeck=shuffle(opponents.map((data,index)=>makeCard(data,3+Math.floor(Math.random()*2),true,{id:`tutorial-duelist-${index}-${data.name}`})));
+      state.enemyHand=rivalDeck.splice(0,3);
+      state.enemyDeck=rivalDeck;
+      state.enemyCards=[];
+      state.mvpCard=null; state.bossPhase=0; state.encounterNames=opponents.map(card=>card.name);
+      logElement.textContent="낯선 남성은 레벨 3~4의 몬스터 카드 다섯 장으로 덱을 짰습니다.";
+      void showFrontierDuelDiceIntro("낯선 남성");
       return;
     }
     const count=Math.max(1,Math.min(4,Number(cell.duelistMonsterCount)||2));
@@ -3522,6 +3690,20 @@
     await delay(1450);
     if (state.gameId!==gameId) return;
     overlay.classList.add("hidden");
+    if (state.eventType==="tutorial-duelist") {
+      const tutorialLines=[
+        "이게 듀얼이다! 주사위로 첫 공격자와 방어자를 정하지.",
+        "방어자가 먼저 방어 카드를 골라 세트해. 아직 상대에게는 보이지 않아.",
+        "공격자는 그 카드를 확인한 뒤, 맞설 공격 카드를 세트하는 거다.",
+        "준비됐으면 전투를 시작해. 라운드가 끝나면 공격과 방어가 바뀐다."
+      ];
+      for (const text of tutorialLines) {
+        if (state.gameId!==gameId) return;
+        showBattleSpeech({speaker:"낯선 남성",emoji:"🧔",text},3650);
+        await delay(3650);
+      }
+      if (state.gameId!==gameId) return;
+    }
     deckButton.disabled=deckWasDisabled;
     setEnemyCard();
   }
@@ -4023,7 +4205,7 @@
     state.levelUpResults = [];
     state.encounterNames = [];
     state.eventType = eventType;
-    state.duelMode = eventType === "frontier-duelist" || eventType === "tutorial-plains-duelist";
+    state.duelMode = eventType === "frontier-duelist" || eventType === "tutorial-plains-duelist" || eventType === "tutorial-duelist";
     state.enemyDeck = []; state.enemyHand = [];
     state.duelAttacker = null; state.duelRound = 0; state.duelIntroText = "";
     state.activeDuelistId=null; state.duelOpponentThinking=false; state.duelTurnUiKey="";
@@ -5905,8 +6087,8 @@
       const scriptedDamage=player.currentHp;
       player.currentHp=0;
       received.set(player,received.get(player)+scriptedDamage);
-      showRoundImpact(playerCurrent,player,scriptedDamage,"몬스터들의 연속 공격");
-      messages.push("세 마리의 몬스터가 몰아붙여 버텨내지 못했습니다.");
+      showRoundImpact(playerCurrent,player,scriptedDamage,"낯선 남성의 실전 감각");
+      messages.push("낯선 남성의 능숙한 카드 운용에 밀려 버텨내지 못했습니다.");
     }
     const playerDead = player.currentHp <= 0;
     const enemyDead = enemy.currentHp <= 0;
@@ -5915,6 +6097,18 @@
     if (enemyDead) roundEffects.push(shatterMonsterCard(enemyCurrent, gameId, lethalHitTimes.get(enemy)));
     await Promise.all(roundEffects);
     if (gameId !== state.gameId) return;
+
+    if (state.eventType==="tutorial-duelist" && playerDead) {
+      const cardLessonLines=[
+        "좋아, 잘 봐라. 적 카드를 쓰러뜨리면 덱에서 카드 한 장을 뽑는다.",
+        "손패가 다 떨어지고 출전할 카드도 없으면 패배다. 덱과 손패를 잘 살펴!"
+      ];
+      for (const text of cardLessonLines) {
+        showBattleSpeech({speaker:"낯선 남성",emoji:"🧔",text},3600);
+        await delay(3600);
+        if (gameId!==state.gameId) return;
+      }
+    }
 
     if (playerDead) messages.push(`${player.name}이(가) 쓰러졌습니다.`);
     if (enemyDead) messages.push(`${enemy.name}이(가) 쓰러졌습니다.`);
