@@ -161,6 +161,9 @@
     .tutorial-speech-avatar { flex:none; font-size:26px; }
     .tutorial-speech-copy { flex:1; min-width:0; margin:0; }
     .tutorial-speech-copy strong { display:block; margin-bottom:3px; color:#fde68a; font-size:12px; }
+    .tutorial-speech-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+    .tutorial-speech-choice { width:100%; min-width:0; white-space:normal; line-height:1.3; }
+    @media(max-width:520px) { .tutorial-speech-choices { grid-template-columns:1fr; } }
     .map-legend {
       display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px;
       color:#e2d7b8; font-size:12px;
@@ -1239,7 +1242,7 @@
     <div class="tutorial-speech hidden" id="tutorialSpeech" role="status" aria-live="polite">
       <img class="tutorial-speech-scene-art hidden" id="tutorialSpeechSceneArt" alt="" />
       <span class="tutorial-speech-avatar" id="tutorialSpeechAvatar" aria-hidden="true">🧙</span>
-      <div class="tutorial-speech-copy"><strong id="tutorialSpeaker">나</strong><p id="tutorialSpeechText" style="margin:0"></p></div>
+      <div class="tutorial-speech-copy"><strong id="tutorialSpeaker">나</strong><p id="tutorialSpeechText" style="margin:0"></p><div class="tutorial-speech-choices hidden" id="tutorialSpeechChoices" role="group" aria-label="대화 선택지"></div></div>
       <button id="tutorialSpeechNext" type="button">계속</button>
     </div>
     <div class="map-legend">
@@ -1501,7 +1504,7 @@
     commandAttack: new Map(), // 전투용 카드 객체별 누적 보너스. 기본 스탯 및 저장과 분리합니다.
     bossPhase: 0, gameId: 0, selectedCampIds: new Set(), campBossId: null,
     deckEditorUnlocked: false, modalOnClose: null,
-    tutorialMode:false, tutorialStage:0, tutorialMapId:0, tutorialCompleted:false, tutorialSpeechOpen:false, tutorialAfterSpeech:null, tutorialDialogueLines:[], tutorialDialogueIndex:0, activeNotice:null,
+    tutorialMode:false, tutorialStage:0, tutorialMapId:0, tutorialCompleted:false, tutorialSpeechOpen:false, tutorialAfterSpeech:null, tutorialDialogueLines:[], tutorialDialogueIndex:0, tutorialDialogueChoices:[], activeNotice:null,
     tutorialPlainStartingCount:0, tutorialPlainVisitedOutside:false, tutorialPlainWildNames:[],
     plainsReturnMode:false, plainsMapState:null,
     homeTownMode:false, hasVisitedHome:false,
@@ -1898,6 +1901,10 @@
     state.homeTownMode = false; state.hasVisitedHome = false;
     state.guildProgress=emptyGuildProgress();
     state.adventureMapStates={}; state.completedStoryEventIds=[];
+    // A hard reset must discard in-memory snapshots too; otherwise saveGameState()
+    // can write a legacy plainsMapState back after the persistent key was removed.
+    state.plainsMapState=null; state.plainsReturnMode=false;
+    state.tutorialPlainStartingCount=0; state.tutorialPlainVisitedOutside=false; state.tutorialPlainWildNames=[];
     state.playerName="여행자"; state.lifePoints=3; state.lifeRecoveryAt=null; updateLifePointUI();
     state.currentCell = START_CELL;
     state.encounterReturnCell = null;
@@ -1946,7 +1953,7 @@
     $("retryButton").classList.add("hidden"); drawMap();
   }
 
-  function showTutorialDialogue(dialogueId, {onClose=null,illustration=null}={}) {
+  function showTutorialDialogue(dialogueId, {onClose=null,illustration=null,choices=[]}={}) {
     const speech=$("tutorialSpeech");
     const sceneArt=$("tutorialSpeechSceneArt");
     if (illustration) {
@@ -1970,6 +1977,7 @@
     state.tutorialAfterSpeech=onClose;
     state.tutorialDialogueLines=lines;
     state.tutorialDialogueIndex=0;
+    state.tutorialDialogueChoices=Array.isArray(choices)?choices:[];
     renderTutorialDialogueLine();
   }
 
@@ -1979,6 +1987,17 @@
     $("tutorialSpeaker").textContent=line.speaker || "나";
     $("tutorialSpeechAvatar").textContent=line.emoji || "🧙";
     $("tutorialSpeechText").textContent=line.text || "";
+    const choices=$("tutorialSpeechChoices");
+    choices.replaceChildren();
+    const showChoices=state.tutorialDialogueIndex===state.tutorialDialogueLines.length-1 && state.tutorialDialogueChoices.length>0;
+    choices.classList.toggle("hidden",!showChoices);
+    $("tutorialSpeechNext").classList.toggle("hidden",showChoices);
+    if (showChoices) state.tutorialDialogueChoices.forEach((choice,index)=>{
+      const button=document.createElement("button");
+      button.type="button"; button.className="tutorial-speech-choice"; button.textContent=choice.label||"선택";
+      button.addEventListener("click",()=>chooseTutorialDialogueChoice(index));
+      choices.append(button);
+    });
     $("tutorialSpeechNext").textContent=state.tutorialDialogueIndex < state.tutorialDialogueLines.length-1 ? "다음" : "계속";
     $("tutorialSpeech").classList.remove("hidden");
     drawMap();
@@ -1995,14 +2014,32 @@
       renderTutorialDialogueLine();
       return;
     }
+    if (state.tutorialDialogueChoices.length) return;
+    finishTutorialDialogue();
+  }
+
+  function finishTutorialDialogue(selectedChoice=null) {
     state.tutorialSpeechOpen=false;
     state.tutorialDialogueLines=[];
     state.tutorialDialogueIndex=0;
+    state.tutorialDialogueChoices=[];
     $("tutorialSpeech").classList.add("hidden");
+    $("tutorialSpeechChoices").replaceChildren();
+    $("tutorialSpeechChoices").classList.add("hidden");
+    $("tutorialSpeechNext").classList.remove("hidden");
     const onClose=state.tutorialAfterSpeech;
     state.tutorialAfterSpeech=null;
     drawMap();
-    if (typeof onClose === "function") onClose();
+    if (selectedChoice) {
+      if (typeof selectedChoice.onSelect === "function") selectedChoice.onSelect();
+    } else if (typeof onClose === "function") onClose();
+  }
+
+  function chooseTutorialDialogueChoice(index) {
+    if (!state.tutorialSpeechOpen || state.tutorialDialogueIndex!==state.tutorialDialogueLines.length-1) return;
+    const choice=state.tutorialDialogueChoices[index];
+    if (!choice) return;
+    finishTutorialDialogue(choice);
   }
 
   function initializeTownTutorialMap() {
@@ -2451,6 +2488,10 @@
       const story= getAdventureMapConfig()?.fixedStoryEvents?.find(event=>event.id===cell.fixedStoryEventId);
       const seen=(state.completedStoryEventIds||[]).includes(cell.fixedStoryEventId);
       return {icon:seen?"🗿":"📖",title:story?.title||"이야기 흔적",kind:"story"};
+    }
+    if (cell.event==="tutorial-plains-duelist-complete") {
+      const duelist=findFrontierDuelist(cell.duelistId);
+      return {icon:duelist?.emoji||"🧔",title:`${duelist?.name||"평원의 듀얼리스트"} · 결투 완료`,kind:"other"};
     }
     if (cell.event==="tutorial-plains-duelist" && cell.explorationComplete) {
       const duelist=findFrontierDuelist(cell.duelistId);
@@ -3252,14 +3293,24 @@
         cell.cleared=true; cell.explorationComplete=true; drawMap(); saveGameState();
       }}); return;
     }
+    if (cell.event==="tutorial-plains-duelist-complete") {
+      cell.failed=false; cell.cleared=true; cell.explorationComplete=true;
+      drawMap(); saveGameState(); return;
+    }
     if (cell.event==="tutorial-plains-duelist") {
+      if (cell.duelResolved && cell.duelRewardGranted) {
+        cell.event="tutorial-plains-duelist-complete";
+        cell.failed=false; cell.cleared=true; cell.explorationComplete=true;
+        drawMap(); saveGameState(); return;
+      }
+      if (cell.duelResolved) cell.duelResolved=false;
       if (cell.duelAttempted) {
         const duelist=findFrontierDuelist(cell.duelistId);
-        cell.failed=false; cell.cleared=true; cell.explorationComplete=true;
+        cell.failed=false; cell.cleared=false; cell.explorationComplete=false;
         cell.resultText=`${duelist?.name||"평원의 듀얼리스트"}와 대화`;
-        showTutorialDialogue(cell.repeatDialogueKey,{onClose:()=>{drawMap();saveGameState();}});
+        showTutorialDialogue(cell.repeatDialogueKey,{choices:getTutorialPlainsDuelChoices(cell,true),onClose:()=>{drawMap();saveGameState();}});
       } else {
-        showTutorialDialogue(cell.dialogueKey,{onClose:()=>startTutorialPlainsDuel(cell)});
+        showTutorialDialogue(cell.dialogueKey,{choices:getTutorialPlainsDuelChoices(cell,false)});
       }
       return;
     }
@@ -3391,6 +3442,29 @@
     state.encounterNames=opponentCards.map(card=>card.name);
     logElement.textContent=`${duelist.name}은(는) 튜토리얼 몬스터 레벨 1 다섯 마리로 구성한 초보자 덱을 사용합니다.`;
     void showFrontierDuelDiceIntro(duelist.name);
+  }
+
+  function getTutorialPlainsDuelChoices(cell,isRetry=false) {
+    return [
+      {label:isRetry?"다시 도전하기":"지금 도전하기",onSelect:()=>startTutorialPlainsDuelFromChoice(cell)},
+      {label:"다음에 듀얼해보자",onSelect:()=>deferTutorialPlainsDuel(cell)}
+    ];
+  }
+
+  function startTutorialPlainsDuelFromChoice(cell) {
+    if (Number.isInteger(cell?.id) && state.currentCell!==cell.id) {
+      state.encounterReturnCell=state.currentCell;
+      state.currentCell=cell.id;
+    }
+    startTutorialPlainsDuel(cell);
+  }
+
+  function deferTutorialPlainsDuel(cell) {
+    if (!cell) return;
+    cell.failed=false; cell.cleared=false; cell.explorationComplete=false; cell.duelResolved=false;
+    cell.resultText="";
+    state.mapRetreat=null;
+    drawMap(); saveGameState();
   }
 
   async function showFrontierDuelDiceIntro(opponentName) {
@@ -6058,6 +6132,7 @@
       const duelist=findFrontierDuelist(cell.duelistId);
       const reward=ITEM_DATA.find(item=>item.id===cell.rewardItemId);
       cell.duelAttempted=true; cell.duelResolved=true; cell.failed=false;
+      cell.event="tutorial-plains-duelist-complete";
       cell.resultText=`${duelist?.name||"평원의 듀얼리스트"}와의 결투`;
       if (reward && !cell.duelRewardGranted) {
         state.itemInventory[reward.id]=(state.itemInventory[reward.id]||0)+1;
@@ -6170,13 +6245,13 @@
         showTutorialDialogue(cell.duelistDismissal,{onClose:()=>{state.mapRetreat=null;drawMap();}});
       });
     } else if (state.eventType === "tutorial-plains-duelist") {
-      const duelist=findFrontierDuelist(cell.duelistId);
       showBattleResult("battleDefeat",{retreatHint},false,async()=>{
         await showMapAfterDefeat(battleCell,"패배",false);
-        cell.failed=false; cell.cleared=true; cell.explorationComplete=true; cell.duelResolved=true;
-        cell.resultText=`${duelist?.name||"평원의 듀얼리스트"}와의 결투`;
+        cell.duelAttempted=true; cell.failed=false; cell.cleared=false; cell.explorationComplete=false; cell.duelResolved=false;
+        cell.resultText="";
         state.mapRetreat=null;
         drawMap(); saveGameState();
+        showTutorialDialogue(cell.repeatDialogueKey,{choices:getTutorialPlainsDuelChoices(cell,true),onClose:()=>{drawMap();saveGameState();}});
       });
     } else if (state.eventType === "tutorial-duelist") {
       showBattleResult("duelistDefeat",{},false,async () => {
