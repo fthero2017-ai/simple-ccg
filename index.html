@@ -3578,10 +3578,13 @@
     }
     const candidateName=cell.duelistName||"낯선 남성";
     if (!beginEncounter(`튜토리얼 · 결투 상대 ${candidateName}`,"tutorial-candidate-duel")) return;
-    state.enemyCards=opponents.map((data,index)=>makeCard(data,1,true,{id:`tutorial-duelist-${state.currentCell}-${index}-${data.name}`}));
-    state.mvpCard=null; state.bossPhase=0; state.encounterNames=state.enemyCards.map(card=>card.name);
-    logElement.textContent=`상대는 레벨 1 몬스터를 ${count}마리 데리고 있습니다. 차례로 대결하세요.`;
-    setEnemyCard();
+    const rivalDeck=shuffle(opponents.map((data,index)=>makeCard(data,3,true,{id:`tutorial-candidate-${state.currentCell}-${index}-${data.name}`})));
+    state.enemyHand=rivalDeck.splice(0,Math.min(3,rivalDeck.length));
+    state.enemyDeck=rivalDeck;
+    state.enemyCards=[];
+    state.mvpCard=null; state.bossPhase=0; state.encounterNames=opponents.map(card=>card.name);
+    logElement.textContent=`${candidateName}은(는) 레벨 3 몬스터 카드 ${count}장으로 덱을 짰습니다.`;
+    void showFrontierDuelDiceIntro(candidateName);
   }
 
   function startTutorialPlainsDuel(cell) {
@@ -3733,10 +3736,13 @@
       return;
     }
     if (!beginEncounter("튜토리얼 · 영주 의뢰 전 실전 확인","tutorial-castle-exam")) return;
-    state.enemyCards=opponents.map((data,index)=>makeCard(data,3,true,{id:`castle-exam-${index}-${data.name}`}));
-    state.mvpCard=null; state.bossPhase=0; state.encounterNames=state.enemyCards.map(card=>card.name);
-    logElement.textContent="낯선 남성은 영주의 부탁을 받아 마지막 실전 확인을 맡았습니다. 레벨 3 몬스터 세 마리가 차례로 출전합니다.";
-    setEnemyCard();
+    const rivalDeck=shuffle(opponents.map((data,index)=>makeCard(data,3,true,{id:`castle-exam-${index}-${data.name}`})));
+    state.enemyHand=rivalDeck.splice(0,Math.min(3,rivalDeck.length));
+    state.enemyDeck=rivalDeck;
+    state.enemyCards=[];
+    state.mvpCard=null; state.bossPhase=0; state.encounterNames=opponents.map(card=>card.name);
+    logElement.textContent="낯선 남성(훈련 교관)은 영주의 부탁을 받아 마지막 실전 확인을 듀얼로 진행합니다. 레벨 3 몬스터 3장 덱입니다.";
+    void showFrontierDuelDiceIntro("낯선 남성(훈련 교관)");
   }
 
   function startTutorialPlainBattle(cell) {
@@ -4205,7 +4211,7 @@
     state.levelUpResults = [];
     state.encounterNames = [];
     state.eventType = eventType;
-    state.duelMode = eventType === "frontier-duelist" || eventType === "tutorial-plains-duelist" || eventType === "tutorial-duelist";
+    state.duelMode = eventType === "frontier-duelist" || eventType === "tutorial-plains-duelist" || eventType === "tutorial-duelist" || eventType === "tutorial-candidate-duel" || eventType === "tutorial-castle-exam";
     state.enemyDeck = []; state.enemyHand = [];
     state.duelAttacker = null; state.duelRound = 0; state.duelIntroText = "";
     state.activeDuelistId=null; state.duelOpponentThinking=false; state.duelTurnUiKey="";
@@ -4536,12 +4542,28 @@
     },duration);
   }
 
+  function getActiveDuelOpponentMeta() {
+    if (state.eventType==="tutorial-castle-exam") return {name:"낯선 남성(훈련 교관)",emoji:"🧔"};
+    if (state.eventType==="tutorial-candidate-duel") {
+      const name=state.cells[state.currentCell]?.duelistName||"낯선 남성";
+      return {name,emoji:"🧔"};
+    }
+    const duelist=findFrontierDuelist(state.activeDuelistId);
+    return duelist ? {name:duelist.name,emoji:duelist.emoji||"👤"} : {name:"상대",emoji:"👤"};
+  }
+
   function pickFrontierDuelBark(key) {
     const duelist=findFrontierDuelist(state.activeDuelistId);
     const specific=duelist?.battleBarks?.[key];
     const defaults=DUELIST_DATA.battleBarks?.[key];
     const lines=Array.isArray(specific)&&specific.length?specific:defaults;
-    return Array.isArray(lines)&&lines.length?lines[Math.floor(Math.random()*lines.length)]:null;
+    if (!Array.isArray(lines)||!lines.length) return null;
+    const picked=lines[Math.floor(Math.random()*lines.length)];
+    if (!duelist && (state.eventType==="tutorial-candidate-duel" || state.eventType==="tutorial-castle-exam")) {
+      const meta=getActiveDuelOpponentMeta();
+      return {...picked,speaker:meta.name,emoji:meta.emoji};
+    }
+    return picked;
   }
 
   function showBattleSpeech(line,duration=2350) {
