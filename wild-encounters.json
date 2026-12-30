@@ -233,10 +233,10 @@
       "hint": "연못가에서 먹을 수 있는 통통하고 수분 많은 걸 찾는 것 같아."
     },
     "엉겅퀴 폴짝이": {
-      "situation": "엉겅퀴 폴짝이은 풀밭을 뛰놀다 발을 삐끗했는지 절뚝거린다.",
+      "situation": "엉겅퀴 폴짝이는 풀밭을 뛰놀다 발을 삐끗했는지 절뚝거린다.",
       "preferredItem": "붕대",
-      "acceptText": "다친 발을 붕대로 감싸 주자 엉겅퀴 폴짝이은 다시 가볍게 폴짝인다.",
-      "rejectText": "엉겅퀴 폴짝이은 그 물건을 살펴보다 다친 발에는 도움이 되지 않는 듯 고개를 젓는다.",
+      "acceptText": "다친 발을 붕대로 감싸 주자 엉겅퀴 폴짝이는 다시 가볍게 폴짝인다.",
+      "rejectText": "엉겅퀴 폴짝이는 그 물건을 살펴보다 다친 발에는 도움이 되지 않는 듯 고개를 젓는다.",
       "hint": "삐끗한 발을 감싸 잠시 보호할 만한 게 필요해 보여."
     },
     "황혼등불": {
@@ -262,15 +262,30 @@
     }
   },
   "tutorialPlains": {
-    "_설명": "튜토리얼 평원 전용 배분입니다. 엉겅퀴 폴짝이은 첫 튜토리얼 맵에서 이미 합류합니다. 시작 붕대 1개와 fieldItemDrops 6개를 사용해 남은 평원 동료 7종의 선호 아이템 수량을 맞춥니다.",
+    "_설명": "튜토리얼 평원은 21칸입니다. 첫 동료 바위 슬라임과 첫 맵의 엉겅퀴 폴짝이에 더해, 아래 세 동료를 영입하면 초반 동료 다섯을 갖춥니다. fieldItemDrops는 평원 내 네 아이템 칸에 지급하며, starterItem은 첫 진입 때 한 번 지급합니다.",
     "starterItem": "붕대",
+    "recruitMonsterNames": [
+      "밤안개 정령",
+      "고사리 숲꼬마",
+      "황혼등불"
+    ],
     "fieldItemDrops": [
       "붕대",
       "달콤한 열매",
       "달콤한 열매",
-      "달콤한 열매",
-      "반짝이는 돌",
       "반짝이는 돌"
+    ],
+    "fixedCells": [
+      { "cell": 17, "event": "tutorial-wild", "wildMonsterName": "밤안개 정령" },
+      { "cell": 12, "event": "tutorial-wild", "wildMonsterName": "고사리 숲꼬마" },
+      { "cell": 7, "event": "tutorial-wild", "wildMonsterName": "황혼등불" },
+      { "cell": 15, "event": "tutorial-plains-duelist", "dialogueKey": "plainsDuelistMira", "duelistId": "plains-mira", "repeatDialogueKey": "plainsDuelistMiraEncouragement", "victoryDialogueKey": "plainsDuelistMiraVictory", "rewardItemId": "반짝이는 돌" },
+      { "cell": 13, "event": "tutorial-plains-duelist", "dialogueKey": "plainsDuelistGaram", "duelistId": "plains-garam", "repeatDialogueKey": "plainsDuelistGaramEncouragement", "victoryDialogueKey": "plainsDuelistGaramVictory", "rewardItemId": "달콤한 열매" },
+      { "cell": 18, "event": "tutorial-plains-scene", "dialogueKey": "plainsSceneBrook" },
+      { "cell": 11, "event": "tutorial-plains-scene", "dialogueKey": "plainsSceneRest" },
+      { "cell": 8, "event": "tutorial-plains-scene", "dialogueKey": "plainsSceneTracks" },
+      { "cell": 1, "event": "tutorial-guarded-cave" },
+      { "cell": 2, "event": "tutorial-evolution-lake" }
     ]
   }
 }

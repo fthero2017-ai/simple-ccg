@@ -303,6 +303,84 @@
       "rarity": "에인션트",
       "detailedDescription": "대결 시작 시 상대 몬스터의 특수능력을 해당 1대1 대결 동안 무효화합니다. 상대의 기본 능력치와 일반 공격에는 영향을 주지 않으며, 상대에게 특수능력이 없으면 효과가 적용되지 않습니다.",
       "flavorText": "오래된 유적의 문장을 지키도록 만들어진 작은 봉인 정령이다. 위험한 기운이 깨어나면 주변의 소리를 잠재워 그 힘이 퍼지는 것을 막고, 임무가 끝나면 다시 고요 속으로 돌아간다."
+    },
+    {
+      "name": "잔불등갑 수호수",
+      "emoji": "🐢",
+      "atk": 2,
+      "hp": 7,
+      "spd": 1,
+      "element": "화속성",
+      "maxLevel": 10,
+      "canEvolve": false,
+      "evolutionItem": null,
+      "evolvesInto": null,
+      "tier": 2,
+      "rarity": "에픽",
+      "detailedDescription": "조우 중 이 몬스터가 처음으로 치명적인 피해를 받을 때, 해당 피해량을 1로 낮춥니다. 조우당 1회 발동합니다.",
+      "flavorText": "등껍질 틈에 작은 불씨를 품고 다니는 거북형 몬스터입니다. 느리지만 동료가 위험해지면 먼저 몸을 들이밀어 공격을 막습니다. 한 번의 치명상을 버틴 뒤에도 살아남으면, 남은 힘으로 다음 적과의 싸움까지 앞에서 지켜냅니다.",
+      "battleEntranceLines": [
+        {
+          "speaker": "잔불등갑 수호수",
+          "emoji": "🐢",
+          "text": "천천히 가도 좋아. 내가 앞에 설 테니."
+        }
+      ],
+      "battleVictoryLines": [
+        "내가 버틴 틈으로 가. 다음 길은 너희가 열어."
+      ]
+    },
+    {
+      "name": "역패 광대",
+      "emoji": "🃏",
+      "atk": 2,
+      "hp": 2,
+      "spd": 6,
+      "element": "암속성",
+      "maxLevel": 10,
+      "canEvolve": false,
+      "evolutionItem": null,
+      "evolvesInto": null,
+      "tier": 2,
+      "rarity": "에인션트",
+      "detailedDescription": "대결 시작 시 상대 몬스터의 현재 남은 체력과 스피드를 교환합니다. 기존 스피드는 최대 체력과 현재 체력이 되고, 기존 남은 체력은 스피드가 됩니다. 변경 사항은 해당 조우 동안 유지됩니다.",
+      "flavorText": "낡은 무대와 버려진 패를 찾아다니는 장난스러운 광대입니다. 상대의 남은 체력과 스피드를 뒤집어 전투의 리듬을 바꿉니다. 빠르게 달리던 적을 느리게 만들 수 있지만, 그 스피드만큼의 체력을 되돌려주는 양날의 재주입니다.",
+      "battleEntranceLines": [
+        {
+          "speaker": "역패 광대",
+          "emoji": "🃏",
+          "text": "어서 골라 봐. 네 강점이 어디 붙어 있는지."
+        }
+      ],
+      "battleVictoryLines": [
+        "빠르게 달리는 것만이 답은 아니지."
+      ]
+    },
+    {
+      "name": "마지막별 추적자",
+      "emoji": "🐺",
+      "atk": 3,
+      "hp": 4,
+      "spd": 3,
+      "element": "풍속성",
+      "maxLevel": 10,
+      "canEvolve": false,
+      "evolutionItem": null,
+      "evolvesInto": null,
+      "tier": 2,
+      "rarity": "레어",
+      "detailedDescription": "몬스터전과 듀얼전에서 손패가 비어 있으면 이 몬스터의 스피드를 상대보다 1 높게 설정합니다. 양쪽이 동시에 발동하면 공격측 능력을 먼저 적용하고, 방어측 능력은 변경된 공격측 스피드를 기준으로 적용합니다. 변경 사항은 해당 조우 동안 유지됩니다.",
+      "flavorText": "별빛이 드문 밤에 홀로 길을 찾는 날렵한 몬스터입니다. 공격력과 체력, 스피드가 고르게 발달했습니다. 손에 카드가 하나도 남지 않으면 더는 물러설 곳이 없다고 여기고 마지막 힘을 끌어내 질주합니다.",
+      "battleEntranceLines": [
+        {
+          "speaker": "마지막별 추적자",
+          "emoji": "🐺",
+          "text": "별빛이 끊겼네. 이제 망설일 이유도 없어."
+        }
+      ],
+      "battleVictoryLines": [
+        "마지막 한 걸음이 가장 빨랐어."
+      ]
     }
   ],
   "abilities": {
@@ -534,6 +612,28 @@
       "skillName": "능력 봉인",
       "text": "전투 시작 시 상대 특수능력 봉인.",
       "effect": "abilityNullifier"
+    },
+    "잔불등갑 수호수": {
+      "title": "잔불등갑 수호수",
+      "skillName": "마지막 불씨",
+      "text": "조우 중 치명적인 피해를 받을 때, 피해량을 1로 낮춥니다. 조우당 1회.",
+      "effect": "fatalDamageReduction",
+      "activationLine": "윽… 불씨 하나면 아직 버틸 수 있어!"
+    },
+    "역패 광대": {
+      "title": "역패 광대",
+      "skillName": "뒤집힌 패",
+      "text": "대결 시작 시 상대의 남은 체력과 스피드를 교환.",
+      "effect": "speedHealthSwap",
+      "activationLine": "패를 뒤집는다! 네 남은 체력은 속도로, 속도는 체력으로!"
+    },
+    "마지막별 추적자": {
+      "title": "마지막별 추적자",
+      "skillName": "마지막 질주",
+      "text": "손패가 비어 있으면 상대보다 스피드 + 1.",
+      "effect": "lastHandSpeed",
+      "amount": 1,
+      "activationLine": "빈손이면 충분해. 내가 먼저 도착한다!"
     }
   },
   "tutorialMonsters": {
@@ -725,6 +825,13 @@
       "emoji": "🌵",
       "atk": 4,
       "hp": 4,
+      "battleEntranceLines": [
+        {
+          "speaker": "가시군주 베스",
+          "emoji": "🌵",
+          "text": "이 숲의 가시는 장식이 아니다. 한 발짝 더 오면 길을 막겠다."
+        }
+      ],
       "spd": 4,
       "element": "지속성",
       "maxLevel": 10,
@@ -741,6 +848,13 @@
       "emoji": "🪨",
       "atk": 3,
       "hp": 7,
+      "battleEntranceLines": [
+        {
+          "speaker": "브램블록",
+          "emoji": "🪨",
+          "text": "뿌리와 바위가 하나가 되었다. 이 경계는 내가 지킨다!"
+        }
+      ],
       "spd": 2,
       "element": "지속성",
       "maxLevel": 10,
@@ -757,6 +871,13 @@
       "emoji": "🌙",
       "atk": 3,
       "hp": 3,
+      "battleEntranceLines": [
+        {
+          "speaker": "녹스루미",
+          "emoji": "🌙",
+          "text": "달빛은 숨은 흔적까지 비춘다. 네가 찾는 길도 여기서 끝내주지."
+        }
+      ],
       "spd": 6,
       "element": "암속성",
       "maxLevel": 10,
@@ -773,6 +894,13 @@
       "emoji": "🌿",
       "atk": 4,
       "hp": 6,
+      "battleEntranceLines": [
+        {
+          "speaker": "월소택 미렐",
+          "emoji": "🌿",
+          "text": "늪의 물결이 네 발걸음을 먼저 알려줬어. 여기서 더는 지나갈 수 없어."
+        }
+      ],
       "spd": 2,
       "element": "수속성",
       "maxLevel": 10,
@@ -805,6 +933,13 @@
       "emoji": "🏮",
       "atk": 4,
       "hp": 4,
+      "battleEntranceLines": [
+        {
+          "speaker": "황혼등 글로움",
+          "emoji": "🏮",
+          "text": "이 밤길은 내가 밝히고, 여기서 네 여정은 멈추게 하겠다."
+        }
+      ],
       "spd": 4,
       "element": "암속성",
       "maxLevel": 10,
@@ -837,6 +972,13 @@
       "emoji": "🪶",
       "atk": 4,
       "hp": 5,
+      "battleEntranceLines": [
+        {
+          "speaker": "수정깃 퀼럼",
+          "emoji": "🪶",
+          "text": "높은 바람이 다 전해줬어. 네가 마지막까지 싸울 생각이라는 것도!"
+        }
+      ],
       "spd": 3,
       "element": "풍속성",
       "maxLevel": 10,

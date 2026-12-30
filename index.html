@@ -154,6 +154,10 @@
       .home-monster-button { padding:8px; font-size:13px; }
     }
     .tutorial-speech { display:flex; align-items:flex-start; gap:10px; max-width:620px; margin:0 auto 12px; padding:12px; border:1px solid #fde68a; border-radius:14px; color:#fff7d6; background:linear-gradient(145deg,#172033f2,#293449f5); box-shadow:0 8px 24px #02061788; line-height:1.5; }
+    .tutorial-speech.with-illustration { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; }
+    .tutorial-speech-scene-art { width:100%; aspect-ratio:16 / 9; object-fit:cover; grid-column:1 / -1; border:1px solid rgba(253,230,138,.42); border-radius:10px; background:#0f172a; }
+    .tutorial-speech.with-illustration .tutorial-speech-scene-art { display:block; }
+    .tutorial-speech.with-illustration #tutorialSpeechNext { align-self:end; }
     .tutorial-speech-avatar { flex:none; font-size:26px; }
     .tutorial-speech-copy { flex:1; min-width:0; margin:0; }
     .tutorial-speech-copy strong { display:block; margin-bottom:3px; color:#fde68a; font-size:12px; }
@@ -303,6 +307,44 @@
       display: flex; justify-content: space-between; align-items: center;
       gap: 8px; flex-wrap: wrap;
     }
+    .duel-dice-roll {
+      position:fixed; inset:0; z-index:1000; display:grid; place-items:center;
+      padding:14px; background:rgba(3,7,18,.82); backdrop-filter:blur(5px);
+    }
+    .duel-dice-roll.hidden { display:none; }
+    .dice-roll-card {
+      width:min(420px,calc(100vw - 28px)); padding:20px 16px; border:1px solid #eabf62;
+      border-radius:18px; color:#fff7df; text-align:center;
+      background:linear-gradient(145deg,#243342,#101925 72%); box-shadow:0 18px 60px #000b;
+    }
+    .dice-roll-card h2 { margin:0 0 6px; color:#f8d983; font-size:clamp(18px,5vw,24px); }
+    .dice-roll-message { min-height:2.8em; margin:0 0 16px; color:#e2e8f0; font-size:14px; line-height:1.4; }
+    .duel-dice-pair { display:flex; justify-content:center; align-items:flex-start; gap:clamp(24px,10vw,64px); }
+    .duel-die-side { min-width:92px; display:grid; justify-items:center; gap:8px; font-weight:700; }
+    .duel-die-side strong { color:#f1dfb2; font-size:14px; }
+    .dice-face {
+      width:68px; height:68px; display:grid; grid-template:repeat(3,1fr)/repeat(3,1fr);
+      padding:9px; border:2px solid #fff5d6; border-radius:13px; background:linear-gradient(145deg,#fffdf5,#e8d8b4);
+      box-shadow:0 7px 0 #8b6a39,0 10px 16px #0008; transform-origin:center;
+    }
+    .dice-face.is-rolling { animation:diceTumble .34s ease-in-out infinite; }
+    .duel-die-side:last-child .dice-face.is-rolling { animation-delay:-.17s; }
+    .dice-pip { width:10px; height:10px; align-self:center; justify-self:center; border-radius:50%; background:#263445; visibility:hidden; }
+    .dice-face[data-value="1"] .dice-pip:nth-child(5),
+    .dice-face[data-value="2"] .dice-pip:nth-child(1), .dice-face[data-value="2"] .dice-pip:nth-child(9),
+    .dice-face[data-value="3"] .dice-pip:nth-child(1), .dice-face[data-value="3"] .dice-pip:nth-child(5), .dice-face[data-value="3"] .dice-pip:nth-child(9),
+    .dice-face[data-value="4"] .dice-pip:nth-child(1), .dice-face[data-value="4"] .dice-pip:nth-child(3), .dice-face[data-value="4"] .dice-pip:nth-child(7), .dice-face[data-value="4"] .dice-pip:nth-child(9),
+    .dice-face[data-value="5"] .dice-pip:nth-child(1), .dice-face[data-value="5"] .dice-pip:nth-child(3), .dice-face[data-value="5"] .dice-pip:nth-child(5), .dice-face[data-value="5"] .dice-pip:nth-child(7), .dice-face[data-value="5"] .dice-pip:nth-child(9),
+    .dice-face[data-value="6"] .dice-pip:nth-child(1), .dice-face[data-value="6"] .dice-pip:nth-child(3), .dice-face[data-value="6"] .dice-pip:nth-child(4), .dice-face[data-value="6"] .dice-pip:nth-child(6), .dice-face[data-value="6"] .dice-pip:nth-child(7), .dice-face[data-value="6"] .dice-pip:nth-child(9) { visibility:visible; }
+    .dice-result { min-height:1.5em; margin:18px 0 0; color:#fde68a; font-weight:800; font-size:18px; }
+    @keyframes diceTumble {
+      0%,100% { transform:translate(0,0) rotate(0); }
+      25% { transform:translate(-6px,-9px) rotate(75deg); }
+      55% { transform:translate(7px,-4px) rotate(190deg); }
+      80% { transform:translate(-3px,3px) rotate(285deg); }
+    }
+    @media(max-width:360px) { .dice-roll-card { padding:17px 10px; } .dice-face { width:58px; height:58px; padding:7px; } }
+    @media(prefers-reduced-motion:reduce) { .dice-face.is-rolling { animation:none; } }
     .enemy-hand-panel { padding: 10px 12px; }
     .enemy-hand {
       display: flex; justify-content: center; align-items: center;
@@ -582,6 +624,43 @@
       min-height: 76px; padding: 10px; line-height: 1.5; white-space: pre-line;
     }
     .winner { margin: 8px 0; color: #facc15; text-align: center; font-size: 22px; font-weight: bold; }
+    .duel-turn-banner {
+      position:fixed; top:48%; left:50%; z-index:3100; display:flex; flex-direction:column; align-items:center;
+      min-width:min(270px,calc(100vw - 36px)); padding:13px 24px 11px; border:2px solid #fde68a; border-radius:16px;
+      color:#fff8dc; background:linear-gradient(135deg,rgba(127,29,29,.96),rgba(30,41,59,.97) 55%,rgba(30,64,175,.95));
+      box-shadow:0 0 0 4px rgba(15,23,42,.55),0 0 34px rgba(250,204,21,.72); text-align:center;
+      opacity:0; visibility:hidden; pointer-events:none; transform:translate(-50%,-50%) scale(.55) rotate(-4deg);
+    }
+    .duel-turn-banner.show { visibility:visible; animation:duelTurnImpact 1450ms cubic-bezier(.17,.82,.28,1) both; }
+    .duel-turn-banner strong { font-size:clamp(34px,9vw,62px); line-height:1; font-weight:1000; letter-spacing:.04em; text-shadow:0 3px #7f1d1d,0 0 18px rgba(253,224,71,.85); white-space:nowrap; }
+    .duel-turn-banner span { margin-top:6px; color:#e2e8f0; font-size:12px; font-weight:900; letter-spacing:.16em; }
+    @keyframes duelTurnImpact {
+      0% { opacity:0; transform:translate(-50%,-50%) scale(.38) rotate(-7deg); }
+      18% { opacity:1; transform:translate(-50%,-50%) scale(1.16) rotate(2deg); }
+      30% { transform:translate(-50%,-50%) scale(.96) rotate(-1deg); }
+      42%,78% { opacity:1; transform:translate(-50%,-50%) scale(1) rotate(0); }
+      100% { opacity:0; transform:translate(-50%,-50%) scale(1.12) rotate(1deg); }
+    }
+    .duel-speech-bubble {
+      position:fixed; top:max(10px,calc(env(safe-area-inset-top) + 8px)); left:50%; z-index:3200;
+      display:flex; align-items:center; gap:9px; width:max-content; max-width:calc(100vw - 22px); padding:9px 13px 10px 10px;
+      border:1px solid rgba(253,230,138,.9); border-radius:14px; color:#f8fafc;
+      background:linear-gradient(135deg,rgba(15,23,42,.97),rgba(49,46,35,.97));
+      box-shadow:0 7px 24px rgba(0,0,0,.48),0 0 16px rgba(250,204,21,.24);
+      opacity:0; visibility:hidden; pointer-events:none; transform:translate(-50%,-9px) scale(.96);
+      transition:opacity 160ms ease,transform 180ms ease,visibility 0s linear 180ms;
+    }
+    .duel-speech-bubble::after { content:""; position:absolute; top:100%; left:50%; border:7px solid transparent; border-top-color:#a38d54; transform:translateX(-50%); }
+    .duel-speech-bubble.visible { opacity:1; visibility:visible; transform:translate(-50%,0) scale(1); transition-delay:0s; }
+    .duel-speech-avatar { flex:none; display:grid; place-items:center; width:38px; height:38px; border:1px solid #fde68a; border-radius:50%; background:#334155; font-size:22px; }
+    .duel-speech-copy { min-width:0; }
+    .duel-speech-copy strong { display:block; margin-bottom:2px; color:#fde68a; font-size:11px; }
+    .duel-speech-copy p { margin:0; font-size:clamp(12px,3vw,14px); font-weight:750; line-height:1.35; overflow-wrap:anywhere; }
+    #battleScreen.duel-opponent-thinking #playerHand { pointer-events:none; opacity:.58; filter:saturate(.65); }
+    @media (prefers-reduced-motion: reduce) {
+      .duel-turn-banner.show { animation-duration:1ms; }
+      .duel-speech-bubble { transition-duration:1ms; }
+    }
     .battle-card-slot { position:relative; display:flex; justify-content:center; min-width:0; max-width:100%; }
     .battle-field:has(.is-shattering) { overflow:clip; }
     .battle-card-slot.is-shattering { pointer-events:none; }
@@ -1157,7 +1236,12 @@
     <h2 id="mapHeading">탐험 지도 · 아르누리 변방</h2>
     <p class="map-intro" id="mapIntro">출발 거점에서 미지의 땅을 탐험하세요. 안개 속의 장소는 발을 들여놓을 때 비로소 모습을 드러냅니다.</p>
     <button type="button" id="homeShortcutButton" class="home-shortcut hidden">🏠 내 집으로</button>
-    <div class="tutorial-speech hidden" id="tutorialSpeech" role="status" aria-live="polite"><span class="tutorial-speech-avatar" id="tutorialSpeechAvatar" aria-hidden="true">🧙</span><div class="tutorial-speech-copy"><strong id="tutorialSpeaker">나</strong><p id="tutorialSpeechText" style="margin:0"></p></div><button id="tutorialSpeechNext" type="button">계속</button></div>
+    <div class="tutorial-speech hidden" id="tutorialSpeech" role="status" aria-live="polite">
+      <img class="tutorial-speech-scene-art hidden" id="tutorialSpeechSceneArt" alt="" />
+      <span class="tutorial-speech-avatar" id="tutorialSpeechAvatar" aria-hidden="true">🧙</span>
+      <div class="tutorial-speech-copy"><strong id="tutorialSpeaker">나</strong><p id="tutorialSpeechText" style="margin:0"></p></div>
+      <button id="tutorialSpeechNext" type="button">계속</button>
+    </div>
     <div class="map-legend">
       <span>🧭 출발 거점</span><span>🌿 평온한 숲</span><span>🐾 야생 조우</span><span>🏕 진지</span>
       <span>⚔ 몬스터 무리</span><span>🎒 아이템</span><span>👑 보스 거점</span><span>🌫 미탐험 지역</span>
@@ -1185,6 +1269,19 @@
   </section>
 
   <section id="battleScreen" class="hidden">
+    <div id="duelTurnBanner" class="duel-turn-banner" aria-hidden="true"><strong id="duelTurnText">공격턴!</strong><span id="duelTurnRound">ROUND 1</span></div>
+    <div id="duelSpeechBubble" class="duel-speech-bubble" role="status" aria-live="polite" aria-atomic="true"><span id="duelSpeechAvatar" class="duel-speech-avatar" aria-hidden="true">🧙</span><div class="duel-speech-copy"><strong id="duelSpeechSpeaker"></strong><p id="duelSpeechText"></p></div></div>
+    <div class="duel-dice-roll hidden" id="duelDiceRoll" role="dialog" aria-modal="true" aria-labelledby="duelDiceTitle" aria-describedby="duelDiceMessage">
+      <div class="dice-roll-card">
+        <h2 id="duelDiceTitle">공격·방어 결정 주사위</h2>
+        <p class="dice-roll-message" id="duelDiceMessage" aria-live="polite">나와 상대가 주사위를 굴립니다.</p>
+        <div class="duel-dice-pair">
+          <div class="duel-die-side"><strong>나</strong><div class="dice-face is-rolling" id="playerDieFace" data-value="1" aria-label="내 주사위"><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span></div></div>
+          <div class="duel-die-side"><strong id="enemyDieLabel">상대</strong><div class="dice-face is-rolling" id="enemyDieFace" data-value="1" aria-label="상대 주사위"><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span><span class="dice-pip"></span></div></div>
+        </div>
+        <p class="dice-result" id="duelDiceResult">굴리는 중…</p>
+      </div>
+    </div>
     <div class="panel battle-top">
       <strong id="stageTitle">전투</strong>
       <div><button id="deckButton">보유 카드 확인</button><button id="mapButton" disabled>맵으로</button></div>
@@ -1385,6 +1482,10 @@
   let isRestoringSave = false;
   let saveFailureShown = false;
   let encounterCombatModifiers = new WeakMap();
+  let encounterAbilityUses = new WeakMap();
+  let cardBattleSpeechQueue = [];
+  let cardBattleSpeechBusy = false;
+  let cardBattleSpeechTimer = null;
   const state = {
     collection: [], deckIds: new Set(), itemInventory:{}, gold:0, lastBattleGoldReward:0, shopCardSequence:0, mapNumber: 1, cells:[],
     adventureMapStates:{}, completedStoryEventIds:[],
@@ -1392,13 +1493,17 @@
     currentCell: START_CELL, encounterReturnCell:null, mapSnapshot: [], encounterSnapshot: [], mobEncounterCount:0,
     mapAvatarCell:null, mapMoving:false, mapMoveToken:0, mapRetreat:null, mapPathPreview:[],
     levelUpResults: [], encounterNames: [], finalBossData: null,
-    playerDeck: [], playerHand: [], enemyCards: [], mvpCard: null,
+    playerDeck: [], playerHand: [], enemyCards: [], enemyDeck: [], enemyHand: [], mvpCard: null,
+    duelMode: false, duelAttacker: null, duelRound: 0, duelIntroText: "", duelEnemyRevealed: false,
+    activeDuelistId:null, duelOpponentThinking:false, duelTurnUiKey:"", duelBannerToken:0, duelBarkToken:0,
+    battleIntroBannerShown:false, bossEntranceShown:new Set(), presentedMonsterEntrances:new Set(),
     stagedPlayer: null, stagedPlayerIndex: null, stagedPlayerPersisted: false, stagedEnemy: null, phase: "map", eventType: null,
     commandAttack: new Map(), // 전투용 카드 객체별 누적 보너스. 기본 스탯 및 저장과 분리합니다.
     bossPhase: 0, gameId: 0, selectedCampIds: new Set(), campBossId: null,
     deckEditorUnlocked: false, modalOnClose: null,
     tutorialMode:false, tutorialStage:0, tutorialMapId:0, tutorialCompleted:false, tutorialSpeechOpen:false, tutorialAfterSpeech:null, tutorialDialogueLines:[], tutorialDialogueIndex:0, activeNotice:null,
     tutorialPlainStartingCount:0, tutorialPlainVisitedOutside:false, tutorialPlainWildNames:[],
+    plainsReturnMode:false, plainsMapState:null,
     homeTownMode:false, hasVisitedHome:false,
     guildProgress:{acceptedQuestIds:[],completedQuestIds:[],claimedEvolutionCardIds:[],rank:"미등록",battleWins:{},bossMapNumbers:[]},
     playerName:"여행자", lifePoints:3, lifeRecoveryAt:null
@@ -1460,6 +1565,7 @@
 
   function makeSaveRecord() {
     storeCurrentAdventureMapState();
+    storeCurrentPlainsMapState();
     return {
       version:SAVE_VERSION, savedAt:Date.now(),
       collection:state.collection.map(saveCardRecord), deckIds:[...state.deckIds],
@@ -1470,6 +1576,7 @@
       tutorialCompleted:state.tutorialCompleted, tutorialPlainStartingCount:state.tutorialPlainStartingCount,
       tutorialPlainVisitedOutside:state.tutorialPlainVisitedOutside,
       tutorialPlainWildNames:[...state.tutorialPlainWildNames],
+      plainsReturnMode:state.plainsReturnMode, plainsMapState:state.plainsMapState?JSON.parse(JSON.stringify(state.plainsMapState)):null,
       homeTownMode:state.homeTownMode, hasVisitedHome:state.hasVisitedHome,
       adventureMapStates:JSON.parse(JSON.stringify(state.adventureMapStates||{})),
       completedStoryEventIds:[...new Set(state.completedStoryEventIds||[])],
@@ -1568,6 +1675,7 @@
     };
     data.cells = updateCell(data.cells || []);
     if (data.adventureMapStates && typeof data.adventureMapStates==="object") data.adventureMapStates=updateCell(data.adventureMapStates);
+    if (data.plainsMapState && typeof data.plainsMapState==="object") data.plainsMapState=updateCell(data.plainsMapState);
   }
 
   function loadSavedGame() {
@@ -1601,16 +1709,25 @@
       state.tutorialMode=Boolean(data.tutorialMode); state.tutorialStage=Math.max(0,Math.floor(data.tutorialStage||0)); state.tutorialMapId=Math.max(0,Math.floor(data.tutorialMapId||0));
       state.tutorialCompleted=Boolean(data.tutorialCompleted); state.tutorialPlainStartingCount=Math.max(0,Math.floor(data.tutorialPlainStartingCount||0));
       state.tutorialPlainVisitedOutside=Boolean(data.tutorialPlainVisitedOutside); state.tutorialPlainWildNames=Array.isArray(data.tutorialPlainWildNames)?data.tutorialPlainWildNames:[];
+      state.plainsReturnMode=Boolean(data.plainsReturnMode); state.plainsMapState=data.plainsMapState&&Array.isArray(data.plainsMapState.cells)?data.plainsMapState:null;
       state.homeTownMode=Boolean(data.homeTownMode); state.hasVisitedHome=Boolean(data.hasVisitedHome);
       if (state.homeTownMode && state.cells.length===7) {
         state.cells.push({id:7,revealed:false,cleared:false,event:"town-shop",failed:false,resultText:"",mobRoster:null});
+      }
+      if (state.homeTownMode) {
+        for (const cell of state.cells) {
+          if (!cell) continue;
+          cell.revealed=true;
+          if (cell.id===0 && cell.event==="town-departure") cell.event="town-route-choice";
+          if (cell.id===1 && cell.event==="town-plain-return") cell.event=null;
+        }
       }
       state.guildProgress=normalizeGuildProgress(data.guildProgress);
       for (const [mapKey,snapshot] of Object.entries(state.adventureMapStates)) {
         const stage=getAdventureMapConfig(Number(mapKey));
         if (stage) applyFixedStoryEventsToCells(snapshot.cells,stage);
       }
-      const loadedStage=state.tutorialCompleted && !state.homeTownMode ? getAdventureMapConfig(state.mapNumber) : null;
+      const loadedStage=state.tutorialCompleted && !state.homeTownMode && !state.tutorialMode ? getAdventureMapConfig(state.mapNumber) : null;
       if (loadedStage) {
         const mapKey=String(state.mapNumber);
         if (!Array.isArray(state.cells) || state.cells.length!==loadedStage.width*loadedStage.height) {
@@ -1829,7 +1946,20 @@
     $("retryButton").classList.add("hidden"); drawMap();
   }
 
-  function showTutorialDialogue(dialogueId, {onClose=null}={}) {
+  function showTutorialDialogue(dialogueId, {onClose=null,illustration=null}={}) {
+    const speech=$("tutorialSpeech");
+    const sceneArt=$("tutorialSpeechSceneArt");
+    if (illustration) {
+      sceneArt.src=illustration;
+      sceneArt.alt="동굴 입구에서 바라본 평원과 마을로 이어지는 길";
+      sceneArt.classList.remove("hidden");
+      speech.classList.add("with-illustration");
+    } else {
+      sceneArt.removeAttribute("src");
+      sceneArt.alt="";
+      sceneArt.classList.add("hidden");
+      speech.classList.remove("with-illustration");
+    }
     const lines=Array.isArray(dialogueId)?dialogueId:TUTORIAL_DIALOGUES[dialogueId];
     if (!Array.isArray(lines) || !lines.length) {
       console.error("대사 데이터가 없거나 올바르지 않습니다.",dialogueId);
@@ -1852,6 +1982,10 @@
     $("tutorialSpeechNext").textContent=state.tutorialDialogueIndex < state.tutorialDialogueLines.length-1 ? "다음" : "계속";
     $("tutorialSpeech").classList.remove("hidden");
     drawMap();
+    if ($("tutorialSpeech").classList.contains("with-illustration")) {
+      $("mapHeading").textContent="아르누리 변방 · 동쪽 평원";
+      $("mapIntro").textContent="동굴 입구를 지키는 병사에게 이곳과 마을로 가는 길을 물어보세요.";
+    }
   }
 
   function closeTutorialDialogue() {
@@ -1891,8 +2025,8 @@
     state.mapNumber=5; state.mobEncounterCount=0; state.tutorialSpeechOpen=false; state.tutorialAfterSpeech=null;
     $("tutorialSpeech").classList.add("hidden");
     state.cells=Array.from({length:8},(_,id)=>({
-      id,revealed:id===4,cleared:id===4,
-      event:id===0?"town-departure":id===5?"town-home":id===6?"town-guild":id===7?"town-shop":id===4?"town-arrival":"town-path",
+      id,revealed:true,cleared:id===4,
+      event:id===0?"town-route-choice":id===1?null:id===5?"town-home":id===6?"town-guild":id===7?"town-shop":id===4?"town-arrival":"town-path",
       failed:false,resultText:"",mobRoster:null
     }));
     state.currentCell=4; state.encounterReturnCell=null; state.mapAvatarCell=null; state.mapRetreat=null;
@@ -1901,14 +2035,48 @@
     $("retryButton").classList.add("hidden");
   }
 
-  function initializeTutorialPlainMap() {
+  function storeCurrentPlainsMapState() {
+    if (!state.tutorialMode || state.tutorialMapId!==3 || !Array.isArray(state.cells) || state.cells.length!==25) return false;
+    state.plainsMapState={
+      cells:JSON.parse(JSON.stringify(state.cells)),currentCell:state.currentCell,
+      mapSnapshot:JSON.parse(JSON.stringify(state.mapSnapshot||[])),mobEncounterCount:state.mobEncounterCount||0,
+      wildNames:[...state.tutorialPlainWildNames]
+    };
+    return true;
+  }
+
+  function enterPlainsFromTown() {
+    const saved=state.plainsMapState;
+    if (!saved || !Array.isArray(saved.cells) || saved.cells.length!==25) {
+      state.plainsReturnMode=true;
+      initializeTutorialPlainMap({fromTown:true});
+      storeCurrentPlainsMapState();
+      showMap(); saveGameState();
+      return;
+    }
+    state.tutorialMode=true; state.tutorialStage=3; state.tutorialMapId=3; state.homeTownMode=false;
+    state.mapNumber=3; state.mobEncounterCount=saved.mobEncounterCount||0; state.plainsReturnMode=true;
+    state.cells=JSON.parse(JSON.stringify(saved.cells));
+    state.currentCell=TUTORIAL_PLAIN_START;
+    state.mapSnapshot=JSON.parse(JSON.stringify(saved.mapSnapshot||[]));
+    state.tutorialPlainWildNames=Array.isArray(saved.wildNames)?[...saved.wildNames]:state.tutorialPlainWildNames;
+    const gate=state.cells[TUTORIAL_PLAIN_START];
+    gate.event="plains-town-gate"; gate.revealed=true; gate.cleared=true;
+    state.encounterReturnCell=null; state.mapAvatarCell=null; state.mapRetreat=null; state.mapPathPreview=[];
+    state.mapMoving=false; state.mapMoveToken++; state.phase="map";
+    $("retryButton").classList.add("hidden");
+    drawMap(); showMap(); saveGameState();
+  }
+
+  function initializeTutorialPlainMap({fromTown=false}={}) {
     const enteringPlain=state.tutorialMapId!==3;
     state.tutorialMode=true; state.tutorialStage=3; state.tutorialMapId=3;
+    state.homeTownMode=false;
     state.mapNumber=3; state.mobEncounterCount=0;
     state.tutorialSpeechOpen=false; state.tutorialAfterSpeech=null;
     $("tutorialSpeech").classList.add("hidden");
     const plainConfig=WILD_ENCOUNTERS.tutorialPlains || {};
-    if (enteringPlain) {
+    if (enteringPlain && !fromTown) {
       const starterItem=ITEM_DATA.find(item=>item.id===plainConfig.starterItem);
       if (starterItem) {
         state.itemInventory[starterItem.id]=(state.itemInventory[starterItem.id]||0)+1;
@@ -1920,29 +2088,44 @@
       event:id===TUTORIAL_PLAIN_START?"tutorial-village":null,failed:false,resultText:"",mobRoster:null
     }));
     const alreadyOwnedName=WILD_ENCOUNTERS.tutorialFirstMap?.wildMonster;
-    const wildNames=shuffle(TUTORIAL_MONSTERS.wild
-      .filter((data,index,pool)=>data?.name && data.name!==alreadyOwnedName && pool.findIndex(other=>other?.name===data.name)===index))
-      .slice(0,7).map(data=>data.name);
+    const configuredNames=Array.isArray(plainConfig.recruitMonsterNames)?plainConfig.recruitMonsterNames:[];
+    const wildNames=configuredNames.filter((name,index,names)=>name!==alreadyOwnedName && names.indexOf(name)===index && TUTORIAL_MONSTERS.wild.some(monster=>monster.name===name));
     state.tutorialPlainWildNames=wildNames;
     const configuredDrops=Array.isArray(plainConfig.fieldItemDrops)?plainConfig.fieldItemDrops:[];
-    const events=[
-      ...Array.from({length:7},(_,index)=>({event:"tutorial-wild",wildMonsterName:wildNames[index]||null})),
-      ...Array.from({length:6},()=>({event:"tutorial-plain-mob"})),
-      ...Array.from({length:6},(_,index)=>({event:"tutorial-item",itemId:configuredDrops[index]||null})),
-      {event:"tutorial-evolution-lake"}
-    ];
     const inactiveCorners=new Set([0,4,20,24]);
-    const remaining=cells.filter(cell=>cell.id!==TUTORIAL_PLAIN_START && !inactiveCorners.has(cell.id));
-    shuffle(events).forEach((event,index)=>Object.assign(remaining[index],event));
+    const activeCells=cells.filter(cell=>cell.id!==TUTORIAL_PLAIN_START && !inactiveCorners.has(cell.id));
+    const fixedLayout=Array.isArray(plainConfig.fixedCells)?plainConfig.fixedCells:[];
+    const fixedIds=new Set();
+    for (const entry of fixedLayout) {
+      const target=cells[entry.cell];
+      if (!target || target.id===TUTORIAL_PLAIN_START || inactiveCorners.has(target.id) || fixedIds.has(target.id)) continue;
+      const event={event:entry.event};
+      if (entry.event==="tutorial-wild") event.wildMonsterName=entry.wildMonsterName;
+      if (entry.event==="tutorial-plains-duelist") {
+        for (const key of ["dialogueKey","duelistId","repeatDialogueKey","victoryDialogueKey","rewardItemId"]) {
+          if (typeof entry[key]==="string") event[key]=entry[key];
+        }
+      }
+      if (entry.event==="tutorial-plains-scene") event.dialogueKey=entry.dialogueKey;
+      Object.assign(target,event); fixedIds.add(target.id);
+    }
+    const fillerCells=activeCells.filter(cell=>!fixedIds.has(cell.id));
+    const events=[
+      ...Array.from({length:6},()=>({event:"tutorial-plain-mob"})),
+      ...Array.from({length:4},(_,index)=>({event:"tutorial-item",itemId:configuredDrops[index]||null}))
+    ];
+    shuffle(events).forEach((event,index)=>Object.assign(fillerCells[index],event));
     state.cells=cells; state.currentCell=TUTORIAL_PLAIN_START;
+    if (fromTown) cells[TUTORIAL_PLAIN_START].event="plains-town-gate";
     state.encounterReturnCell=null; state.mapAvatarCell=null; state.mapRetreat=null;
     state.mapMoving=false; state.mapMoveToken++;
     state.tutorialPlainStartingCount=state.collection.length;
     state.tutorialPlainVisitedOutside=false;
+    state.plainsReturnMode=Boolean(fromTown);
     state.mapSnapshot=state.collection.map(card=>({id:card.id,level:card.level,atk:card.atk,maxHp:card.maxHp,hp:card.hp,spd:card.spd,currentHp:card.currentHp}));
     $("retryButton").classList.add("hidden");
     drawMap();
-    if (wildNames.length<7) showNotice("tutorialWildPoolIncomplete",{available:wildNames.length,total:7},showMap);
+    if (wildNames.length<3) showNotice("tutorialWildPoolIncomplete",{available:wildNames.length,total:3},showMap);
   }
 
   function initializeTutorialCastleMap() {
@@ -2218,6 +2401,8 @@
       if (current===target) break;
       for (const next of neighbors(current)) {
         if (previous.has(next) || !state.cells[next]) continue;
+        // 안개 타일은 경로의 중간 경유지로 쓰지 않지만, 목적지로는 허용합니다.
+        if (next !== target && !state.cells[next].revealed) continue;
         previous.set(next,current);
         queue.push(next);
       }
@@ -2256,7 +2441,9 @@
       if (cell.event==="town-home") return {icon:"🏠",title:"내 집",kind:"home"};
       if (cell.event==="town-guild") return {icon:"🏛️",title:"듀얼리스트 길드",kind:"guild"};
       if (cell.event==="town-shop") return {icon:"🛒",title:"상점",kind:"shop"};
+      if (cell.event==="town-route-choice") return {icon:"🧭",title:"마을길 1 · 길 선택",kind:"start"};
       if (cell.event==="town-departure") return {icon:"🧭",title:"변방으로 출발",kind:"start"};
+      if (cell.event==="town-plain-return") return {icon:"🌾",title:"평원으로",kind:"start"};
       if (cell.event==="town-arrival") return {icon:"🏘️",title:"마을 입구",kind:"start"};
       return {icon:"🛤️",title:"마을 길",kind:"nothing"};
     }
@@ -2265,18 +2452,22 @@
       const seen=(state.completedStoryEventIds||[]).includes(cell.fixedStoryEventId);
       return {icon:seen?"🗿":"📖",title:story?.title||"이야기 흔적",kind:"story"};
     }
+    if (cell.event==="tutorial-plains-duelist" && cell.explorationComplete) {
+      const duelist=findFrontierDuelist(cell.duelistId);
+      return {icon:duelist?.emoji||"🧔",title:duelist?.name||"평원의 듀얼리스트",kind:"other"};
+    }
     if (cell.explorationComplete) {
       const completedIcons = {
         "tutorial-rock":"🪨", "tutorial-foe":"⚔️", "tutorial-plain-mob":"⚔️",
-        "tutorial-wild":"🤝", "wild":"🤝", "tutorial-nothing":"🌿", "nothing":"🌿",
-        "tutorial-royal-castle":"🏰", "boss":"👑", "camp":"🏕️", "tutorial-duelist":"🧔",
+        "tutorial-wild":"🤝", "wild":"🤝", "tutorial-nothing":"🌿", "tutorial-plains-scene":"🌿", "tutorial-plains-duelist":"🧔", "tutorial-guarded-cave":"⛔", "plains-town-gate":"🏘️", "nothing":"🌿",
+        "tutorial-royal-castle":"🏘️", "boss":"👑", "camp":"🏕️", "tutorial-duelist":"🧔",
         "tutorial-candidate-duel":"🧔", "mob":"⚔️", "tutorial-evolution-lake":"🌳", "field-event":"📜", "story":"🗿"
       };
       const completedKinds = {
         "tutorial-rock":"mob", "tutorial-foe":"mob", "tutorial-plain-mob":"mob",
         "tutorial-wild":"wild", "wild":"wild", "tutorial-nothing":"nothing", "nothing":"nothing",
         "tutorial-royal-castle":"boss", "boss":"boss", "camp":"camp", "tutorial-duelist":"mob",
-        "tutorial-candidate-duel":"mob", "mob":"mob", "tutorial-evolution-lake":"other", "field-event":"item", "story":"story"
+        "tutorial-candidate-duel":"mob", "mob":"mob", "tutorial-evolution-lake":"other", "tutorial-plains-scene":"nothing", "tutorial-plains-duelist":"other", "tutorial-guarded-cave":"other", "plains-town-gate":"start", "field-event":"item", "story":"story"
       };
       return { icon:completedIcons[cell.event] || "✨", title:"탐험 완료", kind:completedKinds[cell.event] || "other" };
     }
@@ -2287,17 +2478,24 @@
       if (cell.event === "tutorial-exit") return {icon:"🌾",title:"평원",kind:"wild"};
       if (cell.event === "tutorial-town-start") return {icon:"👴",title:"마을 · 할아버지",kind:"start"};
       if (cell.event === "tutorial-town-exit") return {icon:"🌾",title:"평원으로 가는 길",kind:"wild"};
-      if (cell.event === "tutorial-candidate-duel") return {icon:"🧔",title:`듀얼리스트 후보 ${cell.duelistName}`,kind:"mob"};
+      if (cell.event === "tutorial-candidate-duel") return {icon:"🧔",title:`주변 일 담당 듀얼리스트 ${cell.duelistName}`,kind:"mob"};
       if (cell.event === "tutorial-duelist") return {icon:"🧔",title:"낯선 남성",kind:"mob"};
       if (cell.event === "tutorial-duelist-left") return {icon:"💨",title:"남성이 떠난 자리",kind:"nothing"};
       if (cell.event === "tutorial-village" || cell.event === "tutorial-castle-start") return {icon:"🏘️",title:cell.event==="tutorial-village"?"마을":"마을 출발",kind:"start"};
-      if (cell.event === "tutorial-castle-road") return {icon:"🛤️",title:"왕성으로 가는 길",kind:"nothing"};
-      if (cell.event === "tutorial-royal-castle") return {icon:"🏰",title:"왕성",kind:"boss"};
+      if (cell.event === "plains-town-gate") return {icon:"🏘️",title:"마을로 돌아가는 길",kind:"start"};
+      if (cell.event === "tutorial-guarded-cave") return {icon:"⛔",title:"병사가 지키는 동굴 입구",kind:"other"};
+      if (cell.event === "tutorial-plains-duelist") {
+        const duelist=findFrontierDuelist(cell.duelistId);
+        return {icon:duelist?.emoji||"🧔",title:duelist?.name||"평원의 듀얼리스트",kind:"other"};
+      }
+      if (cell.event === "tutorial-plains-scene") return {icon:"🌿",title:"평원의 풍경",kind:"nothing"};
+      if (cell.event === "tutorial-castle-road") return {icon:"🛤️",title:"영주를 만나러 가는 길",kind:"nothing"};
+      if (cell.event === "tutorial-royal-castle") return {icon:"🏰",title:"영주의 집무실",kind:"boss"};
       if (cell.event === "tutorial-wild") return {icon:cell.cleared?"🤝":"🐾",title:cell.wildMonsterName || "야생 조우",kind:"wild"};
       if (cell.event === "tutorial-plain-mob") return {icon:"⚔️",title:"몬스터 등장",kind:"mob"};
       if (cell.event === "tutorial-nothing") return {icon:"🌿",title:"아무 일도 없음",kind:"nothing"};
       if (cell.event === "tutorial-item") return {icon:"🎒",title:cell.resultText || "아이템 발견",kind:"item"};
-      if (cell.event === "tutorial-evolution-lake") return {icon:"🌳",title:"진화의 숲",kind:"other"};
+      if (cell.event === "tutorial-evolution-lake") return {icon:"🌳",title:"진화의 호수",kind:"other"};
     }
     if (!state.tutorialMode && cell.id === getMapStartCell()) return { icon:"🧭", title:"출발 거점", kind:"start" };
     if (cell.event === "boss") return { icon:"👑", title:cell.resultText || "보스 거점", kind:"boss" };
@@ -2353,8 +2551,8 @@
     }
     $("homeShortcutButton").classList.toggle("hidden",!state.tutorialCompleted);
     $("regionSelectButton")?.classList.toggle("hidden",state.phase!=="map" || state.tutorialMode || state.homeTownMode || !state.tutorialCompleted || !getAdventureMapConfig());
-    $("mapHeading").textContent=state.homeTownMode?"마을 · 상점과 길드, 내 집":state.tutorialMode?(state.tutorialMapId===2?"튜토리얼 2단계 · 마을":state.tutorialMapId===3?"튜토리얼 3단계 · 평원":state.tutorialMapId===4?"튜토리얼 4단계 · 왕성으로 가는 길":"튜토리얼 1단계 · 동굴"):"탐험 지도 · 아르누리 변방";
-    $("mapIntro").textContent=state.homeTownMode?"마을길 중앙에서 왼쪽에는 듀얼리스트 길드, 오른쪽에는 내 집이 있어. 오른쪽 아래 상점에서 골드로 아이템과 카드를 살 수 있고, 위쪽 길 끝에서 아르누리 변방으로 출발할 수 있어.":state.tutorialMode?(state.tutorialMapId===2?"마을에서 위쪽으로 이어지는 다섯 칸 길입니다. 2번째 칸에서 낯선 남성과 결투를 치른 뒤 평원으로 향하세요.":state.tutorialMapId===3?"남쪽 중앙의 마을에서 출발해 아이템을 모으고, 선호하는 선물을 건네 평원 동료 7종을 모으세요. 이미 만난 동료까지 합쳐 8종을 모으면 마을로 돌아오세요.":state.tutorialMapId===4?"왕궁 후보들이 기다리는 길을 따라 북쪽 왕성까지 올라가세요.":state.tutorialStage===2?"동굴을 빠져나와 마을로 향하는 길입니다.":"동굴 바닥에서 위쪽 출구를 향해 한 칸씩 올라가세요."):"출발 거점에서 미지의 땅을 탐험하세요. 안개 속의 장소는 발을 들여놓을 때 비로소 모습을 드러냅니다.";
+    $("mapHeading").textContent=state.homeTownMode?"마을 · 상점과 길드, 내 집":state.tutorialMode?(state.tutorialMapId===2?"튜토리얼 2단계 · 마을":state.tutorialMapId===3?(state.plainsReturnMode?"평원 · 다시 방문":"튜토리얼 3단계 · 평원"):state.tutorialMapId===4?"튜토리얼 4단계 · 영주를 만나러 가는 길":"튜토리얼 1단계 · 동굴"):"탐험 지도 · 아르누리 변방";
+    $("mapIntro").textContent=state.homeTownMode?"마을길 중앙에서 왼쪽에는 듀얼리스트 길드, 오른쪽에는 내 집이 있어. 오른쪽 아래 상점에서 골드로 아이템과 카드를 살 수 있고, 위쪽 마을길 1에서 평원이나 아르누리 변방 중 목적지를 선택해.":state.tutorialMode?(state.tutorialMapId===2?"마을에서 위쪽으로 이어지는 다섯 칸 길입니다. 2번째 칸에서 낯선 남성과 결투를 치른 뒤 평원으로 향하세요.":state.tutorialMapId===3?(state.plainsReturnMode?"마을에서 다시 찾아온 평원이야. 남쪽 길목에서 마을로 돌아갈 수 있고, 아직 들르지 않은 장소와 진화의 호수를 살펴봐.":"남쪽 중앙의 마을에서 출발해 아이템을 모으고, 선호하는 선물을 건네 동료 다섯을 갖추면 마을로 돌아오세요."):state.tutorialMapId===4?"영주가 마을 주변 일을 맡길 듀얼리스트를 찾고 있습니다. 길목의 듀얼리스트들과 대결한 뒤 영주를 만나세요.":state.tutorialStage===2?"동굴을 빠져나와 마을로 향하는 길입니다.":"동굴 바닥에서 위쪽 출구를 향해 한 칸씩 올라가세요."):"출발 거점에서 미지의 땅을 탐험하세요. 안개 속의 장소는 발을 들여놓을 때 비로소 모습을 드러냅니다.";
     if (customMap) {
       $("mapHeading").textContent=`탐험 지도 · ${customMap.name}`;
       $("mapIntro").textContent=customMap.description;
@@ -2491,13 +2689,13 @@
 
     $("stageText").textContent = String(state.mapNumber);
     $("locationText").textContent = state.homeTownMode ? `마을 · ${mapCellCoordinate(displayCell)}` : state.tutorialMode
-      ? (state.tutorialMapId===2 ? `마을 · ${mapCellCoordinate(displayCell)}` : state.tutorialMapId===3 ? `평원 · ${mapCellCoordinate(displayCell)}` : state.tutorialMapId===4 ? `왕성으로 가는 길 · ${mapCellCoordinate(displayCell)}` : state.tutorialStage===2 ? "평원 · 튜토리얼 2단계" : `동굴 · ${mapCellCoordinate(displayCell)}`)
+      ? (state.tutorialMapId===2 ? `마을 · ${mapCellCoordinate(displayCell)}` : state.tutorialMapId===3 ? `평원 · ${mapCellCoordinate(displayCell)}` : state.tutorialMapId===4 ? `영주를 만나러 가는 길 · ${mapCellCoordinate(displayCell)}` : state.tutorialStage===2 ? "평원 · 튜토리얼 2단계" : `동굴 · ${mapCellCoordinate(displayCell)}`)
       : displayCell === getMapStartCell() ? "출발 거점" : `맵 ${state.mapNumber} · 칸 ${displayCell + 1}`;
     $("retryButton").classList.toggle("hidden", isRetreating || !state.cells[destination].failed);
     $("mapHelp").textContent = state.homeTownMode
-      ? (state.hasVisitedHome ? "집에서 동료들과 이야기하고 카드 정보를 확인했어. 마을길의 북쪽 끝에서 아르누리 변방 탐험을 시작할 수 있어. 지도 위의 ‘내 집으로’ 버튼으로 언제든 돌아올 수 있어." : "가운데 길에서 오른쪽 집 칸으로 가 동료들과 이야기하고 카드 정보를 살펴보자. 집을 방문한 뒤 북쪽 출발 칸이 열려.")
+      ? (state.hasVisitedHome ? "집에서 동료들과 이야기하고 카드 정보를 확인했어. 마을길 1에서 평원이나 아르누리 변방 중 목적지를 고를 수 있어. 지도 위의 ‘내 집으로’ 버튼으로 언제든 돌아올 수 있어." : "가운데 길에서 오른쪽 집 칸으로 가 동료들과 이야기하고 카드 정보를 살펴보자. 집을 방문한 뒤 마을길 1의 목적지 선택이 열려.")
       : state.tutorialMode
-      ? (state.tutorialMapId===2 ? "둘째 칸에서 낯선 남성의 결투를 치르면 할아버지의 조언을 듣고 평원으로 향합니다." : state.tutorialMapId===3 ? "아이템을 찾아 야생 몬스터에게 선물하세요. 평원 동료 7종을 모아 이미 만난 동료까지 8종을 모으면 C5 마을로 돌아와 왕성으로 향할 수 있습니다. 진화의 숲에서는 Lv.Max 동료를 진화시킬 수 있습니다." : state.tutorialMapId===4 ? "2·3·4번째 칸에서 각각 다른 듀얼리스트 후보들과 대결하고 왕성에 도착하세요." : "동굴 통로는 위쪽으로 한 칸씩 이어집니다. 바위와 몬스터를 돌파해 평원으로 나아가세요.")
+      ? (state.tutorialMapId===2 ? "둘째 칸에서 낯선 남성의 결투를 치르면 할아버지의 조언을 듣고 평원으로 향합니다." : state.tutorialMapId===3 ? (state.plainsReturnMode ? "이 평원은 마을에서 다시 방문할 수 있어. 남쪽 길목을 통해 마을로 돌아가도 탐험 진행은 보존돼. 병사가 지키는 동굴 입구는 아직 들어갈 수 없어." : "아이템을 찾아 야생 몬스터에게 선물해 평원 동료 세 명을 만나세요. 바위 슬라임과 엉겅퀴 폴짝이를 포함해 다섯 동료를 모으면 C5 마을로 돌아와 영주를 만나세요. 진화의 호수에서는 Lv.Max 동료를 진화시킬 수 있습니다.") : state.tutorialMapId===4 ? "2·3·4번째 칸에서 마을 주변 일을 맡는 듀얼리스트들과 대결한 뒤 영주를 만나세요." : "동굴 통로는 위쪽으로 한 칸씩 이어집니다. 바위와 몬스터를 돌파해 평원으로 나아가세요.")
       : state.mapPathPreview.length>0
       ? "청록색 번호가 이동 경로야. 경로 끝 칸을 한 번 더 터치하면 따라가고, 미해결 이벤트가 있는 칸에서는 멈춰. 다른 칸을 터치하면 경로를 다시 선택해."
       : "인접한 칸은 한 번 터치해 이동해. 2칸 이상 떨어진 곳을 터치하면 최단 경로를 보여주고, 같은 칸을 다시 터치하면 따라가. 완료한 칸은 지나가지만 미해결 이벤트 칸에서는 멈춰.";
@@ -2804,7 +3002,7 @@
     if (moveToken !== state.mapMoveToken) return;
     state.mapMoving = false;
     updateNextMapButton();
-    const revisitEvent = (!pathStep || pathTarget) && (cell.event === "tutorial-evolution-lake" || cell.event === "town-home" || cell.event === "town-guild" || cell.event === "town-shop" || cell.event === "frontier-town-return");
+    const revisitEvent = (!pathStep || pathTarget) && (cell.event === "tutorial-evolution-lake" || cell.event === "tutorial-plains-duelist" || cell.event === "town-home" || cell.event === "town-guild" || cell.event === "town-shop" || cell.event === "town-route-choice" || cell.event === "frontier-town-return" || cell.event === "town-plain-return" || cell.event === "plains-town-gate");
     if (firstVisit || cell.failed || revisitEvent || hasPendingFixedStory(cell)) {
       // drawMap() above ran while mapMoving was true, so refresh disabled cell
       // buttons after the animation before an event opens a modal.
@@ -2814,17 +3012,20 @@
       // immediately (such as collecting an item and marking the cell cleared).
       if (pathStep && !pathTarget && cell.event) return false;
       return !(Boolean(cell.event) && (!cell.cleared || cell.failed));
-    } else if (state.tutorialMode && state.tutorialMapId===3 && id===TUTORIAL_PLAIN_START && state.tutorialPlainVisitedOutside) {
+    } else if (state.tutorialMode && state.tutorialMapId===3 && !state.plainsReturnMode && id===TUTORIAL_PLAIN_START && state.tutorialPlainVisitedOutside) {
       state.tutorialPlainVisitedOutside=false;
+      storeCurrentPlainsMapState();
       const gained=Math.max(0,state.collection.length-state.tutorialPlainStartingCount);
       const requiredNames=[...new Set([
+        ...TUTORIAL_MONSTERS.starter.filter(monster=>monster.name==="바위 슬라임").map(monster=>monster.name),
         ...state.tutorialPlainWildNames,
         WILD_ENCOUNTERS.tutorialFirstMap?.wildMonster
       ].filter(Boolean))];
-      const collected=requiredNames.filter(name=>state.collection.some(card=>
-        card.name===name || TUTORIAL_MONSTERS.wild.find(base=>base.name===name)?.evolvesInto===card.name
-      )).length;
-      const complete=requiredNames.length===8 && collected===requiredNames.length;
+      const collected=requiredNames.filter(name=>{
+        const base=[...TUTORIAL_MONSTERS.starter,...TUTORIAL_MONSTERS.wild].find(monster=>monster.name===name);
+        return state.collection.some(card=>card.name===name || base?.evolvesInto===card.name);
+      }).length;
+      const complete=requiredNames.length===5 && collected===requiredNames.length;
       showNotice("returnToVillage",{gained,owned:state.collection.length,collected,total:requiredNames.length},()=>{
         if (!complete) { showMap(); return; }
         showTutorialDialogue("tutorialCastleJourney",{onClose:()=>{
@@ -2916,6 +3117,40 @@
     $("modal").setAttribute("aria-hidden","false");
   }
 
+  function openTownRouteChoice() {
+    state.activeNotice=null;
+    state.modalOnClose=null;
+    $("modalTitle").textContent="어디로 갈까?";
+    $("modalHelp").textContent="마을길 1에서 평원으로 돌아가거나, 아르누리 변방 탐험을 시작할 수 있어.";
+    $("modalHelp").classList.remove("hidden");
+    $("modalCards").innerHTML="";
+    $("modalActions").innerHTML="";
+    $("modalActions").classList.remove("hidden");
+    $("closeModal").classList.add("hidden");
+
+    const plainsButton=document.createElement("button");
+    plainsButton.type="button";
+    plainsButton.textContent="평원으로 이동";
+    plainsButton.addEventListener("click",()=>{
+      closeModal();
+      enterPlainsFromTown();
+    });
+    const frontierButton=document.createElement("button");
+    frontierButton.type="button";
+    frontierButton.textContent="아르누리 변방으로 이동";
+    frontierButton.addEventListener("click",()=>{
+      closeModal();
+      enterAdventureMap(5);
+    });
+    const stayButton=document.createElement("button");
+    stayButton.type="button";
+    stayButton.textContent="마을에 머무르기";
+    stayButton.addEventListener("click",closeModal);
+    $("modalActions").append(plainsButton,frontierButton,stayButton);
+    $("modal").classList.add("open");
+    $("modal").setAttribute("aria-hidden","false");
+  }
+
   function hasPendingFixedStory(cell) {
     return Boolean(cell?.fixedStoryEventId && !(state.completedStoryEventIds||[]).includes(cell.fixedStoryEventId));
   }
@@ -2972,12 +3207,25 @@
       openFrontierTownReturnChoice();
       return;
     }
-    if (cell.event==="town-departure") {
+    if (cell.event==="town-plain-return") {
+      cell.cleared=true; cell.explorationComplete=true;
+      enterPlainsFromTown(); return;
+    }
+    if (cell.event==="plains-town-gate") {
+      storeCurrentPlainsMapState();
+      showNotice("returnToTownFromPlains",{},()=>{
+        state.plainsReturnMode=false;
+        initializePlayerTownMap(); state.currentCell=2;
+        state.cells[2].revealed=true; state.cells[2].cleared=true;
+        showMap(); saveGameState();
+      });
+      return;
+    }
+    if (cell.event==="town-route-choice" || cell.event==="town-departure") {
       if (!state.hasVisitedHome) {
         showNotice("homeVisitFirst",{},showMap); return;
       }
-      cell.cleared=true; cell.explorationComplete=true;
-      enterAdventureMap(5); return;
+      openTownRouteChoice(); return;
     }
     if (cell.event==="town-arrival" || cell.event==="town-path") {
       cell.cleared=true; drawMap(); return;
@@ -2999,6 +3247,26 @@
       cell.cleared=true; cell.explorationComplete=true; cell.resultText="아무 일도 없음"; drawMap();
       showNotice("plainNothing",{},showMap); return;
     }
+    if (cell.event==="tutorial-plains-scene") {
+      showTutorialDialogue(cell.dialogueKey,{onClose:()=>{
+        cell.cleared=true; cell.explorationComplete=true; drawMap(); saveGameState();
+      }}); return;
+    }
+    if (cell.event==="tutorial-plains-duelist") {
+      if (cell.duelAttempted) {
+        const duelist=findFrontierDuelist(cell.duelistId);
+        cell.failed=false; cell.cleared=true; cell.explorationComplete=true;
+        cell.resultText=`${duelist?.name||"평원의 듀얼리스트"}와 대화`;
+        showTutorialDialogue(cell.repeatDialogueKey,{onClose:()=>{drawMap();saveGameState();}});
+      } else {
+        showTutorialDialogue(cell.dialogueKey,{onClose:()=>startTutorialPlainsDuel(cell)});
+      }
+      return;
+    }
+    if (cell.event==="tutorial-guarded-cave") {
+      cell.cleared=true; drawMap();
+      showNotice("guardedTutorialCave",{},()=>{showMap();saveGameState();}); return;
+    }
     if (cell.event === "tutorial-evolution-lake") {
       cell.resultText="진화의 숲";
       drawMap();
@@ -3006,10 +3274,10 @@
       return;
     }
     if (cell.event === "tutorial-castle-road") {
-      cell.cleared=true; cell.resultText="왕성으로"; drawMap(); return;
+      cell.cleared=true; cell.resultText="영주를 만나러"; drawMap(); return;
     }
     if (cell.event === "tutorial-royal-castle") {
-      cell.resultText="왕성 도착";
+      cell.resultText="영주의 집무실";
       drawMap();
       if (!cell.castleExamBriefed) {
         cell.castleExamBriefed=true;
@@ -3031,10 +3299,16 @@
     if (cell.event === "tutorial-foe") { startTutorialBattle(cell); return; }
     if (cell.event === "tutorial-exit") {
       cell.cleared=true; cell.resultText="평원으로"; state.tutorialStage=2; state.mapNumber=2; drawMap();
-      showTutorialDialogue("exit",{onClose:()=>{
-        initializeTownTutorialMap();
-        showTutorialDialogue("townGreeting");
-      }}); return;
+      showTutorialDialogue("exit",{
+        illustration:"tutorial-plains-establishing.jpg",
+        onClose:()=>showTutorialDialogue("plainsGuard",{
+          illustration:"tutorial-plains-establishing.jpg",
+          onClose:()=>{
+            initializeTownTutorialMap();
+            showTutorialDialogue("townGreeting");
+          }
+        })
+      }); return;
     }
     if (cell.event === "tutorial-candidate-duel") {
       showTutorialDialogue(cell.duelistDialogue,{onClose:()=>startTutorialDuel(cell)});
@@ -3060,7 +3334,7 @@
   function markTutorialDuelResolved(cell) {
     cell.event="tutorial-duelist-left";
     cell.cleared=true; cell.explorationComplete=true; cell.failed=false;
-    cell.resultText="듀얼리스트 후보와 결투";
+    cell.resultText="마을 듀얼리스트와 결투";
     state.mapRetreat=null;
     drawMap();
   }
@@ -3091,17 +3365,107 @@
     setEnemyCard();
   }
 
+  function startTutorialPlainsDuel(cell) {
+    const duelist=findFrontierDuelist(cell?.duelistId);
+    const specs=Array.isArray(duelist?.opponents)?duelist.opponents:[];
+    const opponentCards=specs.map((spec,index)=>{
+      const template=findCardTemplate(spec?.name);
+      if (!template || !Number.isInteger(spec.level) || spec.level<1 || spec.level>getMonsterMaxLevel(template)) return null;
+      return makeCard(template,spec.level,true,{id:`plains-${duelist.id}-${index}-${spec.name}`});
+    });
+    if (!duelist || specs.length!==5 || opponentCards.some(card=>!card)) {
+      console.error(`평원 초보자 듀얼 데이터가 올바르지 않습니다: ${cell?.duelistId||"(ID 없음)"}`);
+      showNotice("tutorialDuelistPoolIncomplete",{candidateName:duelist?.name||"평원의 듀얼리스트",total:5},showMap);
+      return;
+    }
+    if (!beginEncounter(`평원 · 초보자 듀얼 · ${duelist.name}`,"tutorial-plains-duelist")) return;
+    cell.duelAttempted=true;
+    cell.duelResolved=false;
+    saveGameState();
+    state.activeDuelistId=duelist.id;
+    const rivalDeck=shuffle(opponentCards);
+    state.enemyHand=rivalDeck.splice(0,3);
+    state.enemyDeck=rivalDeck;
+    state.enemyCards=[];
+    state.mvpCard=null; state.bossPhase=0;
+    state.encounterNames=opponentCards.map(card=>card.name);
+    logElement.textContent=`${duelist.name}은(는) 튜토리얼 몬스터 레벨 1 다섯 마리로 구성한 초보자 덱을 사용합니다.`;
+    void showFrontierDuelDiceIntro(duelist.name);
+  }
+
+  async function showFrontierDuelDiceIntro(opponentName) {
+    const gameId=state.gameId;
+    const overlay=$("duelDiceRoll");
+    const playerFace=$("playerDieFace");
+    const enemyFace=$("enemyDieFace");
+    const deckButton=$("deckButton");
+    const deckWasDisabled=deckButton.disabled;
+    const setFace=(element,value)=>{ element.dataset.value=String(value); element.setAttribute("aria-label",`주사위 ${value}`); };
+    const randomDie=()=>1+Math.floor(Math.random()*6);
+    const animateDice=async(duration)=>{
+      playerFace.classList.add("is-rolling");
+      enemyFace.classList.add("is-rolling");
+      const interval=window.setInterval(()=>{ setFace(playerFace,randomDie()); setFace(enemyFace,randomDie()); },85);
+      await delay(duration);
+      window.clearInterval(interval);
+      playerFace.classList.remove("is-rolling");
+      enemyFace.classList.remove("is-rolling");
+    };
+
+    state.phase="rolling";
+    $("battleButton").disabled=true;
+    deckButton.disabled=true;
+    $("enemyDieLabel").textContent=opponentName;
+    $("duelDiceMessage").textContent="나와 상대가 주사위를 굴려 공격·방어 역할을 정합니다.";
+    $("duelDiceResult").textContent="굴리는 중…";
+    overlay.classList.remove("hidden");
+    await animateDice(1150);
+    if (state.gameId!==gameId) return;
+
+    let playerDie=randomDie();
+    let enemyDie=randomDie();
+    setFace(playerFace,playerDie);
+    setFace(enemyFace,enemyDie);
+    while (playerDie===enemyDie) {
+      $("duelDiceResult").textContent="동점! 다시 굴립니다.";
+      $("duelDiceMessage").textContent="양쪽 눈이 같아. 승부가 날 때까지 다시 굴립니다.";
+      await delay(650);
+      if (state.gameId!==gameId) return;
+      await animateDice(700);
+      if (state.gameId!==gameId) return;
+      playerDie=randomDie();
+      enemyDie=randomDie();
+      setFace(playerFace,playerDie);
+      setFace(enemyFace,enemyDie);
+    }
+
+    state.duelAttacker=playerDie>enemyDie?"player":"enemy";
+    state.duelRound=1;
+    const playerStarts=state.duelAttacker==="player";
+    state.duelIntroText=`주사위 결과: 나 ${playerDie}, ${opponentName} ${enemyDie}. 공격 턴은 ${playerStarts?"나":opponentName}, 방어 턴은 ${playerStarts?opponentName:"나"}입니다.`;
+    $("duelDiceMessage").textContent=`나 ${playerDie} · ${opponentName} ${enemyDie}`;
+    $("duelDiceResult").textContent=`공격: ${playerStarts?"나":opponentName} · 방어: ${playerStarts?opponentName:"나"}`;
+    await delay(1450);
+    if (state.gameId!==gameId) return;
+    overlay.classList.add("hidden");
+    deckButton.disabled=deckWasDisabled;
+    setEnemyCard();
+  }
+
   function startFrontierDuel(cell,story,duelist) {
     const opponents=Array.isArray(duelist?.opponents)?duelist.opponents:[];
-    if (!opponents.length || opponents.some(spec=>!findAdventureMonsterData(spec.name))) {
+    if (opponents.length!==5 || opponents.some(spec=>!findAdventureMonsterData(spec.name))) {
       console.error(`아르누리 변방 결투 데이터가 올바르지 않습니다: ${story?.id||"(ID 없음)"}`);
       showMap(); return;
     }
     if (!beginEncounter(`아르누리 변방 · ${story.title} · ${duelist.name}`,"frontier-duelist")) return;
-    state.enemyCards=opponents.map(spec=>createAdventureEnemy(spec));
-    state.mvpCard=null; state.bossPhase=0; state.encounterNames=state.enemyCards.map(card=>card.name);
-    logElement.textContent=`${duelist.name}의 몬스터 ${state.enemyCards.length}마리가 차례로 나옵니다.`;
-    setEnemyCard();
+    state.activeDuelistId=duelist.id;
+    const rivalDeck=shuffle(opponents.map((spec,index)=>createAdventureEnemy(spec,false,{id:`frontier-${duelist.id}-${index}`})));
+    state.enemyHand=rivalDeck.splice(0,3);
+    state.enemyDeck=rivalDeck;
+    state.enemyCards=[];
+    state.mvpCard=null; state.bossPhase=0; state.encounterNames=opponents.map(card=>card.name);
+    void showFrontierDuelDiceIntro(duelist.name);
   }
 
   function startCastleExam(cell) {
@@ -3112,10 +3476,10 @@
       showNotice("castleExamPoolIncomplete",{},showMap);
       return;
     }
-    if (!beginEncounter("왕궁 듀얼리스트 등록 시험","tutorial-castle-exam")) return;
+    if (!beginEncounter("튜토리얼 · 영주 의뢰 전 실전 확인","tutorial-castle-exam")) return;
     state.enemyCards=opponents.map((data,index)=>makeCard(data,3,true,{id:`castle-exam-${index}-${data.name}`}));
     state.mvpCard=null; state.bossPhase=0; state.encounterNames=state.enemyCards.map(card=>card.name);
-    logElement.textContent="초반에 바위 슬라임을 무시하고 떠났던 낯선 남성이 시험 상대의 주장으로 돌아왔습니다. 레벨 3 몬스터 세 마리가 차례로 출전합니다.";
+    logElement.textContent="낯선 남성은 영주의 부탁을 받아 마지막 실전 확인을 맡았습니다. 레벨 3 몬스터 세 마리가 차례로 출전합니다.";
     setEnemyCard();
   }
 
@@ -3242,7 +3606,7 @@
   function showPlayerNamePrompt(onDone) {
     state.activeNotice=null; state.modalOnClose=null;
     $("modalTitle").textContent="모험가의 이름";
-    $("modalHelp").textContent="왕성 심사관이 이름을 묻습니다. 비워 두거나 건너뛰면 ‘여행자’로 저장돼요.";
+    $("modalHelp").textContent="영주가 이름을 묻습니다. 비워 두거나 건너뛰면 ‘여행자’로 저장돼요.";
     $("modalHelp").classList.remove("hidden"); $("modalCards").classList.remove("deck-editor-mode");
     $("modalCards").innerHTML='<div class="name-entry"><label for="playerNameInput">어떤 이름으로 불리고 싶나요?</label><input id="playerNameInput" maxlength="24" autocomplete="nickname" placeholder="여행자"></div>';
     $("modalActions").innerHTML='<button type="button" id="savePlayerName">이 이름으로 계속</button><button type="button" id="skipPlayerName">건너뛰기</button>';
@@ -3571,9 +3935,12 @@
     // 전투 진행은 저장하지 않고 전투 직전 맵 상태를 안전 체크포인트로 유지합니다.
     saveGameState();
     clearAbilityToasts();
+    clearCardBattleSpeechQueue();
     state.commandAttack.clear();
-    encounterCombatModifiers=new WeakMap();
+    encounterCombatModifiers=new WeakMap(); encounterAbilityUses=new WeakMap();
     state.gameId++;
+    $("duelDiceRoll").classList.add("hidden");
+    $("deckButton").disabled=false;
     state.encounterSnapshot = state.collection.map(card => ({
       id:card.id, level:card.level, atk:card.atk, maxHp:card.maxHp,
       hp:card.hp, spd:card.spd, currentHp:card.currentHp,
@@ -3582,6 +3949,14 @@
     state.levelUpResults = [];
     state.encounterNames = [];
     state.eventType = eventType;
+    state.duelMode = eventType === "frontier-duelist" || eventType === "tutorial-plains-duelist";
+    state.enemyDeck = []; state.enemyHand = [];
+    state.duelAttacker = null; state.duelRound = 0; state.duelIntroText = "";
+    state.activeDuelistId=null; state.duelOpponentThinking=false; state.duelTurnUiKey="";
+    state.duelBannerToken++; state.duelBarkToken++;
+    state.battleIntroBannerShown=false; state.bossEntranceShown=new Set(); state.presentedMonsterEntrances=new Set();
+    $("battleScreen").classList.remove("duel-opponent-thinking");
+    $("duelTurnBanner").classList.remove("show"); $("duelSpeechBubble").classList.remove("visible");
     state.phase = "select";
     state.stagedPlayer = null;
     state.stagedPlayerIndex = null;
@@ -3848,17 +4223,23 @@
   }
 
   function setEnemyCard() {
-    if (!state.enemyCards.length && !state.mvpCard) {
+    if (state.duelMode) {
+      prepareFrontierDuelRound();
+      return;
+    }
+    const continuingEnemy=state.stagedEnemy?.currentHp>0?state.stagedEnemy:null;
+    if (!continuingEnemy && !state.enemyCards.length && !state.mvpCard) {
       continueAfterBattle(state.gameId);
       return;
     }
-    state.stagedEnemy = !state.enemyCards.length
+    state.stagedEnemy = continuingEnemy || (!state.enemyCards.length
       ? state.mvpCard
-      : state.enemyCards[Math.floor(Math.random() * state.enemyCards.length)];
+      : state.enemyCards[Math.floor(Math.random() * state.enemyCards.length)]);
     state.stagedEnemy.revealed = true;
     state.stagedEnemy.abilityNotice = "";
     state.stagedEnemy.abilityTextVisible = true;
     const continuingPlayer = state.stagedPlayer?.currentHp > 0 ? state.stagedPlayer : null;
+    presentMonsterBattleEntrance(state.stagedEnemy);
     state.stagedPlayer = continuingPlayer;
     state.stagedPlayerIndex = null;
     state.stagedPlayerPersisted = Boolean(continuingPlayer);
@@ -3866,19 +4247,208 @@
     showCardInArea(enemyCurrent, state.stagedEnemy);
     if (continuingPlayer) showCardInArea(playerCurrent, continuingPlayer, state.stagedEnemy, true);
     else playerCurrent.innerHTML = '<div class="empty">적 카드를 확인하고 대응 카드를 선택하세요.</div>';
-    $("enemyStatus").textContent = state.stagedEnemy.isMvp
-      ? `보스 출전 · ${formatLevelLabel(state.stagedEnemy)}`
-      : `적 카드 공개 · ${state.enemyCards.length}장 남음`;
+    $("enemyStatus").textContent = continuingEnemy
+      ? `생존 출전 중 · 쓰러질 때까지 교체 불가 · ${formatLevelLabel(state.stagedEnemy)}`
+      : state.stagedEnemy.isMvp
+        ? `보스 출전 · ${formatLevelLabel(state.stagedEnemy)}`
+        : `적 카드 공개 · ${state.enemyCards.length}장 남음`;
     $("playerStatus").textContent = continuingPlayer ? "생존 몬스터 출전 중 · 손패 카드로 교체 가능" : "카드 선택 대기";
-    $("actionLabel").textContent = continuingPlayer ? "전투를 시작하거나 손패에서 다른 카드로 교체하세요." : "적의 카드를 보고 대응하세요.";
+    $("actionLabel").textContent = continuingPlayer
+      ? "내 몬스터는 손패 카드로 교체할 수 있어. 상대 몬스터는 쓰러질 때까지 그대로야."
+      : continuingEnemy
+        ? "상대 몬스터는 쓰러질 때까지 그대로 출전해. 내 손패에서 대응 카드를 선택하세요."
+        : "적의 카드를 보고 대응하세요.";
     $("battleButton").disabled = !continuingPlayer;
     logElement.textContent = continuingPlayer
-      ? `${continuingPlayer.name}이(가) 전투에서 살아남아 다음 적과 계속 싸웁니다.\n손패의 카드를 선택하면 교체할 수 있습니다.`
-      : `${state.stagedEnemy.isMvp ? "보스" : "적"} ${state.stagedEnemy.name} (${formatLevelLabel(state.stagedEnemy)})이(가) 출전했습니다.\n내 손패에서 대응 카드를 선택해 주세요.`;
+      ? `${continuingPlayer.name}이(가) 살아남아 계속 출전합니다. 내 카드는 손패의 카드로 교체할 수 있습니다.\n상대 몬스터는 쓰러질 때까지 교체되지 않습니다.`
+      : continuingEnemy
+        ? `${state.stagedEnemy.name}이(가) 살아남아 계속 출전합니다. 쓰러뜨리기 전까지 상대 카드가 바뀌지 않습니다.\n내 손패에서 대응 카드를 선택해 주세요.`
+        : `${state.stagedEnemy.isMvp ? "보스" : "적"} ${state.stagedEnemy.name} (${formatLevelLabel(state.stagedEnemy)})이(가) 출전했습니다.\n내 손패에서 대응 카드를 선택해 주세요.`;
     render();
   }
 
+  function showBattleBanner(title,subtitle,duration=1500) {
+    const banner=$("duelTurnBanner"), token=++state.duelBannerToken;
+    $("duelTurnText").textContent=title;
+    $("duelTurnRound").textContent=subtitle||"";
+    banner.setAttribute("aria-hidden","false");
+    banner.classList.remove("show");
+    requestAnimationFrame(()=>banner.classList.add("show"));
+    window.setTimeout(()=>{
+      if (state.duelBannerToken!==token) return;
+      banner.classList.remove("show"); banner.setAttribute("aria-hidden","true");
+    },duration);
+  }
+
+  function pickFrontierDuelBark(key) {
+    const duelist=findFrontierDuelist(state.activeDuelistId);
+    const specific=duelist?.battleBarks?.[key];
+    const defaults=DUELIST_DATA.battleBarks?.[key];
+    const lines=Array.isArray(specific)&&specific.length?specific:defaults;
+    return Array.isArray(lines)&&lines.length?lines[Math.floor(Math.random()*lines.length)]:null;
+  }
+
+  function showBattleSpeech(line,duration=2350) {
+    if (!line?.text) return;
+    const bubble=$("duelSpeechBubble"), token=++state.duelBarkToken;
+    const duelist=findFrontierDuelist(state.activeDuelistId);
+    $("duelSpeechAvatar").textContent=line.emoji||(line.speaker==="나"?"🧙":duelist?.emoji||"👤");
+    $("duelSpeechSpeaker").textContent=line.speaker==="나"?state.playerName:line.speaker||duelist?.name||"상대";
+    $("duelSpeechText").textContent=line.text;
+    bubble.classList.add("visible");
+    window.setTimeout(()=>{if(state.duelBarkToken===token) bubble.classList.remove("visible");},duration);
+  }
+
+  function presentMonsterBattleEntrance(card) {
+    if (!card||state.duelMode) return;
+    const cardKey=card.id||card.name;
+    if (card.isMvp) {
+      if (!state.bossEntranceShown.has(cardKey)) {
+        state.bossEntranceShown.add(cardKey);
+        showBattleBanner("보스 등장!",`목표: ${card.name}`,1800);
+      }
+    } else if (!state.battleIntroBannerShown) {
+      state.battleIntroBannerShown=true;
+      showBattleBanner("몬스터전!","등장 몬스터를 전부 쓰러뜨려라!",1700);
+    }
+    if (state.presentedMonsterEntrances.has(cardKey)) return;
+    state.presentedMonsterEntrances.add(cardKey);
+    const lines=findAdventureMonsterData(card.name)?.battleEntranceLines;
+    if (Array.isArray(lines)&&lines.length) showBattleSpeech(lines[Math.floor(Math.random()*lines.length)],2600);
+  }
+
+  function presentFrontierDuelTurn() {
+    const key=`${state.gameId}:${state.duelRound}:${state.duelAttacker}`;
+    if (state.duelTurnUiKey===key) return;
+    state.duelTurnUiKey=key;
+    const isPlayerAttacking=state.duelAttacker==="player";
+    showBattleBanner(isPlayerAttacking?"공격턴!":"방어턴!",`ROUND ${state.duelRound}`,1450);
+    if (!isPlayerAttacking) {
+      const duelist=findFrontierDuelist(state.activeDuelistId);
+      const chance=Number.isFinite(duelist?.barkChance)?duelist.barkChance:.68;
+      if (Math.random()<chance) showBattleSpeech(pickFrontierDuelBark("rivalAttackTurn"));
+    }
+  }
+
+  async function revealOpponentDefenseAfterThinking(gameId,round) {
+    await delay(540);
+    if (gameId!==state.gameId||state.duelRound!==round||state.duelAttacker!=="player"||!state.duelOpponentThinking) return;
+    const duelist=findFrontierDuelist(state.activeDuelistId);
+    const chance=Number.isFinite(duelist?.barkChance)?duelist.barkChance:.68;
+    const barkKey=state.enemyHand.length===1?"rivalLastCard":"rivalDefenseTurn";
+    const bark=Math.random()<chance?pickFrontierDuelBark(barkKey):null;
+    if (bark) { showBattleSpeech(bark); await delay(520); }
+    if (gameId!==state.gameId||state.duelRound!==round||!state.duelOpponentThinking) return;
+    const enemy=chooseFrontierDuelEnemyCard();
+    state.duelEnemyRevealed=Boolean(enemy);
+    state.duelOpponentThinking=false;
+    $("battleScreen").classList.remove("duel-opponent-thinking");
+    if (!enemy) {
+      render();
+      await continueAfterBattle(gameId,null);
+      return;
+    }
+    showFrontierDuelEnemyCard();
+    $("enemyStatus").textContent=`손패 ${state.enemyHand.length}장 · 덱 ${state.enemyDeck.length}장`;
+    $("battleButton").disabled=!(state.stagedPlayer&&state.stagedEnemy);
+    render();
+  }
+
+  function prepareFrontierDuelRound() {
+    const playerAlive=state.stagedPlayer?.currentHp>0;
+    const enemyAlive=state.stagedEnemy?.currentHp>0;
+    const enemyWasAlreadyRevealed=enemyAlive&&state.duelEnemyRevealed;
+    if (!playerAlive) state.stagedPlayer=null;
+    if (!enemyAlive) state.stagedEnemy=null;
+    state.stagedPlayerPersisted=Boolean(playerAlive);
+    const playerAttackTurn=state.duelAttacker==="player";
+    const playerDefends=!playerAttackTurn;
+    state.duelEnemyRevealed=Boolean(enemyWasAlreadyRevealed);
+    state.duelOpponentThinking=playerAttackTurn&&!state.stagedEnemy;
+    if (playerAlive) {
+      showCardInArea(playerCurrent,state.stagedPlayer,state.stagedEnemy,true);
+    } else {
+      playerCurrent.innerHTML=playerDefends
+        ? '<div class="empty">내 방어 카드를 먼저 선택하세요. 상대가 카드를 보고 공격 카드를 고릅니다.</div>'
+        : '<div class="empty">공개된 상대 카드에 맞춰 공격 카드를 선택하세요.</div>';
+    }
+    if (state.stagedEnemy) {
+      if (playerAttackTurn) showCardInArea(enemyCurrent,state.stagedEnemy,state.stagedPlayer);
+      else showFrontierDuelEnemyCard();
+    } else enemyCurrent.innerHTML=playerAttackTurn
+      ? '<div class="empty">상대가 잠시 생각한 뒤 방어 카드를 냅니다…</div>'
+      : '<div class="empty">내 방어 카드 선택 후 상대가 공격 카드를 냅니다.</div>';
+    state.phase=playerAlive?"ready":"select";
+    const roles=playerAttackTurn?"공격 턴: 나 · 방어 턴: 상대":"공격 턴: 상대 · 방어 턴: 나";
+    const selector=playerAttackTurn
+      ? "상대 카드 공개 · 공격 카드를 선택"
+      : "내 카드 먼저 선택 · 상대가 보고 공격 카드를 선택";
+    $("enemyStatus").textContent=`손패 ${state.enemyHand.length}장 · 덱 ${state.enemyDeck.length}장`;
+    $("playerStatus").textContent=playerAlive?"생존 카드 출전 중 · 손패 카드로 교체 가능":"카드 선택 대기";
+    $("actionLabel").textContent=`라운드 ${state.duelRound} · ${roles} · ${selector}`;
+    $("battleButton").disabled=state.duelOpponentThinking||!(state.stagedPlayer&&state.stagedEnemy);
+    logElement.textContent=`${state.duelIntroText}\n라운드 ${state.duelRound}: ${roles}. ${playerAttackTurn?"상대 카드가 공개됐어. 공격 카드를 골라.":"내 카드를 먼저 내면 상대가 보고 공격 카드를 골라."}`;
+    presentFrontierDuelTurn();
+    render();
+    if (state.duelOpponentThinking) {
+      $("battleScreen").classList.add("duel-opponent-thinking");
+      $("mapButton").disabled=true;
+      void revealOpponentDefenseAfterThinking(state.gameId,state.duelRound);
+    }
+    if (!state.stagedEnemy && state.duelAttacker==="enemy" && playerAlive) {
+      chooseFrontierDuelEnemyCard();
+      if (state.stagedEnemy) { state.phase="ready"; $("battleButton").disabled=false; showFrontierDuelEnemyCard(); renderEnemyHand(); }
+    }
+  }
+
+  function chooseFrontierDuelEnemyCard() {
+    if (state.stagedEnemy?.currentHp>0) return state.stagedEnemy;
+    if (!state.enemyHand.length) return null;
+    const target=state.stagedPlayer?.currentHp>0?state.stagedPlayer:null;
+    let best=state.enemyHand[0], bestScore=-Infinity;
+    for (const candidate of state.enemyHand) {
+      const score=(target?(getCombatSpeed(candidate)>getCombatSpeed(target)?4:0)+(getCombatAttack(candidate)>=target.currentHp?8:0):0)
+        +getCombatAttack(candidate)*1.2+candidate.currentHp*.25+getCombatSpeed(candidate)*.1+Math.random()*.5;
+      if (score>bestScore) { best=candidate; bestScore=score; }
+    }
+    state.enemyHand.splice(state.enemyHand.indexOf(best),1);
+    state.stagedEnemy=best;
+    best.revealed=true; best.abilityNotice=""; best.abilityTextVisible=true;
+    renderEnemyHand();
+    return best;
+  }
+
+  function showFrontierDuelEnemyCard() {
+    if (!state.stagedEnemy) {
+      enemyCurrent.innerHTML='<div class="empty">상대 카드 대기 중</div>';
+      return;
+    }
+    if (!state.duelEnemyRevealed) {
+      const slot=document.createElement("div");
+      slot.className="battle-card-slot";
+      const back=createEnemyCardBack(false);
+      back.classList.add("duel-card-back");
+      back.style.width="100%";
+      back.style.height="calc(var(--stage-art) + 93px)";
+      back.setAttribute("role","img");
+      back.setAttribute("aria-label","상대가 세트한 카드 · 전투 시작 전 비공개");
+      slot.appendChild(back);
+      enemyCurrent.replaceChildren(slot);
+      return;
+    }
+    showCardInArea(enemyCurrent,state.stagedEnemy,state.stagedPlayer);
+  }
+
+  function drawFrontierDuelEnemyCard() {
+    if (!state.enemyDeck.length || state.enemyHand.length>=HAND_LIMIT) return null;
+    const card=state.enemyDeck.pop();
+    card.revealed=false; state.enemyHand.unshift(card);
+    renderEnemyHand();
+    return card;
+  }
+
   function stagePlayerCard(card) {
+    if (state.duelMode&&state.duelOpponentThinking) return;
     const index = state.playerHand.indexOf(card);
     if (index < 0) return;
     if (state.phase === "ready" && state.stagedPlayer) {
@@ -3893,25 +4463,48 @@
       state.stagedPlayerIndex = index;
       state.stagedPlayerPersisted = false;
       showCardInArea(playerCurrent, card, state.stagedEnemy, true);
-      showCardInArea(enemyCurrent, state.stagedEnemy, card);
+      if (state.duelMode) showFrontierDuelEnemyCard();
+      else showCardInArea(enemyCurrent, state.stagedEnemy, card);
       render();
       animateCardExchange(handFlight, stagedFlight);
-      $("playerStatus").textContent = "대응 카드 교체 완료 · 전투 시작 전 다시 바꿀 수 있습니다.";
-      $("actionLabel").textContent = "전투를 시작하거나 손패에서 다른 카드로 교체하세요.";
+      const cardRole=state.duelAttacker==="player"?"공격":"방어";
+      $("playerStatus").textContent = state.duelMode?`${cardRole} 카드 교체 완료 · 전투 전 다시 바꿀 수 있습니다.`:"대응 카드 교체 완료 · 전투 시작 전 다시 바꿀 수 있습니다.";
+      $("actionLabel").textContent = state.duelMode
+        ? state.duelAttacker==="player"
+          ? "공격 턴 · 공개된 상대 카드에 맞춰 공격 카드를 선택했어. 전투 전 다시 바꿀 수 있어."
+          : "방어 턴 · 상대가 내 카드를 보고 공격 카드를 골랐어. 전투 시작 시 상대 카드를 공개해."
+        : "전투를 시작하거나 손패에서 다른 카드로 교체하세요.";
       $("battleButton").disabled = false;
       return;
     }
     if (state.phase !== "select") return;
+    const playerUsedLastHandCard=state.duelMode&&state.playerHand.length===1;
     state.stagedPlayerIndex = index;
     state.stagedPlayer = state.playerHand.splice(index, 1)[0];
     state.stagedPlayerPersisted = false;
     state.phase = "ready";
     showCardInArea(playerCurrent, state.stagedPlayer, state.stagedEnemy, true);
-    showCardInArea(enemyCurrent, state.stagedEnemy, state.stagedPlayer);
-    $("playerStatus").textContent = "대응 카드 선택 완료 · 손패에서 다른 카드로 교체 가능";
-    $("actionLabel").textContent = "전투를 시작하거나 손패에서 다른 카드로 교체하세요.";
-    $("battleButton").disabled = false;
+    if (state.duelMode && !state.stagedEnemy && state.duelAttacker==="enemy") chooseFrontierDuelEnemyCard();
+    if (state.stagedEnemy) {
+      if (state.duelMode) showFrontierDuelEnemyCard();
+      else showCardInArea(enemyCurrent, state.stagedEnemy, state.stagedPlayer);
+    }
+    else enemyCurrent.innerHTML='<div class="empty">상대가 낼 카드가 없습니다.</div>';
+    const cardRole=state.duelAttacker==="player"?"공격":"방어";
+    $("playerStatus").textContent = state.duelMode?`${cardRole} 카드 선택 완료 · 손패에서 교체 가능`:"카드 선택 완료 · 손패에서 다른 카드로 교체 가능";
+    $("actionLabel").textContent = state.duelMode
+      ? state.duelAttacker==="player"
+        ? "공격 턴 · 공개된 상대 카드에 맞춰 공격 카드를 선택했어."
+        : "방어 턴 · 상대가 내 카드를 보고 공격 카드를 골랐어. 전투 시작 시 상대 카드를 공개해."
+      : "전투를 시작하거나 손패에서 다른 카드로 교체하세요.";
+    $("battleButton").disabled = !(state.stagedPlayer&&state.stagedEnemy);
+    if (state.duelMode && !state.stagedEnemy) {
+      const isPlayerOut=!state.playerHand.length&&!state.stagedPlayer;
+      if (isPlayerOut) { loseEncounter(null); return; }
+      if (!state.enemyHand.length&&!state.stagedEnemy) { clearEncounter(null); return; }
+    }
     render();
+    if (playerUsedLastHandCard) showBattleSpeech(pickFrontierDuelBark("playerLastCard"));
   }
 
   function captureCardFlightSnapshot(source) {
@@ -4019,6 +4612,7 @@
 
   function render() {
     updateQuestButton();
+    $("battleScreen").classList.toggle("duel-opponent-thinking",state.duelOpponentThinking);
     playerHandElement.innerHTML = "";
     if (!state.playerHand.length) playerHandElement.innerHTML = '<div class="empty">손패가 없습니다.</div>';
 
@@ -4056,10 +4650,17 @@
     state.stagedPlayerIndex = null;
     state.stagedPlayerPersisted = false;
     state.phase = "select";
-    playerCurrent.innerHTML = '<div class="empty">적 카드를 확인하고 대응 카드를 선택하세요.</div>';
-    showCardInArea(enemyCurrent, state.stagedEnemy);
+    playerCurrent.innerHTML = state.duelMode
+      ? '<div class="empty">손패에서 결투 카드를 선택하세요.</div>'
+      : '<div class="empty">적 카드를 확인하고 대응 카드를 선택하세요.</div>';
+    if (state.duelMode) showFrontierDuelEnemyCard();
+    else showCardInArea(enemyCurrent, state.stagedEnemy);
     $("playerStatus").textContent = "카드 선택 대기";
-    $("actionLabel").textContent = "적의 카드를 보고 대응하세요.";
+    $("actionLabel").textContent = state.duelMode
+      ? state.duelAttacker==="player"
+        ? `라운드 ${state.duelRound} · 공격 턴 · 공개된 상대 카드에 맞춰 공격 카드를 선택`
+        : `라운드 ${state.duelRound} · 방어 턴 · 내 카드 선택 후 상대 공격 카드는 전투 시작 때 공개`
+      : "적의 카드를 보고 대응하세요.";
     $("battleButton").disabled = true;
     logElement.textContent = "세트한 카드를 손패로 되돌렸습니다. 다른 카드를 선택할 수 있습니다.";
     render();
@@ -4067,8 +4668,9 @@
 
   function renderEnemyHand() {
     enemyHandElement.innerHTML = "";
-    const cards = [...state.enemyCards, ...(state.mvpCard ? [state.mvpCard] : [])];
-    $("enemyHandCount").textContent = `(${cards.length}장)`;
+    const cards = state.duelMode ? state.enemyHand : [...state.enemyCards, ...(state.mvpCard ? [state.mvpCard] : [])];
+    $("enemyHandCount").textContent = state.duelMode
+      ? `(${cards.length}장 · 덱 ${state.enemyDeck.length}장)` : `(${cards.length}장)`;
     if (!cards.length) {
       enemyHandElement.innerHTML = '<div class="empty">적 손패가 비었습니다.</div>';
       return;
@@ -4819,6 +5421,45 @@
     return replacement;
   }
 
+  function clearCardBattleSpeechQueue() {
+    if (cardBattleSpeechTimer !== null) clearTimeout(cardBattleSpeechTimer);
+    cardBattleSpeechTimer = null;
+    cardBattleSpeechQueue = [];
+    cardBattleSpeechBusy = false;
+  }
+
+  function showNextCardBattleSpeech() {
+    if (!cardBattleSpeechQueue.length) {
+      cardBattleSpeechBusy = false;
+      cardBattleSpeechTimer = null;
+      return;
+    }
+    const item = cardBattleSpeechQueue.shift();
+    if (item.gameId !== state.gameId) {
+      showNextCardBattleSpeech();
+      return;
+    }
+    cardBattleSpeechBusy = true;
+    showBattleSpeech({speaker:item.card.name, emoji:item.card.emoji, text:item.text}, item.duration);
+    cardBattleSpeechTimer = setTimeout(() => {
+      cardBattleSpeechBusy = false;
+      cardBattleSpeechTimer = null;
+      showNextCardBattleSpeech();
+    }, item.duration + 130);
+  }
+
+  function queueCardBattleSpeech(card, text, duration=2100) {
+    if (!card || !text) return;
+    cardBattleSpeechQueue.push({card, text, duration, gameId:state.gameId});
+    if (!cardBattleSpeechBusy) showNextCardBattleSpeech();
+  }
+
+  function presentCardBattleVictory(card) {
+    const lines=findAdventureMonsterData(card?.name)?.battleVictoryLines;
+    if (!Array.isArray(lines) || !lines.length) return;
+    queueCardBattleSpeech(card,lines[Math.floor(Math.random()*lines.length)]);
+  }
+
   function announceAbility(card, detail, messages) {
     const ability = ABILITIES[card.name];
     if (!ability) return;
@@ -4826,6 +5467,7 @@
     card.abilityTextVisible = true;
     messages.push(`✨ ${ability.skillName} 발동! (${card.name}) ${detail}`);
     queueAbilityToast(card, detail);
+    if (ability.activationLine) queueCardBattleSpeech(card,ability.activationLine);
   }
 
   function activatePermeter(card, side, messages) {
@@ -4852,6 +5494,50 @@
     setCombatModifier(opponent,"maxHp",oldAttack-opponent.maxHp);
     opponent.currentHp=oldAttack;
     announceAbility(card, "상대의 공격력과 남은 체력을 교환했습니다.", messages);
+  }
+
+  function activateSpeedHealthSwap(card, opponent, messages) {
+    if (!hasAbilityEffect(card,"speedHealthSwap","역패 광대")) return;
+    const oldRemainingHp=opponent.currentHp;
+    const oldSpeed=getCombatSpeed(opponent);
+    setCombatModifier(opponent,"spd",oldRemainingHp-opponent.spd);
+    setCombatModifier(opponent,"maxHp",oldSpeed-opponent.maxHp);
+    opponent.currentHp=oldSpeed;
+    announceAbility(card,`상대의 남은 체력과 스피드를 교환했습니다. 상대의 현재 체력은 ${oldSpeed}까지 회복했습니다.`,messages);
+  }
+
+  function encounterAbilityWasUsed(card,effect) {
+    return Boolean(encounterAbilityUses.get(card)?.has(effect));
+  }
+
+  function markEncounterAbilityUsed(card,effect) {
+    let used=encounterAbilityUses.get(card);
+    if (!used) { used=new Set(); encounterAbilityUses.set(card,used); }
+    used.add(effect);
+  }
+
+  function hasNoCardsInHand(card) {
+    if (card===state.stagedPlayer) return state.playerHand.length===0;
+    if (card===state.stagedEnemy) return state.duelMode && state.enemyHand.length===0;
+    return false;
+  }
+
+  function activateLastHandSpeedFor(card,opponent,messages) {
+    if (!hasAbilityEffect(card,"lastHandSpeed","마지막별 추적자") || !hasNoCardsInHand(card)) return;
+    const newSpeed=getCombatSpeed(opponent)+1;
+    setCombatModifier(card,"spd",newSpeed-card.spd);
+    announceAbility(card,`손패가 비어 있어 스피드를 ${newSpeed}로 설정했습니다. (상대보다 1 높음)`,messages);
+  }
+
+  function activateLastHandSpeed(player,enemy,messages) {
+    if (state.duelMode) {
+      const attacker=state.duelAttacker==="player"?player:enemy;
+      const defender=attacker===player?enemy:player;
+      activateLastHandSpeedFor(attacker,defender,messages);
+      activateLastHandSpeedFor(defender,attacker,messages);
+    } else {
+      activateLastHandSpeedFor(player,enemy,messages);
+    }
   }
 
   function getCombatAttack(card) {
@@ -4937,13 +5623,37 @@
       reduction=guardAbility.amount||1;
       announceAbility(target,`${attacker.element} 몬스터에게 받는 피해 -${reduction}.`,messages);
     }
-    return Math.max(0,Math.min(target.currentHp,baseDamage+bonus-reduction));
+    let damage=Math.max(0,Math.min(target.currentHp,baseDamage+bonus-reduction));
+    const fatalGuard=getActiveBattleAbility(target);
+    if (damage>0 && damage>=target.currentHp && target.currentHp>0
+        && fatalGuard?.effect==="fatalDamageReduction"
+        && !encounterAbilityWasUsed(target,"fatalDamageReduction")) {
+      markEncounterAbilityUsed(target,"fatalDamageReduction");
+      const incoming=damage;
+      damage=Math.min(1,damage);
+      announceAbility(target,`치명적인 피해 ${incoming}을(를) 1로 낮췄습니다. 조우당 1회 발동합니다.`,messages);
+    }
+    return damage;
   }
 
   async function battle() {
     if (state.phase !== "ready" || !state.stagedPlayer || !state.stagedEnemy) return;
     const gameId = state.gameId;
+    const duelRoundAtStart=state.duelMode;
     let player = state.stagedPlayer, enemy = state.stagedEnemy;
+    if (state.duelMode && !state.duelEnemyRevealed) {
+      state.phase="battle";
+      state.duelEnemyRevealed=true;
+      $("battleButton").disabled=true;
+      $("mapButton").disabled=true;
+      $("playerStatus").textContent="상대 공격 카드 공개";
+      $("actionLabel").textContent="상대의 공격 카드를 공개합니다. 잠시 후 전투를 시작합니다.";
+      showFrontierDuelEnemyCard();
+      logElement.textContent=`상대가 고른 공격 카드: ${enemy.name} (${formatLevelLabel(enemy)})`;
+      render();
+      await delay(1000);
+      if (gameId !== state.gameId) return;
+    }
     const originalPlayer = player, originalEnemy = enemy;
     const messages = [];
     state.phase = "battle";
@@ -4968,6 +5678,8 @@
     activatePermeter(enemy, "enemy", messages);
     activateJoker(player, enemy, messages);
     activateJoker(enemy, player, messages);
+    activateSpeedHealthSwap(player,enemy,messages);
+    activateSpeedHealthSwap(enemy,player,messages);
     activateCommander(player, "player", messages);
     activateCommander(enemy, "enemy", messages);
     activatePreparation(player, messages);
@@ -4976,6 +5688,7 @@
     activateEnemySpeedSlow(enemy,player,messages);
     activateBattleStartStats(player,enemy,messages);
     activateBattleStartStats(enemy,player,messages);
+    activateLastHandSpeed(player,enemy,messages);
 
     const dealt = new Map([[player, 0], [enemy, 0]]);
     const received = new Map([[player, 0], [enemy, 0]]);
@@ -5017,7 +5730,7 @@
     }
 
     if (getCombatSpeed(player) > getCombatSpeed(enemy)) {
-      await attack(player, enemy, "선공");
+      await attack(player, enemy, "먼저 공격");
       if (gameId !== state.gameId) return;
 
       if (enemy.currentHp > 0) {
@@ -5027,7 +5740,7 @@
         if (gameId !== state.gameId) return;
       }
     } else if (getCombatSpeed(enemy) > getCombatSpeed(player)) {
-      await attack(enemy, player, "선공");
+      await attack(enemy, player, "먼저 공격");
       if (gameId !== state.gameId) return;
 
       if (player.currentHp > 0) {
@@ -5132,18 +5845,22 @@
     if (playerDead) messages.push(`${player.name}이(가) 쓰러졌습니다.`);
     if (enemyDead) messages.push(`${enemy.name}이(가) 쓰러졌습니다.`);
     logElement.textContent = messages.join("\n");
+    if (playerDead !== enemyDead) presentCardBattleVictory(playerDead?enemy:player);
     let drewCard = false;
 
     if (enemyDead) {
       if (enemy.isMvp) state.mvpCard = null;
-      else state.enemyCards = state.enemyCards.filter(card => card !== enemy);
+      else if (!duelRoundAtStart) state.enemyCards = state.enemyCards.filter(card => card !== enemy);
     }
 
-    const keepPlayerInBattle=!playerDead;
+    const keepPlayerInBattle=!duelRoundAtStart&&!playerDead;
     if (!playerDead) {
       player.abilityNotice = "";
       player.abilityTextVisible = true;
-      if (!keepPlayerInBattle) state.playerHand.push(player);
+      if (duelRoundAtStart) {
+        player.revealed=true;
+        state.playerHand.push(player);
+      }
     }
     if (playerDead && hasAbilityEffect(player,"drawOnDefeat","황혼등불")) {
       const deathDraw=await drawCard();
@@ -5157,11 +5874,22 @@
       if (gameId !== state.gameId) return;
       drewCard=Boolean(regularDraw)||drewCard;
     }
+    if (playerDead && duelRoundAtStart) {
+      const rivalDraw=drawFrontierDuelEnemyCard();
+      if (rivalDraw) messages.push(`${enemy.name}이(가) 내 몬스터를 쓰러뜨려 ${state.eventType?findFrontierDuelist(getAdventureMapConfig()?.fixedStoryEvents?.find(event=>event.id===state.cells[state.currentCell]?.fixedStoryEventId)?.duelistId)?.name||"상대" : "상대"}가 덱에서 카드 1장을 뽑았습니다.`);
+    }
+    if (duelRoundAtStart && !enemyDead) {
+      enemy.revealed=false;
+      enemy.abilityNotice="";
+      enemy.abilityTextVisible=true;
+      state.enemyHand.push(enemy);
+    }
 
     state.stagedPlayer = keepPlayerInBattle ? player : null;
     state.stagedPlayerIndex = null;
     state.stagedPlayerPersisted = keepPlayerInBattle;
-    state.stagedEnemy = null;
+    state.stagedEnemy = !duelRoundAtStart&&!enemyDead ? enemy : null;
+    if (duelRoundAtStart) { state.duelAttacker=state.duelAttacker==="player"?"enemy":"player"; state.duelRound++; }
     state.phase = "round-end";
     render();
 
@@ -5176,7 +5904,7 @@
       return;
     }
 
-    if (state.playerHand.length === 0 && !keepPlayerInBattle) {
+    if (!duelRoundAtStart && state.playerHand.length === 0 && !keepPlayerInBattle) {
       loseEncounter(lastMatch);
       return;
     }
@@ -5186,6 +5914,16 @@
 
   async function continueAfterBattle(gameId, lastMatch) {
     if (gameId !== state.gameId) return;
+    if (state.duelMode) {
+      const playerOut=!state.playerHand.length&&!(state.stagedPlayer?.currentHp>0);
+      const enemyOut=!state.enemyHand.length&&!(state.stagedEnemy?.currentHp>0);
+      if (playerOut&&enemyOut) { finishFrontierDuelDraw(); return; }
+      if (playerOut) { loseEncounter(lastMatch); return; }
+      if (enemyOut) { clearEncounter(lastMatch); return; }
+      await delay(350);
+      if (gameId===state.gameId) setEnemyCard();
+      return;
+    }
     if (state.playerHand.length === 0 && !(state.stagedPlayer?.currentHp > 0)) {
       loseEncounter(lastMatch);
       return;
@@ -5217,6 +5955,17 @@
     }
     await delay(400);
     if (gameId === state.gameId) setEnemyCard();
+  }
+
+  function finishFrontierDuelDraw() {
+    const cell=state.cells[state.currentCell];
+    if (cell) { cell.failed=false; cell.cleared=false; cell.explorationComplete=false; }
+    state.phase="result"; state.stagedPlayer=null; state.stagedEnemy=null;
+    state.playerDeck=[]; state.playerHand=[]; state.enemyHand=[]; state.enemyDeck=[];
+    state.eventType=null; state.duelMode=false;
+    $("winnerText").textContent="무승부";
+    $("battleButton").disabled=true; $("mapButton").disabled=true;
+    showNotice("frontierDuelDraw",{},showMap);
   }
 
   function formatLevelUpResults() {
@@ -5279,7 +6028,7 @@
   }
 
   function clearEncounter(lastMatch) {
-    encounterCombatModifiers=new WeakMap();
+    encounterCombatModifiers=new WeakMap(); encounterAbilityUses=new WeakMap();
     const stage=ADVENTURE_MAPS.stages?.find(item=>Number(item.mapNumber)===Number(state.mapNumber));
     const rewardRaw=stage?.battleGoldReward ?? ADVENTURE_MAPS.defaultBattleGoldReward ?? 10;
     state.lastBattleGoldReward=Math.max(0,Math.floor(Number(rewardRaw)||0));
@@ -5302,9 +6051,20 @@
     } else if (state.eventType === "camp") {
       cell.resultText = "진지 전투";
     } else if (state.eventType === "tutorial-castle-exam") {
-      cell.resultText = "왕궁 등록 시험 통과";
+      cell.resultText = "영주 의뢰 실전 확인 통과";
     } else if (state.eventType === "tutorial-candidate-duel") {
       markTutorialDuelResolved(cell);
+    } else if (state.eventType === "tutorial-plains-duelist") {
+      const duelist=findFrontierDuelist(cell.duelistId);
+      const reward=ITEM_DATA.find(item=>item.id===cell.rewardItemId);
+      cell.duelAttempted=true; cell.duelResolved=true; cell.failed=false;
+      cell.resultText=`${duelist?.name||"평원의 듀얼리스트"}와의 결투`;
+      if (reward && !cell.duelRewardGranted) {
+        state.itemInventory[reward.id]=(state.itemInventory[reward.id]||0)+1;
+        cell.duelRewardGranted=true;
+        updateItemInventory();
+      }
+      saveGameState();
     } else if (state.eventType === "frontier-duelist") {
       const story=getAdventureMapConfig()?.fixedStoryEvents?.find(event=>event.id===cell.fixedStoryEventId);
       resolveFixedStoryCell(cell);
@@ -5321,7 +6081,7 @@
       $("winnerText").textContent = "맵 보스 격파!";
       showMapAdvanceChoice();
     } else if (state.eventType === "tutorial-castle-exam") {
-      $("winnerText").textContent = "왕궁 등록 시험 통과!";
+      $("winnerText").textContent = "영주 의뢰 실전 확인 통과!";
       showBattleResult("castleExamVictory",{},true,()=>{
         showMap();
         showTutorialDialogue("castleExamPassed",{onClose:()=>showPlayerNamePrompt(completeTutorialAndAdvance)});
@@ -5329,6 +6089,19 @@
     } else if (state.eventType === "tutorial-candidate-duel") {
       $("winnerText").textContent = "결투에서 승리했습니다!";
       showBattleResult("tutorialCandidateDuelVictory",{candidateName:cell.duelistName,monsterCount:cell.duelistMonsterCount},true,showMap);
+    } else if (state.eventType === "tutorial-plains-duelist") {
+      const duelist=findFrontierDuelist(cell.duelistId);
+      const reward=ITEM_DATA.find(item=>item.id===cell.rewardItemId);
+      const victoryLines=[...(TUTORIAL_DIALOGUES[cell.victoryDialogueKey]||[])];
+      if (cell.duelRewardGranted && reward) victoryLines.push({
+        speaker:duelist?.name||"듀얼리스트", emoji:duelist?.emoji||"🎁",
+        text:`승리 선물로 ${reward.emoji||"🎁"} ${reward.name} 1개를 줄게. 다음 모험에 유용하게 써!`
+      });
+      $("winnerText").textContent = "초보자 듀얼에서 승리했습니다!";
+      showBattleResult("battleVictory",{},true,()=>{
+        showMap();
+        showTutorialDialogue(victoryLines,{onClose:saveGameState});
+      });
     } else if (state.eventType === "frontier-duelist") {
       const story=getAdventureMapConfig()?.fixedStoryEvents?.find(event=>event.id===cell.fixedStoryEventId);
       $("winnerText").textContent = "듀얼리스트와의 결투에서 승리했습니다!";
@@ -5347,7 +6120,12 @@
           rewardMessage=`\n\n바위가 막고 있던 자리에서 ${rewardItem.emoji} ${rewardItem.name} 1개를 얻었습니다.`;
         }
       }
-      showBattleResult("tutorialRockVictory",{rewardMessage});
+      showBattleResult("tutorialRockVictory",{rewardMessage},true,()=>{
+        showMap();
+        if (state.tutorialMapId===1) {
+          showTutorialDialogue("tutorialCaveTrace",{onClose:saveGameState});
+        }
+      });
     } else if (state.eventType === "tutorial-plain-mob") {
       showBattleResult("tutorialPlainVictory");
     } else if (state.eventType === "tutorial") {
@@ -5359,7 +6137,7 @@
   }
 
   function loseEncounter(lastMatch) {
-    encounterCombatModifiers=new WeakMap();
+    encounterCombatModifiers=new WeakMap(); encounterAbilityUses=new WeakMap();
     state.phase = "result";
     endCommandAttack(lastMatch);
     $("winnerText").textContent = "패배했습니다.";
@@ -5390,6 +6168,15 @@
         await showMapAfterDefeat(battleCell,"패배",false);
         markTutorialDuelResolved(cell);
         showTutorialDialogue(cell.duelistDismissal,{onClose:()=>{state.mapRetreat=null;drawMap();}});
+      });
+    } else if (state.eventType === "tutorial-plains-duelist") {
+      const duelist=findFrontierDuelist(cell.duelistId);
+      showBattleResult("battleDefeat",{retreatHint},false,async()=>{
+        await showMapAfterDefeat(battleCell,"패배",false);
+        cell.failed=false; cell.cleared=true; cell.explorationComplete=true; cell.duelResolved=true;
+        cell.resultText=`${duelist?.name||"평원의 듀얼리스트"}와의 결투`;
+        state.mapRetreat=null;
+        drawMap(); saveGameState();
       });
     } else if (state.eventType === "tutorial-duelist") {
       showBattleResult("duelistDefeat",{},false,async () => {
@@ -5469,7 +6256,7 @@
     // Invalidate any pending round continuation and roll back all encounter-only progression.
     state.gameId++;
     state.commandAttack.clear();
-    encounterCombatModifiers=new WeakMap();
+    encounterCombatModifiers=new WeakMap(); encounterAbilityUses=new WeakMap();
     clearAbilityToasts();
     restoreEncounterLevels();
     state.levelUpResults = [];
@@ -5489,10 +6276,22 @@
     state.playerDeck = [];
     state.playerHand = [];
     state.enemyCards = [];
+    state.enemyDeck = [];
+    state.enemyHand = [];
     state.mvpCard = null;
     state.bossPhase = 0;
+    state.duelMode = false;
+    state.activeDuelistId = null;
+    state.duelAttacker = null;
+    state.duelRound = 0;
+    state.duelIntroText = "";
+    state.duelEnemyRevealed = false;
+    state.duelOpponentThinking = false;
+    state.duelTurnUiKey = "";
     state.eventType = null;
     state.phase = "map";
+    $("duelDiceRoll").classList.add("hidden");
+    $("battleScreen").classList.remove("duel-opponent-thinking");
     $("battleButton").disabled = true;
     $("mapButton").disabled = true;
     closeModal();
